@@ -1,11 +1,11 @@
-import { officeProject, initOfficeProject } from './office-project.js?v=12';
-import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=12';
+import { officeProject, initOfficeProject } from './office-project.js?v=13';
+import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=13';
 import { catalogText } from './catalog-i18n.js?v=10';
-import { initAnalytics } from './analytics.js?v=12';
-import { initPots, potText, potPrice } from './pots.js?v=12';
-import { initCatalog, priceLabel } from './catalog.js?v=12';
-import { plantSelection, initSelection } from './plant-selection.js?v=12';
-import { initReviews } from './reviews.js?v=12';
+import { initAnalytics } from './analytics.js?v=13';
+import { initPots, potText, potPrice } from './pots.js?v=13';
+import { initCatalog, priceLabel } from './catalog.js?v=13';
+import { plantSelection, initSelection } from './plant-selection.js?v=13';
+import { initReviews } from './reviews.js?v=13';
 import {
   t,
   language,
@@ -24,8 +24,8 @@ import {
   photo as storePhoto,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=12';
-import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=12';
+} from './shop-ui.js?v=13';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=13';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
@@ -215,7 +215,7 @@ function potsPage() {
 }
 function spaces() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small project-shortcuts">${route('#project', bi('Посмотреть проект и смету', 'Ofis loyihasi va smeta'), 'text-link')}${route('#office', bi('Фото и отзыв клиента', 'Mijoz surati va fikri'), 'text-link')}</p></div><figure class="spaces-hero-media">${photo('office-plants', 'Вариант озеленения офисного пространства', '', true)}<figcaption>Идея размещения · визуализация из материалов</figcaption></figure></section>
+<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small project-shortcuts">${route('#project', bi('Посмотреть проект офиса', 'Ofis loyihasini ko‘rish'), 'text-link')}${route('#office', bi('Фото и отзыв клиента', 'Mijoz surati va fikri'), 'text-link')}</p></div><figure class="spaces-hero-media">${photo('office-plants', 'Вариант озеленения офисного пространства', '', true)}<figcaption>Идея размещения · визуализация из материалов</figcaption></figure></section>
 </div><div class="section-backdrop backdrop-retail">
 ${officeProject()}
 </div>

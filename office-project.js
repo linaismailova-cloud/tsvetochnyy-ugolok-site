@@ -1,4 +1,4 @@
-import { base, bi, fmt, icon } from './shop-ui.js?v=12';
+import { base, bi, icon } from './shop-ui.js?v=13';
 
 // Proposal for a three-floor office. The layouts illustrate the plan, while
 // the second photo in each pair shows the proposed plant itself.
@@ -63,39 +63,6 @@ const zones = [
   },
 ];
 
-const purchase = 13505000;
-const transplant = 500000;
-const visits = [900000, 2000000];
-const initial = purchase + transplant;
-
-function estimate() {
-  const row = (label, cost) => `<div><dt>${label}</dt><dd>${fmt(cost)}</dd></div>`;
-  return `<div class="case-estimate" id="estimate">
-    <div>
-      <h3>${bi('Пример сметы', 'Smeta namunasi')}</h3>
-      <p>${bi('В смету вошли новые растения и пересадка в горшки заказчика. Уход посчитали отдельно для двух графиков визитов.', 'Smetaga yangi o‘simliklar va mavjudlarini mijozning tuvaklariga ko‘chirish kiritilgan. Parvarish narxini ikki xil tashrif jadvali uchun alohida hisobladik.')}</p>
-      <dl>
-        ${row(bi('Закупка растений', 'O‘simliklar xaridi'), purchase)}
-        ${row(bi('Пересадка 12 растений', '12 ta o‘simlikni ko‘chirish'), transplant)}
-        ${row(bi('Разовые расходы', 'Bir martalik xarajatlar'), initial)}
-      </dl>
-    </div>
-    <div class="case-month">
-      <h3>${bi('Уход за растениями', 'O‘simliklar parvarishi')}</h3>
-      <div class="case-options" role="group" aria-label="${bi('График визитов', 'Tashriflar jadvali')}">
-        <button type="button" aria-pressed="true">${bi('2 выезда в месяц', 'Oyiga 2 marta')}</button>
-        <button type="button" aria-pressed="false">${bi('4 выезда в месяц', 'Oyiga 4 marta')}</button>
-      </div>
-      <dl aria-live="polite" aria-atomic="true">
-        ${row(bi('Уход за месяц', 'Bir oylik parvarish'), visits[0])}
-        ${row(bi('Озеленение и первый месяц ухода', 'Ko‘kalamzorlashtirish va birinchi oy parvarishi'), initial + visits[0])}
-      </dl>
-    </div>
-    <p class="case-fine">${bi('Суммы из предложения для этого офиса. Для вашего помещения рассчитаем стоимость по размерам, освещению и подбору растений.', 'Bu narxlar aynan shu ofis uchun tayyorlangan taklifdan olingan. Siz uchun narxni xona o‘lchami, yorug‘ligi va tanlangan o‘simliklarga qarab hisoblaymiz.')}</p>
-    <a class="button" href="#proposal">${bi('Рассчитать мой проект', 'Loyiham narxini hisoblash')}${icon('down')}</a>
-  </div>`;
-}
-
 export function officeProject() {
   return `<section class="section wrap office-plan" id="project">
     <div class="case-intro">
@@ -108,7 +75,7 @@ export function officeProject() {
           ${zones.map((z, i) => `<button type="button" aria-pressed="${i === 0}">${z.label}</button>`).join('')}
         </div>
         <p aria-live="polite">${zones[0].copy}</p>
-        <a class="text-link" href="#estimate">${bi('Посмотреть смету', 'Smetani ko‘rish')}${icon('down')}</a>
+        <a class="text-link" href="#proposal">${bi('Запросить расчёт для своего проекта', 'Loyiham uchun hisob-kitob so‘rash')}${icon('down')}</a>
       </div>
       <div class="case-photos">
         ${zones
@@ -121,30 +88,21 @@ export function officeProject() {
           .join('')}
       </div>
     </div>
-    ${estimate()}
   </section>`;
 }
 
 export function initOfficeProject() {
   const plan = document.querySelector('#project');
-  function bind(selector, select) {
-    const buttons = plan.querySelectorAll(selector + ' .case-options button');
-    buttons.forEach((b, i) =>
-      b.addEventListener('click', () => {
-        buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === b)));
-        select(i);
-      }),
-    );
-  }
-  bind('.case-switch', (i) => {
-    plan.querySelectorAll('.case-pair').forEach((el, j) => {
-      el.hidden = i !== j;
+  const buttons = plan.querySelectorAll('.case-options button');
+  const pairs = plan.querySelectorAll('.case-pair');
+  const description = plan.querySelector('.case-switch p');
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
+      pairs.forEach((pair, j) => {
+        pair.hidden = i !== j;
+      });
+      description.textContent = zones[i].copy;
     });
-    plan.querySelector('.case-switch p').textContent = zones[i].copy;
-  });
-  bind('.case-month', (i) => {
-    const [monthly, total] = plan.querySelectorAll('.case-month dd');
-    monthly.textContent = fmt(visits[i]);
-    total.textContent = fmt(initial + visits[i]);
   });
 }

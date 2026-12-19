@@ -13,10 +13,12 @@ import {
   fmt,
   draft,
   external,
-} from './shop-ui.js?v=12';
+} from './shop-ui.js?v=13';
 
 export function certificate() {
-  return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang')}">
+  const label = bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang');
+  return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${label}" title="${label}">
+    ${icon('gift')}
     <img src="${base}/assets/store/350.webp" alt="" width="800" height="533"></button>
     <dialog id="certificate" aria-labelledby="cert-heading">
     <button class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>
@@ -112,7 +114,7 @@ export function proposal() {
   return `<section class="section wrap proposal" id="proposal">
     <div class="proposal-intro">
       <h2>${bi('Расчёт <em>стоимости.</em>', 'Narxni <em>hisoblash.</em>')}</h2>
-      <p>${bi('В коммерческом предложении Рана укажет стоимость озеленения и ухода отдельно.', 'Rana tijorat taklifida ko‘kalamzorlashtirish va parvarish narxlarini alohida ko‘rsatadi.')}</p>
+      <p>${bi('Учтём площадь помещения, освещение и выбранные растения. В предложении отдельно укажем стоимость озеленения и ухода.', 'Xonangizning yoritilishi, maydoni va tanlangan o‘simliklarga qarab narxni hisoblaymiz. Ko‘kalamzorlashtirish va parvarish narxlarini alohida ko‘rsatamiz.')}</p>
     </div>
     <form class="enquiry-form" id="project-form">
       <label>${bi('Помещение', 'Joy')}<select name="place">
@@ -139,7 +141,6 @@ export function proposal() {
       <small>${bi('В Telegram откроется черновик. Добавьте фото и отправьте запрос Ране.', 'Telegramda xabar qoralamasi ochiladi. Suratlarni qo‘shib, so‘rovni Ranaga yuboring.')}</small>
     </form>
     <div class="actions proposal-links">
-      <a class="text-link" href="${base}/assets/store/offer-${language}.pdf" download>${icon('download')}${bi('Обзор услуг в PDF', 'Xizmatlar haqida PDF')}</a>
       ${external(channel, bi('Открыть канал магазина', 'Do‘kon kanalini ochish'))}
     </div>
   </section>`;
@@ -235,8 +236,7 @@ export function initProposal() {
 }
 
 export function realProject() {
-  // The buyer's message and its original office photo are a pair. This is
-  // a separate customer review, not evidence that the estimate was installed.
+  // This photo and review belong to a different office from the proposed project.
   const review = textReviews.find((r) => r.id === '94');
   if (!review?.image) return '';
   const src = `${base}/assets/reviews/${review.image}`;

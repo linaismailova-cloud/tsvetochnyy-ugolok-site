@@ -39,7 +39,6 @@ const strokes = {
   plus: 'M4 12h16M12 4v16',
   up: 'M5 14l7-7 7 7',
   truck: 'M3 16V6h11v10H8m6-7h4l3 4v3h-2M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-  download: 'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5',
 };
 export const icon = (name) =>
   `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[name]}"/></svg>`;
@@ -308,7 +307,6 @@ export function initDialogs() {
   }
 }
 export function bindCertificate() {
-  const widget = document.querySelector('#cert-widget');
   const dialog = document.querySelector('#certificate');
   const select = dialog.querySelector('select');
   const update = () => {
@@ -336,87 +334,4 @@ export function bindCertificate() {
   select.addEventListener('change', () => {
     if (back.getAttribute('aria-pressed') === 'true') back.click();
   });
-  positionCertificate(widget);
-}
-
-// Retain the full certificate at the bottom right unless it would intercept a
-// control. Reserve the right margin first, then the free space in the masthead.
-function positionCertificate(widget) {
-  widget.insertAdjacentHTML('beforeend', icon('gift'));
-  widget.title = widget.getAttribute('aria-label');
-  const controls = 'a, button, input, textarea, select, summary, label, video, .review-image, .office-plan p, .office-plan dl, .office-plan figcaption, .office-copy blockquote, .office-copy p, .plant-card .source-price, .plant-card .item-info';
-  const compact = matchMedia('(max-width: 1100px)');
-  const main = document.querySelector('main');
-  const header = document.querySelector('.site-header');
-  const visible = new Set();
-  let slot;
-  let frame;
-  function place() {
-    frame = null;
-    if (!slot) {
-      widget.classList.remove('is-compact', 'in-header');
-      slot = widget.getBoundingClientRect();
-    }
-    const compactRight = document.documentElement.clientWidth - 2;
-    const compactTop = slot.bottom - 44;
-    let shrink = false;
-    let dock = false;
-    for (const control of visible) {
-      const r = control.getBoundingClientRect();
-      if (r.right <= slot.left || r.top >= slot.bottom || r.bottom <= slot.top) continue;
-      shrink = true;
-      if (r.right > compactRight - 44 && r.bottom > compactTop) {
-        dock = true;
-        break;
-      }
-    }
-    if (dock && compact.matches) {
-      const favorites = header.querySelector('#favorites-button').getBoundingClientRect();
-      const brand = header.querySelector('.brand').getBoundingClientRect();
-      const gap = Math.min(12, (favorites.left - brand.right - 44) / 2);
-      dock = gap >= 0;
-      const right = document.documentElement.clientWidth - favorites.left + gap;
-      widget.style.setProperty('--certificate-inset', right + 'px');
-    }
-    widget.classList.toggle('is-compact', shrink);
-    widget.classList.toggle('in-header', dock && compact.matches);
-  }
-  function schedule() {
-    frame ??= requestAnimationFrame(place);
-  }
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.target.isConnected) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    schedule();
-  });
-  function track(node, added) {
-    if (!(node instanceof Element)) return;
-    const watch = (el) => {
-      if (added) observer.observe(el);
-      else {
-        observer.unobserve(el);
-        visible.delete(el);
-      }
-    };
-    if (node.matches(controls)) watch(node);
-    node.querySelectorAll(controls).forEach(watch);
-  }
-  track(main, true);
-  track(document.querySelector('footer'), true);
-  new MutationObserver((changes) => {
-    for (const change of changes) {
-      change.removedNodes.forEach((node) => track(node, false));
-      change.addedNodes.forEach((node) => track(node, true));
-    }
-    schedule();
-  }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-  new ResizeObserver(schedule).observe(document.body);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', () => {
-    slot = null;
-    schedule();
-  });
-  document.fonts.ready.then(schedule);
 }

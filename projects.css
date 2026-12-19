@@ -1,4 +1,4 @@
-/* The quote form stays ahead of optional downloads in the reading order. */
+/* Keep the quote form before the shop channel link on mobile. */
 .proposal {
   grid-template-areas:
     'intro form'
@@ -126,7 +126,6 @@
   margin-top: 16px;
 }
 .case-intro,
-.case-estimate,
 .case-gallery {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -189,62 +188,8 @@
 .case-pair figcaption {
   margin-top: 10px;
 }
-.case-estimate {
-  border-top: 1px solid var(--rule);
-  margin-top: clamp(32px, 4vw, 60px);
-  padding-top: clamp(26px, 3.4vw, 48px);
-  row-gap: 22px;
-  align-items: start;
-}
-.case-estimate p,
-.case-estimate dl {
-  font-size: var(--small);
-}
-.case-estimate .case-options,
-.case-estimate h3 + p {
-  margin-top: 18px;
-}
-.case-estimate dl {
-  margin: 14px 0 0;
-}
-.case-estimate dl > div {
-  padding-block: 9px;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 10px;
-}
-.case-estimate dd {
-  margin: 0;
-  color: var(--forest);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.case-estimate dl > div:last-child {
-  font-weight: 600;
-}
-.case-month dl > div:last-child {
-  display: block;
-  border: 0;
-}
-.case-month dl > div:last-child dd {
-  margin-top: 4px;
-  font: 600 clamp(32px, 3.4vw, 54px)/1.1 var(--serif);
-  color: var(--gold-text);
-}
-.case-estimate .case-fine {
-  color: var(--muted);
-  align-self: center;
-}
-.case-estimate .button {
-  justify-self: start;
-  align-self: center;
-}
 @media (max-width: 850px) {
   .case-intro,
-  .case-estimate,
   .case-gallery {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -268,9 +213,6 @@
   .case-switch .text-link {
     justify-self: start;
   }
-  .case-estimate .button {
-    justify-self: stretch;
-  }
 }
 @media (max-width: 560px) {
   .case-options {
@@ -289,15 +231,6 @@
   .case-pair figcaption {
     font-size: 15px;
     line-height: 1.4;
-  }
-  .case-estimate dl > div {
-    align-items: center;
-  }
-  .case-estimate dt {
-    flex: 1 1 44%;
-  }
-  .case-month dl > div:last-child {
-    padding-bottom: 0;
   }
   .project-shortcuts {
     margin-top: 8px;

@@ -1,8 +1,8 @@
-import { favoriteButton } from './favorites.js?v=12';
+import { favoriteButton } from './favorites.js?v=13';
 import { createSearch } from './catalog-search.js?v=12';
 import { localizeCatalog, catalogText } from './catalog-i18n.js?v=10';
 import { plantFacts } from './plant-facts.js?v=10';
-import { selectionPreferences } from './plant-selection.js?v=12';
+import { selectionPreferences } from './plant-selection.js?v=13';
 import { products } from './catalog-data.js?v=10';
 import { t } from './i18n.js?v=10';
 import {
@@ -19,7 +19,7 @@ import {
   openDialog,
   registerProduct,
   productURL,
-} from './shop-ui.js?v=12';
+} from './shop-ui.js?v=13';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>

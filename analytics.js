@@ -97,8 +97,6 @@ export function initAnalytics() {
       record('catalog_more', 'catalog');
     } else if (button.matches('a[href$="#proposal"]')) {
       record('proposal_click', areaFor(button));
-    } else if (button.matches('#proposal a[download]')) {
-      record('proposal_download_click', 'proposal');
     } else if (button.matches('a[href^="https://t.me/RM_3112"]')) {
       // This indicates intent only. It cannot confirm that a message was sent.
       record('telegram_click', areaFor(button));

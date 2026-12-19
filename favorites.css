@@ -198,6 +198,13 @@
     margin-left: 0;
   }
 }
+/* Keep the heart clear of the gift button as products scroll past it. */
+@media (max-width: 850px) {
+  .plant-card .favorite-toggle {
+    left: 6px;
+    right: auto;
+  }
+}
 @media (max-width: 600px) {
   .site-header.wrap {
     gap: 3px;

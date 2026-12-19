@@ -19,42 +19,6 @@
   }
 }
 
-/* Leave room for the compact certificate beside the language controls. */
-@media (max-width: 350px) {
-  .site-header.wrap {
-    width: calc(100% - 16px);
-  }
-  .site-header .language-switch a {
-    min-width: 40px;
-  }
-}
-#cert-widget .icon,
-#cert-widget.is-compact img {
-  display: none;
-}
-#cert-widget.is-compact {
-  width: 44px;
-  height: 44px;
-  right: 2px;
-  border-radius: 50%;
-  color: var(--forest);
-  background: #ffe6a2;
-  box-shadow:
-    0 2px 6px #40290d55,
-    0 0 0 2px #fff3bd9e;
-}
-#cert-widget.is-compact .icon {
-  display: block;
-  margin: auto;
-  width: 24px;
-  height: 24px;
-}
-#cert-widget.in-header {
-  top: calc((var(--header-height) - 44px) / 2);
-  right: var(--certificate-inset);
-  bottom: auto;
-  z-index: 51;
-}
 .product-link {
   display: flex;
   flex-wrap: wrap;
