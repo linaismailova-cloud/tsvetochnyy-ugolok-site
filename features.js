@@ -17,15 +17,20 @@ import {
 
 export function certificate() {
   const label = bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang');
-  return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${label}" title="${label}">
+  const heading = bi('Подарочный сертификат', 'Sovg‘a sertifikati');
+  return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${label}">
     ${icon('gift')}
-    <img src="${base}/assets/store/350.webp" alt="" width="800" height="533"></button>
+    <span class="cert-preview" aria-hidden="true">
+      <img src="${base}/assets/store/350.webp" alt="" width="800" height="533">
+      ${heading}
+    </span>
+    </button>
     <dialog id="certificate" aria-labelledby="cert-heading">
     <button class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>
     <img class="cert-art" alt="" width="800" height="533">
     <img class="cert-art cert-back" src="${base}/assets/store/back.webp" hidden loading="lazy" alt="${bi('Оборотная сторона сертификата', 'Sertifikat orqa tomoni')}" width="800" height="533">
     <button class="text-link cert-flip" type="button" aria-pressed="false">${bi('Оборотная сторона', 'Orqa tomoni')}</button>
-    <h2 id="cert-heading">${bi('Подарочный сертификат', 'Sovg‘a sertifikati')}</h2>
+    <h2 id="cert-heading">${heading}</h2>
     <p>${bi('Пусть близкий человек сам выберет растение, кашпо или средства для ухода. Сертификат действует два месяца с даты покупки.', 'Yaqin insoningiz o‘simlik, kashpo yoki parvarish vositasini o‘zi tanlasin. Sertifikat xarid kunidan boshlab ikki oy amal qiladi.')}</p>
     <label>${bi('Номинал', 'Miqdori')}<select>${[350000, 500000, 700000, 1000000].map((n) => `<option value="${n}">${fmt(n)}</option>`).join('')}</select></label>
     ${external('https://t.me/RM_3112', bi('Заказать у Раны', 'Ranadan buyurtma berish'), 'button cert-order')}

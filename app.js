@@ -25,7 +25,7 @@ import {
   initDialogs,
   bindCertificate,
 } from './shop-ui.js?v=13';
-import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=13';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=14';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
@@ -301,6 +301,22 @@ mobileMenu.addEventListener('click', (e) => {
 
 initFavorites((p) => p.images ? potPrice(p) : catalogText(priceLabel(p)));
 bindCertificate();
+const giftButton = document.querySelector('#cert-widget');
+const giftPreview = giftButton.querySelector('.cert-preview');
+// A dialog closing under a stationary pointer fires pointerenter again.
+// Require real pointer motion or a new keyboard visit to restore the preview.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && giftPreview.offsetWidth) giftPreview.hidden = true;
+});
+giftButton.addEventListener('pointermove', (event) => {
+  if (giftPreview.hidden && (event.movementX || event.movementY)) giftPreview.hidden = false;
+});
+giftButton.addEventListener('focus', (event) => {
+  if (event.relatedTarget && !event.relatedTarget.closest('dialog')) giftPreview.hidden = false;
+});
+document.querySelector('#certificate').addEventListener('close', () => {
+  giftPreview.hidden = true;
+});
 document.querySelector('.picker form')?.setAttribute('action', languagePath('/plants/#catalog'));
 document.querySelectorAll('video').forEach(
   (v) =>
