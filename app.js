@@ -1,4 +1,4 @@
-import { initPots, potText } from './pots.js?v=6';
+import { initPots, potText } from './pots.js?v=9';
 import { initCatalog } from './catalog.js?v=6';
 import { plantSelection, initSelection } from './plant-selection.js?v=6';
 import { initReviews } from './reviews.js?v=6';
@@ -21,7 +21,7 @@ import {
   initDialogs,
   bindCertificate,
 } from './shop-ui.js?v=6';
-import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=6';
+import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=9';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
@@ -219,12 +219,13 @@ function spaces() {
   ${route('#process', bi('Как мы работаем', 'Qanday ishlaymiz'), 'text-link')}</div>
   <div class="project-photos"><figure>${photo('office-reception', 'Обезличенный пример размещения растений у стойки ресепшен')}<figcaption>Входная зона</figcaption></figure><figure>${photo('office-meeting', 'Обезличенный вариант растений в переговорной')}<figcaption>Переговорная</figcaption></figure></div></section>
 </div>
+${proposal()}
 <section class="care-section section-backdrop backdrop-care dark-surface" id="care"><div class="wrap care-inner"><figure>${photo('care-full', 'Руки специалиста бережно очищают лист растения')}<figcaption>Иллюстрация услуги · ИИ-фотография</figcaption></figure><div><h2>Растения уже есть?<br>Возьмём заботу<br>на себя.</h2><p>Регулярный уход по подписке — для растений, которые вы приобрели у нас или раньше.</p><ul class="care-services"><li>${icon('water')}Полив и контроль грунта</li><li>${icon('leaf')}Очистка листьев</li><li>${icon('scissors')}Подкормка и обрезка</li><li>${icon('sun')}Осмотр и консультации</li></ul><p class="care-detail">Проверяем состояние растений, убираем сухие листья, помогаем сохранить аккуратный вид. Консультируем между плановыми визитами.</p>${enquiry('Здравствуйте! Интересует регулярный уход за растениями по подписке. Хочу обсудить количество растений, адрес и график визитов.', 'Обсудить уход по подписке', 'button button-gold')}<p class="care-terms">График и стоимость согласуем после оценки растений.</p></div></div></section>
 <div class="section-backdrop backdrop-team">
 <section class="process-section section wrap" id="process"><div class="section-heading"><h2>От идеи<br>до живого пространства.</h2><p>Учитываем свет, кондиционеры, <br>размеры помещения и ваш бюджет.</p></div><ol class="process-grid"><li><span>1</span><h3>Знакомство <br>и осмотр</h3><p>Вы рассказываете о задаче и присылаете фото. При необходимости организуем выезд.</p></li><li><span>2</span><h3>Подбор <br>и предложение</h3><p>Предлагаем растения, кашпо и размещение. Согласуем состав работ и смету.</p></li><li><span>3</span><h3>Подготовка <br>и размещение</h3><p>Готовим растения, при необходимости пересаживаем. Организуем доставку и установку.</p></li><li><span>4</span><h3>Дальнейшая <br>забота</h3><p>Объясняем уход или согласуем регулярное обслуживание командой.</p></li></ol></section>
 </div><div class="section-backdrop backdrop-steps dark-surface">
 <section class="cost-section section wrap"><h2>Понятный состав.<br>Понятный расчёт.</h2><div class="cost-formats"><article><h3>Озеленение и разовые работы</h3><p>Растения, кашпо, подготовка и согласованные работы на объекте. Стоимость зависит от размеров, количества и условий размещения.</p><ul><li>Подбор растений и оформления</li><li>Пересадка и подготовка при необходимости</li><li>Доставка и установка по согласованию</li></ul></article><article><h3>Регулярный уход</h3><p>Отдельное обслуживание с согласованным графиком. Можно заказать для существующих растений без нового озеленения.</p><ul><li>Плановые визиты специалистов</li><li>Уход с учётом состояния растений</li><li>Консультации между визитами</li></ul></article></div><p class="cost-note">Разовые расходы и ежемесячное обслуживание показываем отдельно. Объём работ, материалы и дополнительные услуги согласуем до начала.</p></section>
-</div>${proposal()}
+</div>
 <section class="faq-section section wrap"><h2>Обсудим важное<br>заранее.</h2>${faq([
     [
       'Можно заказать только уход за существующими растениями?',

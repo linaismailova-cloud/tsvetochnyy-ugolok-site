@@ -87,13 +87,50 @@ const picture = (p, i = 0) =>
   `<img src="${p.images[i].src}" alt="${e(p.name)}" width="${p.images[i].width}" height="${p.images[i].height}" loading="lazy" decoding="async">`;
 const card = (p) =>
   `<article class="plant-card pot-card"><button class="plant-image-button" data-pot="${p.id}" aria-label="${potText('Подробнее')}: ${e(p.name)}">${picture(p)}<span class="image-open">${icon('out')}</span></button><div class="plant-card-title"><h3 lang="ru"><button data-pot="${p.id}">${e(p.name)}</button></h3></div><p class="source-price">${price(p)}</p><button class="plant-price" data-pot="${p.id}">${potText('Подробнее')}${icon('arrow')}</button></article>`;
+
+function featuredPot(id, index, label, alt) {
+  const item = pots.find((p) => p.id === id);
+  const image = item?.images[index];
+  if (!image) return '';
+  return `<button type="button" class="featured-pot" data-pot="${id}" data-photo="${index}" aria-haspopup="dialog">
+    <img src="${image.src}" width="${image.width}" height="${image.height}" alt="${alt}" decoding="async">
+    <span>${label}${icon('out')}</span>
+  </button>`;
+}
+
+function potsHero() {
+  const enquiry = draft(
+    'Здравствуйте, Рана! Хочу заказать горшок или кашпо для своего растения. Поможете выбрать модель, размер и цвет? Подскажите, какие фото и замеры вам нужны.',
+    'Assalomu alaykum, Rana! O‘simligim uchun tuvak yoki kashpo buyurtma qilmoqchiman. Modeli, o‘lchami va rangini tanlashga yordam berasizmi? Qanday surat va o‘lchamlar kerak?',
+  );
+  return `<div class="section-backdrop backdrop-hero">
+    <section class="hero pots-hero wrap">
+      <div class="hero-copy">
+        <h1>${bi('Каждому растению —<br><em>своё кашпо.</em>', 'Har bir o‘simlikka<br><em>o‘ziga mos kashpo.</em>')}</h1>
+        <p class="hero-description">${bi(
+          'Рана сама делает горшки и кашпо на заказ. Она поможет подобрать размер для растения, а форму и цвет — для вашего интерьера.',
+          'Rana tuvak va kashpolarni buyurtma asosida o‘zi tayyorlaydi. U bilan birga o‘simligingizga mos o‘lchamni, xonangizga mos shakl va rangni tanlaysiz.',
+        )}</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#pots">${bi('Выбрать модель', 'Model tanlash')}${icon('down')}</a>
+          <a class="button button-outline" href="${enquiry}" target="_blank" rel="noopener noreferrer">${bi('Обсудить с Раной', 'Rana bilan maslahatlashish')}${icon('telegram')}</a>
+        </div>
+      </div>
+      <div class="pot-examples">
+        ${featuredPot('pot-027', 1, bi('«Салир»', '«Salir»'), bi('Оливковый горшок с рельефным узором в руке', 'Qo‘lda ushlab turilgan zaytun rangli, naqshli tuvak'))}
+        ${featuredPot('pot-009', 0, bi('«Кошечка»', '«Mushukcha»'), bi('Кактус в белом кашпо в форме кошки', 'Mushuk shaklidagi oq kashpoda kaktus'))}
+      </div>
+    </section>
+  </div>`;
+}
+
 export function initPots() {
   const catalog = document.querySelector('#pot-root');
   if (!catalog) return;
   catalog.insertAdjacentHTML(
     'afterbegin',
-    `<section class="catalog-section pots-section section wrap" id="pots"><div class="catalog-heading"><h1>${potText('Авторские горшки и кашпо')}</h1></div>
- <p class="catalog-source-note">${bi('Изготовим под заказ. Цвет, размер, срок и цену согласуем перед изготовлением. Растения оплачиваются отдельно, если в описании не указано иное.', 'Buyurtma asosida tayyorlaymiz. Rang, hajm, muddat va narxni oldindan kelishamiz. Tavsifda boshqacha ko‘rsatilmagan bo‘lsa, o‘simliklar alohida to‘lanadi. Model nomlari rus tilida.')}</p><div class="filter-list" role="group" aria-label="${potText('Все предложения')}">${[
+    `${potsHero()}<section class="catalog-section pots-section section wrap" id="pots"><div class="catalog-heading"><h2>${potText('Авторские горшки и кашпо')}</h2></div>
+ <p class="catalog-source-note">${bi('Срок и цену согласуем до начала работы. Растения оплачиваются отдельно, если в описании не указано иное.', 'Ishni boshlashdan oldin muddat va narxni kelishamiz. Tavsifda boshqacha ko‘rsatilmagan bo‘lsa, o‘simliklar alohida to‘lanadi. Model nomlari rus tilida.')}</p><div class="filter-list" role="group" aria-label="${potText('Все предложения')}">${[
    ['all', 'Все предложения'],
    ['pot_planter', 'Горшки и кашпо'],
    ['vase', 'Вазы'],
@@ -173,15 +210,16 @@ export function initPots() {
   );
   const dialog = document.querySelector('#product-dialog');
   let active;
-  section.addEventListener('click', (ev) => {
+  catalog.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-pot]');
     if (!b) return;
     const p = pots.find((x) => x.id === b.dataset.pot);
     if (!p) return;
+    const selected = Number(b.dataset.photo || 0);
     active = p;
     dialog.dataset.activeCatalog = 'pots';
     document.querySelector('#product-details').innerHTML =
-      `<div class="pot-gallery"><div class="dialog-photo pot-main-photo">${picture(p)}</div><div class="pot-thumbnails" role="group" aria-label="${potText('Фотографии предложения')}">${p.images.map((im, i) => `<button type="button" data-pot-photo="${i}" aria-label="${potText('Фотографии предложения')} ${i + 1}" aria-pressed="${i === 0}"><img src="${im.src}" alt="" width="${im.width}" height="${im.height}" loading="lazy"></button>`).join('')}</div></div><div class="dialog-copy"><h2 id="product-title" lang="ru">${e(p.name)}</h2><p class="source-price">${price(p)}</p><p class="source-status">${potText('Цена по публикации')} · ${date(p)}</p><p>${bi('Изготовим на заказ. Рана поможет подобрать размер и цвет, уточнит стоимость и срок. Растение в цену не входит, если в описании не указано иное.', 'Buyurtma asosida tayyorlaymiz. Rana o‘lcham va rang tanlashda yordam beradi, narx va muddatni aniqlaydi. Tavsifda ko‘rsatilmagan bo‘lsa, o‘simlik narxga kirmaydi.')}</p><a class="button button-gold" href="${draft(`Здравствуйте! Интересует ${p.name} из публикации от ${date(p)}. Подскажите, какие цвета и размеры есть и сколько займёт изготовление?`, `Assalomu alaykum! ${date(p)} sanadagi ${p.name} modeli qiziqtiryapti. Ranglari, o‘lchamlari va tayyorlash muddatini ayta olasizmi?`)}" target="_blank" rel="noopener noreferrer">${potText('Уточнить у Раны')}${icon('out')}</a><small>${bi('Откроется черновик в Telegram.', 'Telegramda xabar qoralamasi ochiladi.')}</small>
+      `<div class="pot-gallery"><div class="dialog-photo pot-main-photo">${picture(p, selected)}</div><div class="pot-thumbnails" role="group" aria-label="${potText('Фотографии предложения')}">${p.images.map((im, i) => `<button type="button" data-pot-photo="${i}" aria-label="${potText('Фотографии предложения')} ${i + 1}" aria-pressed="${i === selected}"><img src="${im.src}" alt="" width="${im.width}" height="${im.height}" loading="lazy"></button>`).join('')}</div></div><div class="dialog-copy"><h2 id="product-title" lang="ru">${e(p.name)}</h2><p class="source-price">${price(p)}</p><p class="source-status">${potText('Цена по публикации')} · ${date(p)}</p><p>${bi('Изготовим на заказ. Рана поможет подобрать размер и цвет, уточнит стоимость и срок. Растение в цену не входит, если в описании не указано иное.', 'Buyurtma asosida tayyorlaymiz. Rana o‘lcham va rang tanlashda yordam beradi, narx va muddatni aniqlaydi. Tavsifda ko‘rsatilmagan bo‘lsa, o‘simlik narxga kirmaydi.')}</p><a class="button button-gold" href="${draft(`Здравствуйте! Интересует ${p.name} из публикации от ${date(p)}. Подскажите, какие цвета и размеры есть и сколько займёт изготовление?`, `Assalomu alaykum! ${date(p)} sanadagi ${p.name} modeli qiziqtiryapti. Ranglari, o‘lchamlari va tayyorlash muddatini ayta olasizmi?`)}" target="_blank" rel="noopener noreferrer">${potText('Уточнить у Раны')}${icon('out')}</a><small>${bi('Откроется черновик в Telegram.', 'Telegramda xabar qoralamasi ochiladi.')}</small>
  <details><summary>${potText('Описание из публикации')}</summary><p class="source-description-full" lang="ru">${e(p.description)}</p>
  ${potReviewNotes(p)
    .map((n) => `<p class="catalog-review-note">${n}</p>`)

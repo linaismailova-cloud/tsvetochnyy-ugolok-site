@@ -36,8 +36,8 @@ export function social() {
     <article><h3>${icon('telegram')}Telegram</h3>
     <p>${bi('В канале Рана показывает новинки и цены. В тематических чатах можно обсудить уход, посмотреть фото покупателей и наши проекты, выбрать авторское кашпо и поучаствовать в розыгрыше.', 'Rana kanalda yangi o‘simliklar va narxlarni ko‘rsatadi. Guruhda parvarish haqida so‘rang, xaridorlarning suratlari va loyihalarimizni ko‘ring, qo‘lda ishlangan tuvaklarni toping va o‘yinlarda qatnashing.')}</p>
     <div class="actions">${external(channel, bi('Читать канал', 'Kanalni o‘qish'))}${external(club, bi('Все темы сообщества', 'Guruhdagi mavzular'))}</div></article>
-    <article><h3>${icon('instagram')}Instagram ${bi('Раны', '· Rana')}</h3>
-    <p>${bi('Хотите рассмотреть листья поближе и понять, как растение будет смотреться в комнате? У Раны ещё больше коротких видео с растениями и идеями для интерьера.', 'Barglarni yaqindan ko‘rib, o‘simlik xonaga qanday mos tushishini bilmoqchimisiz? Rananing sahifasida o‘simliklar va interyer haqida yana ko‘plab qisqa videolar bor.')}</p>
+    <article><h3>${icon('instagram')}${bi('Блог в Instagram', 'Instagramdagi blog')}</h3>
+    <p>${bi('Как будет смотреться монстера в гостиной или кротон у окна? В коротких видео «Цветочного уголка» можно рассмотреть растения вблизи и найти идеи для своего дома.', 'Monstera mehmonxonada, kroton esa deraza yonida qanday ko‘rinadi? «Gullar go‘shasi»ning qisqa videolarida o‘simliklarni yaqindan ko‘rib, uyingiz uchun g‘oyalar topasiz.')}</p>
     ${external(instagram, bi('Смотреть видео в Instagram', 'Instagramda videolarni ko‘rish'))}</article></div>
     <div class="reels" role="region" aria-label="${bi('Видео растений', 'O‘simliklar videolari')}" tabindex="0">${[
       ['monstera', 'Монстера', 'Monstera'],
