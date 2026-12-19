@@ -1,6 +1,6 @@
-import { progressiveRows, navCatalog, openDialog, bi, icon, draft } from './shop-ui.js?v=5';
+import { progressiveRows, openDialog, bi, icon, draft } from './shop-ui.js?v=6';
 import { pots } from './pots-data.js?v=3';
-import { language, updateLanguageLinks } from './i18n.js?v=3';
+import { language, updateLanguageLinks } from './i18n.js?v=6';
 const copy = {
   'Авторские горшки и кашпо': 'Mualliflik tuvaklari va kashpolar',
   Растения: 'O‘simliklar',
@@ -90,10 +90,9 @@ const card = (p) =>
 export function initPots() {
   const catalog = document.querySelector('#pot-root');
   if (!catalog) return;
-  const links = navCatalog('pots');
   catalog.insertAdjacentHTML(
     'afterbegin',
-    `<section class="catalog-section pots-section section wrap" id="pots">${links}<div class="catalog-heading"><h1>${potText('Авторские горшки и кашпо')}</h1></div>
+    `<section class="catalog-section pots-section section wrap" id="pots"><div class="catalog-heading"><h1>${potText('Авторские горшки и кашпо')}</h1></div>
  <p class="catalog-source-note">${bi('Изготовим под заказ. Цвет, размер, срок и цену согласуем перед изготовлением. Растения оплачиваются отдельно, если в описании не указано иное.', 'Buyurtma asosida tayyorlaymiz. Rang, hajm, muddat va narxni oldindan kelishamiz. Tavsifda boshqacha ko‘rsatilmagan bo‘lsa, o‘simliklar alohida to‘lanadi. Model nomlari rus tilida.')}</p><div class="filter-list" role="group" aria-label="${potText('Все предложения')}">${[
    ['all', 'Все предложения'],
    ['pot_planter', 'Горшки и кашпо'],

@@ -1,4 +1,4 @@
-import { language, languagePath, updateLanguageLinks } from './i18n.js?v=3';
+import { language, updateLanguageLinks } from './i18n.js?v=6';
 
 export const bi = (ru, uz) => (language === 'uz' ? uz : ru);
 export const channel = 'https://t.me/svetochniy_ugolok';
@@ -54,20 +54,6 @@ export function packSelect(id, selected = 'plain') {
       .map(([v, n]) => `<option value="${v}" ${selected === v ? 'selected' : ''}>${bi(...n)}</option>`)
       .join('')}</select>
     <small>${bi('Возможность и стоимость оформления уточнит Рана.', 'Bezatish imkoniyati va narxini Rana aniqlab beradi.')}</small></label>`;
-}
-export function navCatalog(current) {
-  return `<nav class="other-catalog" aria-label="${bi('Разделы каталога', 'Katalog bo‘limlari')}">
-  ${[
-    ['plants', bi('Растения', 'O‘simliklar')],
-    ['pots', bi('Горшки и кашпо', 'Tuvak va kashpolar')],
-    ['care', bi('Удобрения и аксессуары', 'O‘g‘it va aksessuarlar')],
-  ]
-    .filter(([key]) => current !== 'plants' || key !== 'pots')
-    .map(
-      ([k, n]) =>
-        `<a href="${languagePath(k === 'care' ? '/plants/#supplies' : `/${k}/#${k === 'plants' ? 'catalog' : 'pots'}`)}" ${k === current ? 'aria-current="page"' : ''}>${n}</a>`,
-    )
-    .join('')}</nav>`;
 }
 export function updateQuery(values) {
   const u = new URL(location.href);

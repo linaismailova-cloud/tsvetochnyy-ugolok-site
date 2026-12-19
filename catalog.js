@@ -1,7 +1,7 @@
-import { localizeCatalog, catalogText } from './catalog-i18n.js?v=3';
+import { localizeCatalog, catalogText } from './catalog-i18n.js?v=6';
 import { checkedAt } from './stock.js?v=3';
 import { products } from './catalog-data.js?v=4';
-import { t } from './i18n.js?v=3';
+import { t } from './i18n.js?v=6';
 import {
   bi,
   icon,
@@ -12,12 +12,11 @@ import {
   packSelect,
   packaging,
   progressiveRows,
-  navCatalog,
   updateQuery,
   openDialog,
   external,
   club,
-} from './shop-ui.js?v=5';
+} from './shop-ui.js?v=6';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>
@@ -91,12 +90,14 @@ export function initCatalog() {
   const params = new URLSearchParams(location.search);
   let scenario = params.get('mode') === 'gift' ? 'gift' : 'self';
   let category = types.some(([id]) => id === params.get('category')) ? params.get('category') : 'all';
-  section.innerHTML = `${navCatalog('plants')}
+  section.innerHTML = `<nav class="other-catalog" aria-label="${bi('Разделы каталога', 'Katalog bo‘limlari')}">
+    <a href="#catalog" aria-current="page">${bi('Растения', 'O‘simliklar')}</a>
+    <a href="#supplies">${bi('Удобрения и аксессуары', 'O‘g‘it va aksessuarlar')}</a></nav>
     <div class="catalog-heading"><h2>${catalogText('Найдите своё растение.')}</h2>
       <div class="scenario-switch" role="group" aria-label="${t('Для кого выбираете растение')}">
       <button data-scenario="self">${t('Для себя')}</button><button data-scenario="gift">${t('В подарок')}</button></div>
     </div>
-    <div class="catalog-hint"><p id="scenario-note"></p><a class="text-link" id="gift-link" href="#gift-builder">${t('Подобрать подарок')}${icon('down')}</a></div>
+    <div class="catalog-hint"><p id="scenario-note"></p><a class="text-link" id="gift-link" href="#gift-builder"><span></span>${icon('down')}</a></div>
     <div class="gift-collections" role="group" aria-label="${bi('Подборки подарков', 'Sovg‘a to‘plamlari')}" hidden>
       ${[
         ['flowering', 'p72', 'Цветущие', 'Gullaydiganlar'],
@@ -152,7 +153,9 @@ export function initCatalog() {
           'Выберите растение по опыту ухода, размеру или бюджету.',
           'Tajribangiz, o‘lcham va budjetga qarab o‘simlik tanlang.',
         );
-    section.querySelector('#gift-link').hidden = !gift;
+    section.querySelector('#gift-link span').textContent = gift
+      ? t('Подобрать подарок')
+      : bi('Помогите выбрать', 'Tanlashga yordam bering');
     section.querySelector('#catalog-count').textContent =
       bi('Найдено растений — ', 'Topilgan o‘simliklar — ') + list.length;
     section.querySelector('#catalog-empty').hidden = !!list.length;

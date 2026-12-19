@@ -1,6 +1,7 @@
-import { initPots, potText } from './pots.js?v=5';
-import { initCatalog } from './catalog.js?v=5';
-import { initReviews } from './reviews.js?v=5';
+import { initPots, potText } from './pots.js?v=6';
+import { initCatalog } from './catalog.js?v=6';
+import { plantSelection, initSelection } from './plant-selection.js?v=6';
+import { initReviews } from './reviews.js?v=6';
 import {
   t,
   language,
@@ -8,9 +9,7 @@ import {
   languageSwitcher,
   languagePath,
   updateLanguageLinks,
-  saveLanguageDraft,
-  restoreLanguageDraft,
-} from './i18n.js?v=3';
+} from './i18n.js?v=6';
 import {
   bi,
   channel,
@@ -19,19 +18,20 @@ import {
   external,
   icon,
   photo as storePhoto,
-  packaging,
-  packSelect,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=5';
-import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=5';
+} from './shop-ui.js?v=6';
+import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=6';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
 const photoSizes = {
   hero: [1122, 1402],
+  'care-full': [1400, 1050],
   rana: [1100, 1100],
   toma: [1100, 1100],
+  'office-plants': [1050, 1400],
+  'office-reception': [1050, 1400],
   'office-meeting': [1448, 1086],
   'catalog/review-4': [600, 800],
 };
@@ -73,7 +73,7 @@ const route = (url, label, cls = 'button') =>
 const photo = (name, alt, cls = '', eager = false) =>
   `<img class="${cls}" data-image="${name}" src="${asset(name)}" alt="${alt}" ${photoSizes[name] ? `width="${photoSizes[name][0]}" height="${photoSizes[name][1]}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
-const brand = `<a class="brand" href="/"><span>Цветочный<br>уголок</span><small>ТАШКЕНТ</small></a>`;
+const brand = `<a class="brand" href="/"><span>Цветочный<br><span>уголок</span></span><small>ТАШКЕНТ</small></a>`;
 const routes = [
   ['home', '/', 'Главная'],
   ['plants', '/plants/', 'Домой и в подарок'],
@@ -179,11 +179,11 @@ function shop() {
 
 <section class="catalog-section wrap section" id="catalog"></section>
 
-  ${supplies()}<div class="section-backdrop backdrop-gift">
-<section class="gift-section section wrap" id="gift-builder"><div><h2>${bi('Подберём подарок<br><em>вместе.</em>', 'Sovg‘ani birga<br><em>tanlaymiz.</em>')}</h2><p>Маме, преподавателю, любимому человеку — или просто в знак внимания. Выберите повод, а с растением поможем мы.</p><div class="gift-photo">${storePhoto('p21', bi('Подарочная корзина с суккулентом', 'Sukkulentli sovg‘a savati'))}</div></div><form id="gift-form" class="enquiry-form"><fieldset><legend>Кому выбираете подарок?</legend><div class="option-row">${['Маме', 'Преподавателю', 'Любимому человеку', 'Другому человеку'].map((s, i) => `<label><input type="radio" name="recipient" value="${s}" ${i === 0 ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>${packSelect('gift-pack', 'advice')}<label class="field-label" for="gift-budget">Ваш бюджет, сум <span>необязательно</span></label><input id="gift-budget" name="budget" type="text" inputmode="numeric" placeholder="Например, 250 000" maxlength="20"><label class="field-label" for="gift-note">Что важно учесть? <span>необязательно</span></label><textarea id="gift-note" name="note" rows="3" placeholder="Когда нужен подарок, есть ли у получателя опыт с растениями…" maxlength="600"></textarea><p class="form-note">Подготовим текст обращения. Вы сможете отредактировать и отправить его в Telegram.</p><button type="submit" class="button">Подобрать подарок${icon('arrow')}</button><div class="gift-preview" id="gift-preview" hidden><p class="gift-preview-title" role="status">Ваше обращение готово</p><p id="gift-message"></p><a id="gift-telegram" class="text-link" target="_blank" rel="noopener noreferrer">Открыть Telegram</a></div></form></section>
-</div><div class="section-backdrop backdrop-steps dark-surface">
+${supplies()}
+<div class="section-backdrop backdrop-steps dark-surface">
 <section class="purchase-section section wrap"><div class="section-heading"><h2>От выбора<br>до вашего дома.</h2><p>Подтвердим растение, состав заказа <br>и итоговую стоимость до оплаты.</p></div><ol class="purchase-steps"><li><span>1</span><h3>Вы выбираете</h3><p>Самостоятельно или вместе с Раной по фотографии вашего пространства.</p></li><li><span>2</span><h3>Мы согласуем</h3><p>Наличие, кашпо, цену и способ доставки. Оплата товара — до отправки.</p></li><li><span>3</span><h3>Вы получаете</h3><p>Растение и рекомендации по уходу. С вопросами можно обратиться к нам.</p></li></ol><div id="delivery" class="delivery-note"><h3>${icon('truck')}${bi('Доставка', 'Yetkazib berish')}</h3><p><strong>По Ташкенту</strong> — через сервисы доставки, за счёт покупателя.</p><p><strong>Другие города Узбекистана</strong> — отправка BTS Post.</p></div></section>
 </div>
+${plantSelection()}
 <section class="faq-section section wrap" id="plant-help"><div><h2>Хорошо знать<br>до покупки.</h2>${external(club, bi('Спросить в сообществе', 'Guruhda so‘rash'))}</div>${faq(
     [
       [
@@ -204,7 +204,7 @@ function shop() {
       ],
     ],
   )}</section>
-${contact('Не уверены,<br>что выбрать?', 'Покажите место или расскажите, кому выбираете подарок. Начнём с простого разговора.', 'Здравствуйте! Помогите, пожалуйста, выбрать растение.')}</main>`;
+</main>`;
 }
 
 function potsPage() {
@@ -212,14 +212,14 @@ function potsPage() {
 }
 function spaces() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small">Ресепшен · залы · переговорные<br>Рабочие пространства и зоны ожидания</p></div><figure class="spaces-hero-media">${storePhoto('office', bi('Озеленение кабинета. Фото покупателя', 'Ish xonasi. Xaridor surati'), true)}</figure></section>
+<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small">Ресепшен · залы · переговорные<br>Рабочие пространства и зоны ожидания</p></div><figure class="spaces-hero-media">${photo('office-plants', 'Вариант озеленения офисного пространства', '', true)}<figcaption>Идея размещения · визуализация из материалов</figcaption></figure></section>
 </div><div class="section-backdrop backdrop-retail">
-<section class="anonymous-project section wrap" id="project"><div class="project-copy"><h2>Зелень становится<br>частью пространства.</h2><p>${bi('Высокое растение у стены, зелёный акцент у окна или пара кашпо у входа. Учитываем свет, оставляем свободными проходы и подбираем размер под комнату.', 'Devor yonida baland o‘simlik, deraza oldida yashil manzara yoki kiraverishda ikkita kashpo. Yorug‘lik va xona o‘lchamini hisobga olib, yo‘laklarni ochiq qoldiramiz.')}</p>
-  <p class="media-disclosure">${bi('Фотографии наших покупателей', 'Xaridorlarimizning suratlari')}</p>
+<section class="anonymous-project section wrap" id="project"><div class="project-copy"><h2>Зелень становится<br>частью пространства.</h2><p>Для входной зоны и переговорной подбираем растения по высоте и освещению. Оставляем проходы свободными и сохраняем обзор со стойки ресепшен.</p>
+  <p class="media-disclosure">Визуализации из предложения. Без данных клиента.</p>
   ${route('#process', bi('Как мы работаем', 'Qanday ishlaymiz'), 'text-link')}</div>
-  <div class="project-photos">${photo('catalog/review-4', 'Сансевиерия')}${storePhoto('home', bi('Дерево в гостиной', 'Mehmonxonadagi daraxt'))}</div></section>
+  <div class="project-photos"><figure>${photo('office-reception', 'Обезличенный пример размещения растений у стойки ресепшен')}<figcaption>Входная зона</figcaption></figure><figure>${photo('office-meeting', 'Обезличенный вариант растений в переговорной')}<figcaption>Переговорная</figcaption></figure></div></section>
 </div>
-<section class="care-section section-backdrop backdrop-care dark-surface" id="care"><div class="wrap care-inner"><figure>${storePhoto('p11', bi('Асплениум Криспи', 'Asplenium Krispi'))}</figure><div><h2>Растения уже есть?<br>Возьмём заботу<br>на себя.</h2><p>Регулярный уход по подписке — для растений, которые вы приобрели у нас или раньше.</p><ul class="care-services"><li>${icon('water')}Полив и контроль грунта</li><li>${icon('leaf')}Очистка листьев</li><li>${icon('scissors')}Подкормка и обрезка</li><li>${icon('sun')}Осмотр и консультации</li></ul><p class="care-detail">Проверяем состояние растений, убираем сухие листья, помогаем сохранить аккуратный вид. Консультируем между плановыми визитами.</p>${enquiry('Здравствуйте! Интересует регулярный уход за растениями по подписке. Хочу обсудить количество растений, адрес и график визитов.', 'Обсудить уход по подписке', 'button button-gold')}<p class="care-terms">График и стоимость согласуем после оценки растений.</p></div></div></section>
+<section class="care-section section-backdrop backdrop-care dark-surface" id="care"><div class="wrap care-inner"><figure>${photo('care-full', 'Руки специалиста бережно очищают лист растения')}<figcaption>Иллюстрация услуги · ИИ-фотография</figcaption></figure><div><h2>Растения уже есть?<br>Возьмём заботу<br>на себя.</h2><p>Регулярный уход по подписке — для растений, которые вы приобрели у нас или раньше.</p><ul class="care-services"><li>${icon('water')}Полив и контроль грунта</li><li>${icon('leaf')}Очистка листьев</li><li>${icon('scissors')}Подкормка и обрезка</li><li>${icon('sun')}Осмотр и консультации</li></ul><p class="care-detail">Проверяем состояние растений, убираем сухие листья, помогаем сохранить аккуратный вид. Консультируем между плановыми визитами.</p>${enquiry('Здравствуйте! Интересует регулярный уход за растениями по подписке. Хочу обсудить количество растений, адрес и график визитов.', 'Обсудить уход по подписке', 'button button-gold')}<p class="care-terms">График и стоимость согласуем после оценки растений.</p></div></div></section>
 <div class="section-backdrop backdrop-team">
 <section class="process-section section wrap" id="process"><div class="section-heading"><h2>От идеи<br>до живого пространства.</h2><p>Учитываем свет, кондиционеры, <br>размеры помещения и ваш бюджет.</p></div><ol class="process-grid"><li><span>1</span><h3>Знакомство <br>и осмотр</h3><p>Вы рассказываете о задаче и присылаете фото. При необходимости организуем выезд.</p></li><li><span>2</span><h3>Подбор <br>и предложение</h3><p>Предлагаем растения, кашпо и размещение. Согласуем состав работ и смету.</p></li><li><span>3</span><h3>Подготовка <br>и размещение</h3><p>Готовим растения, при необходимости пересаживаем. Организуем доставку и установку.</p></li><li><span>4</span><h3>Дальнейшая <br>забота</h3><p>Объясняем уход или согласуем регулярное обслуживание командой.</p></li></ol></section>
 </div><div class="section-backdrop backdrop-steps dark-surface">
@@ -260,10 +260,7 @@ localize();
 updateLanguageLinks();
 window.addEventListener('hashchange', updateLanguageLinks);
 document.querySelectorAll('[data-language]').forEach((link) =>
-  link.addEventListener('click', () => {
-    updateLanguageLinks();
-    saveLanguageDraft();
-  }),
+  link.addEventListener('click', updateLanguageLinks),
 );
 
 const menuButton = document.querySelector('.menu-button');
@@ -274,6 +271,7 @@ function closeMenu() {
   menuButton.setAttribute('aria-label', t('Открыть меню'));
   menuButton.innerHTML = icon('menu');
 }
+matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   mobileMenu.hidden = !open;
@@ -310,30 +308,7 @@ if (page === 'plants' && location.hash === '#pots') {
 }
 if (page === 'plants') {
   initCatalog();
-
-  document.querySelector('#gift-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const budget = String(fd.get('budget') || '').trim();
-    const note = String(fd.get('note') || '').trim();
-    const pack = packaging[fd.get('pack')];
-    const text = `Здравствуйте! Хочу подобрать растение в подарок. Получатель: ${fd.get('recipient')}. Оформление: ${pack[0]}.${budget ? ` Бюджет: ${budget} сум.` : ''}${note ? ` Важно: ${note}` : ''} Подскажите варианты и состав комплекта.`;
-    const recipientsUz = {
-      Маме: 'Onamga',
-      Преподавателю: 'Ustozimga',
-      'Любимому человеку': 'Sevgan insonimga',
-      'Другому человеку': 'Boshqa kishiga',
-    };
-    const uz = `Assalomu alaykum! Sovg‘a uchun o‘simlik tanlamoqchiman. Kimga: ${recipientsUz[fd.get('recipient')] || 'Yaqin insonimga'}. Bezatish: ${pack[1]}.${budget ? ` Budjet: ${budget} so‘m.` : ''}${note ? ` Qo‘shimcha istaklar (asl matn): ${note}` : ''} Iltimos, variantlar va to‘plam tarkibini aytib bering.`;
-    document.querySelector('#gift-message').textContent = messageText(text, uz);
-    document.querySelector('#gift-telegram').href = telegram(text, uz);
-    const box = document.querySelector('#gift-preview');
-    box.hidden = false;
-    box.scrollIntoView({ block: 'nearest' });
-  });
-  document.querySelector('#gift-form').oninput = () =>
-    (document.querySelector('#gift-preview').hidden = true);
-  restoreLanguageDraft();
+  initSelection();
 }
 
 initReviews();

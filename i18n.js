@@ -156,7 +156,7 @@ export const translations = Object.freeze({
   "Идея размещения · визуализация из материалов": "Joylashtirish g‘oyasi · taqdimotdagi vizualizatsiya",
   "Зелень становится": "Yashillik makonning",
   "частью пространства.": "bir qismiga aylanadi.",
-  "Небольшой пример того, как можно оформить входную зону и переговорную: подобрать масштаб, сохранить свободные проходы и связать растения с интерьером.": "Kirish hududi va uchrashuv xonasini bezatish namunasi: mos o‘lchamni tanlash, yo‘laklarni ochiq qoldirish va o‘simliklarni interyer bilan uyg‘unlashtirish.",
+  "Для входной зоны и переговорной подбираем растения по высоте и освещению. Оставляем проходы свободными и сохраняем обзор со стойки ресепшен.": "Kirish hududi va uchrashuv xonasi uchun o‘simliklarni balandligi va yorug‘likka qarab tanlaymiz. Yo‘laklarni ochiq qoldiramiz va qabul peshtaxtasidan atrof ko‘rinib turishini hisobga olamiz.",
   "Визуализации из предложения. Без данных клиента.": "Taklifdagi vizualizatsiyalar. Mijoz ma’lumotlarisiz.",
   "Входная зона": "Kirish hududi",
   "Переговорная": "Uchrashuv xonasi",
@@ -324,30 +324,4 @@ export function languageSwitcher() {
 
 export function updateLanguageLinks() {
   for (const link of document.querySelectorAll('[data-language]')) link.setAttribute('href', languagePath(location.pathname + location.search + location.hash, link.dataset.language));
-}
-
-const draftKey = 'flower-corner-language-draft';
-export function saveLanguageDraft() {
-  const form = document.querySelector('#gift-form');
-  if (!form) return;
-  const values = new FormData(form);
-  try {
-    sessionStorage.setItem(draftKey, JSON.stringify({pack:values.get('pack'),recipient: values.get('recipient'), budget: values.get('budget'), note: values.get('note'), preview: !document.querySelector('#gift-preview').hidden}));
-  } catch { /* Form still works when browser storage is unavailable. */ }
-}
-
-export function restoreLanguageDraft() {
-  const form = document.querySelector('#gift-form');
-  if (!form) return;
-  try {
-    const stored = sessionStorage.getItem(draftKey);
-    if (!stored) return;
-    sessionStorage.removeItem(draftKey);
-    const draft = JSON.parse(stored);
-    for (const input of form.querySelectorAll('[name="recipient"]')) input.checked = input.value === draft.recipient;
-    if ([...form.elements.pack.options].some(o=>o.value===draft.pack)) form.elements.pack.value = draft.pack;
-    form.elements.budget.value = String(draft.budget || '').slice(0, 20);
-    form.elements.note.value = String(draft.note || '').slice(0, 600);
-    if (draft.preview) form.requestSubmit();
-  } catch { /* Ignore unavailable storage or an invalid temporary draft. */ }
 }
