@@ -1,5 +1,19 @@
-import { language } from './i18n.js?v=6';
-import { base, bi, channel, club, instagram, photo, icon, fmt, draft, external } from './shop-ui.js?v=6';
+import { language } from './i18n.js?v=10';
+import { textReviews } from './review-data.js?v=10';
+import {
+  esc,
+  openDialog,
+  base,
+  bi,
+  channel,
+  club,
+  instagram,
+  photo,
+  icon,
+  fmt,
+  draft,
+  external,
+} from './shop-ui.js?v=10';
 
 export function certificate() {
   return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang')}">
@@ -18,6 +32,7 @@ export function certificate() {
 
 export function matcher() {
   return `<div class="picker dark-surface backdrop-steps"><form class="wrap" action="/plants/#catalog" method="get" aria-label="${bi('Подбор растений', 'O‘simlik tanlash')}">
+    <input type="hidden" name="picked" value="1">
     <label>${bi('Для кого', 'Kim uchun')}<select name="mode"><option value="self">Для себя</option><option value="gift">В подарок</option></select></label>
     <label>${bi('Какие растения', 'Qanday o‘simliklar')}<select name="category">
       <option value="all">${bi('Все растения', 'Barcha o‘simliklar')}</option>
@@ -34,10 +49,10 @@ export function social() {
   return `<section class="community wrap section" id="community">
     <div><h2>${bi('Загляните в наш<br><em>зелёный уголок.</em>', '<em>Yashil go‘shamizga</em><br>marhamat.')}</h2>
     <article><h3>${icon('telegram')}Telegram</h3>
-    <p>${bi('В канале Рана показывает новинки и цены. В тематических чатах можно обсудить уход, посмотреть фото покупателей и наши проекты, выбрать авторское кашпо и поучаствовать в розыгрыше.', 'Rana kanalda yangi o‘simliklar va narxlarni ko‘rsatadi. Guruhda parvarish haqida so‘rang, xaridorlarning suratlari va loyihalarimizni ko‘ring, qo‘lda ishlangan tuvaklarni toping va o‘yinlarda qatnashing.')}</p>
+    <p>${bi('В канале — новинки и цены. В чатах можно спросить об уходе, посмотреть фото покупателей, выбрать кашпо и поучаствовать в розыгрышах.', 'Kanalda yangi o‘simliklar va narxlarni ko‘ring. Guruhlarda parvarish haqida so‘rang, xaridorlar suratlarini ko‘ring, tuvak tanlang va o‘yinlarda qatnashing.')}</p>
     <div class="actions">${external(channel, bi('Читать канал', 'Kanalni o‘qish'))}${external(club, bi('Все темы сообщества', 'Guruhdagi mavzular'))}</div></article>
     <article><h3>${icon('instagram')}${bi('Блог в Instagram', 'Instagramdagi blog')}</h3>
-    <p>${bi('Как будет смотреться монстера в гостиной или кротон у окна? В коротких видео «Цветочного уголка» можно рассмотреть растения вблизи и найти идеи для своего дома.', 'Monstera mehmonxonada, kroton esa deraza yonida qanday ko‘rinadi? «Gullar go‘shasi»ning qisqa videolarida o‘simliklarni yaqindan ko‘rib, uyingiz uchun g‘oyalar topasiz.')}</p>
+    <p>${bi('Как смотрится монстера в гостиной, а кротон у окна? В коротких видео показываем растения вблизи и в интерьере.', 'Mehmonxonada monstera, deraza yonida esa kroton qanday ko‘rinadi? Qisqa videolarda o‘simliklarni yaqindan va interyerda ko‘rsatamiz.')}</p>
     ${external(instagram, bi('Смотреть видео в Instagram', 'Instagramda videolarni ko‘rish'))}</article></div>
     <div class="reels" role="region" aria-label="${bi('Видео растений', 'O‘simliklar videolari')}" tabindex="0">${[
       ['monstera', 'Монстера', 'Monstera'],
@@ -46,7 +61,7 @@ export function social() {
     ]
       .map(
         ([key, ru, uz]) =>
-          `<figure><video controls muted loop playsinline preload="none" poster="${base}/assets/store/${key}.webp" src="${base}/assets/store/${key}.mp4" aria-label="${bi(ru, uz)}"></video><figcaption>${bi(ru, uz)}</figcaption></figure>`,
+          `<figure><video controls muted loop playsinline preload="none" poster="${base}/assets/store/${key}.webp" src="${base}/assets/store/${key}.mp4" aria-label="${bi(ru, uz)}"></video><figcaption><a class="text-link" href="/plants/?item=shop-${key}#catalog">${bi(ru, uz)}${icon('arrow')}</a></figcaption></figure>`,
       )
       .join('')}</div>
   </section>`;
@@ -90,63 +105,118 @@ export function supplies() {
       .join('')}
   </section>`;
 }
+
 export function proposal() {
-  return `<section class="section wrap proposal" id="proposal"><div>
-    <h2>${bi('Коммерческое<br><em>предложение.</em>', 'Tijorat<br><em>taklifi.</em>')}</h2>
-    <p>${bi('Выберите помещение и услуги. Мы подготовим текст запроса для Раны. В Telegram вы сможете дополнить его, приложить фотографии и отправить, когда будете готовы.', 'Xona va xizmat turini tanlang. Rana uchun so‘rov matnini tayyorlaymiz. Telegramda matnni tahrirlab, suratlarni qo‘shishingiz va tayyor bo‘lganda yuborishingiz mumkin.')}</p>
-    <div class="actions"><a class="text-link" href="${base}/assets/store/offer-${language}.pdf" download>${icon('download')}${bi('Скачать предложение в PDF', 'Taklifni PDF shaklida yuklab olish')}</a>
-    ${external(channel, bi('Открыть канал магазина', 'Do‘kon kanalini ochish'))}</div></div>
+  const options = (pairs) =>
+    pairs.map(([key, ru, uz]) => `<option value="${key}">${bi(ru, uz)}</option>`).join('');
+  return `<section class="section wrap proposal" id="proposal">
+    <div class="proposal-intro">
+      <h2>${bi('Расчёт <em>стоимости.</em>', 'Narxni <em>hisoblash.</em>')}</h2>
+      <p>${bi('В коммерческом предложении Рана укажет стоимость озеленения и ухода отдельно.', 'Rana tijorat taklifida ko‘kalamzorlashtirish va parvarish narxlarini alohida ko‘rsatadi.')}</p>
+    </div>
     <form class="enquiry-form" id="project-form">
-    <label>${bi('Где нужны растения?', 'Qayerga o‘simlik kerak?')}<select name="place">
-    ${[
-      ['Офис', 'Ofis'],
-      ['Кафе или ресторан', 'Kafe yoki restoran'],
-      ['Салон или студия', 'Salon yoki studiya'],
-      ['Дом или квартира', 'Uy yoki kvartira'],
-      ['Другое помещение', 'Boshqa xona'],
-    ]
-      .map((pair) => `<option>${bi(...pair)}</option>`)
-      .join('')}</select></label>
-    <label>${bi('Что вас интересует?', 'Qaysi xizmat kerak?')}<select name="service">
-    ${[
-      ['Озеленение под ключ', 'To‘liq ko‘kalamzorlashtirish'],
-      ['Регулярный уход', 'Muntazam parvarish'],
-      ['Озеленение и уход', 'Ko‘kalamzorlashtirish va parvarish'],
-    ]
-      .map((pair) => `<option>${bi(...pair)}</option>`)
-      .join('')}</select></label>
-    <label>${bi('Детали проекта', 'Loyiha tafsilotlari')}<textarea name="details" maxlength="400" rows="2" placeholder="${bi('Площадь, освещение, бюджет или сроки', 'Maydon, yorug‘lik, budjet yoki muddat')}"></textarea></label>
-    <details class="request-text"><summary>${bi('Посмотреть текст запроса', 'So‘rov matnini ko‘rish')}</summary><p></p></details>
-    <a class="button" id="request-quote" target="_blank" rel="noopener noreferrer">${bi('Запросить КП в Telegram', 'Telegramda taklif so‘rash')}${icon('telegram')}</a>
-    <small>${bi('Откроется черновик в личном чате с Раной.', 'Rana bilan shaxsiy chatda xabar qoralamasi ochiladi.')}</small>
-    </form></section>`;
+      <label>${bi('Помещение', 'Joy')}<select name="place">
+        ${options([
+          ['office', 'Офис', 'Ofis'],
+          ['restaurant', 'Кафе или ресторан', 'Kafe yoki restoran'],
+          ['studio', 'Салон или студия', 'Salon yoki studiya'],
+          ['home', 'Дом или квартира', 'Uy yoki kvartira'],
+          ['other', 'Другое помещение', 'Boshqa xona'],
+        ])}
+      </select></label>
+      <label>${bi('Услуга', 'Xizmat')}<select name="service">
+        ${options([
+          ['plants', 'Озеленение под ключ', 'To‘liq ko‘kalamzorlashtirish'],
+          ['care', 'Регулярный уход', 'Muntazam parvarish'],
+          ['both', 'Озеленение и уход', 'Ko‘kalamzorlashtirish va parvarish'],
+        ])}
+      </select></label>
+      <label>${bi('Детали проекта', 'Loyiha tafsilotlari')} <span>${bi('необязательно', 'ixtiyoriy')}</span>
+        <textarea name="details" maxlength="400" rows="2"></textarea>
+      </label>
+      <details class="request-text"><summary>${bi('Посмотреть текст запроса', 'So‘rov matnini ko‘rish')}</summary><p></p></details>
+      <a class="button" id="request-quote" target="_blank" rel="noopener noreferrer">${bi('Запросить расчёт', 'Narxni so‘rash')}${icon('telegram')}</a>
+      <small>${bi('В Telegram откроется черновик. Добавьте фото и отправьте запрос Ране.', 'Telegramda xabar qoralamasi ochiladi. Suratlarni qo‘shib, so‘rovni Ranaga yuboring.')}</small>
+    </form>
+    <div class="actions proposal-links">
+      <a class="text-link" href="${base}/assets/store/offer-${language}.pdf" download>${icon('download')}${bi('Обзор услуг в PDF', 'Xizmatlar haqida PDF')}</a>
+      ${external(channel, bi('Открыть канал магазина', 'Do‘kon kanalini ochish'))}
+    </div>
+  </section>`;
 }
+
 export function initProposal() {
   const form = document.querySelector('#project-form');
-  const box = form.querySelector('.request-text p');
+  const { place, service, details } = form.elements;
+  const preview = form.querySelector('.request-text');
+  const box = preview.querySelector('p');
   const link = form.querySelector('#request-quote');
+  const key = 'flower-corner-project-draft';
+  // Keep the draft in this tab only while changing languages. Store option IDs, not translated labels.
+  document.querySelectorAll('[data-language]').forEach((a) =>
+    a.addEventListener('click', (event) => {
+      if (a.dataset.language === language || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      try {
+        sessionStorage.setItem(
+          key,
+          JSON.stringify({
+            place: place.value,
+            service: service.value,
+            details: details.value,
+            open: preview.open,
+          }),
+        );
+      } catch {
+        /* The form also works when the browser blocks storage. */
+      }
+    }),
+  );
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (saved) {
+      sessionStorage.removeItem(key);
+      const state = JSON.parse(saved);
+      for (const select of [place, service]) {
+        if (Array.from(select.options).some((o) => o.value === state[select.name]))
+          select.value = state[select.name];
+      }
+      if (typeof state.details === 'string') details.value = state.details.slice(0, details.maxLength);
+      preview.open = state.open === true;
+    }
+  } catch {
+    /* Ignore unavailable storage or invalid temporary data. */
+  }
   function prepare() {
-    const f = new FormData(form);
-    const details = f.get('details').trim();
-    const msg =
+    const care = service.value === 'care';
+    details.placeholder = care
+      ? bi(
+          'Сколько растений, в каком районе и как часто нужен уход?',
+          'O‘simliklar soni, tuman va parvarish jadvali',
+        )
+      : bi('Площадь, освещение, бюджет или сроки', 'Maydon, yorug‘lik, budjet yoki muddat');
+    const msg = [
       bi(
         'Здравствуйте, Рана! Прошу подготовить коммерческое предложение.',
         'Assalomu alaykum, Rana! Tijorat taklifini tayyorlab berishingizni so‘rayman.',
-      ) +
-      '\n' +
-      bi('Помещение: ', 'Joy: ') +
-      f.get('place') +
-      '\n' +
-      bi('Услуга: ', 'Xizmat: ') +
-      f.get('service') +
-      (details ? '\n' + bi('Детали: ', 'Tafsilotlar: ') + details : '') +
-      '\n' +
-      bi(
-        'Подскажите, пожалуйста, какие фото и размеры нужны для расчёта стоимости и сроков?',
-        'Narx va muddatni hisoblash uchun qanday suratlar va o‘lchamlar kerak?',
-      );
+      ),
+      bi('Помещение: ', 'Joy: ') + place.selectedOptions[0].textContent,
+      bi('Услуга: ', 'Xizmat: ') + service.selectedOptions[0].textContent,
+      details.value.trim() && bi('Детали: ', 'Tafsilotlar: ') + details.value.trim(),
+      care
+        ? bi(
+            'Подскажите, пожалуйста, график визитов и стоимость ухода в месяц.',
+            'Iltimos, tashrif jadvali va oylik parvarish narxini ayting.',
+          )
+        : bi(
+            'Подскажите, пожалуйста, какие фото и размеры нужны для расчёта стоимости и сроков?',
+            'Narx va muddatni hisoblash uchun qanday suratlar va o‘lchamlar kerak?',
+          ),
+    ]
+      .filter(Boolean)
+      .join('\n');
     box.textContent = msg;
-    link.href = 'https://t.me/RM_3112?text=' + encodeURIComponent(msg);
+    link.href = draft(msg, msg);
   }
   form.oninput = prepare;
   form.onchange = prepare;
@@ -157,4 +227,33 @@ export function initProposal() {
   };
   window.addEventListener('pageshow', prepare);
   prepare();
+
+  const trigger = document.querySelector('[aria-controls="office-review"]');
+  if (trigger) trigger.onclick = () => openDialog(document.querySelector('#office-review'), trigger);
+}
+
+export function realProject() {
+  const review = textReviews.find((r) => r.id === '18');
+  if (!review?.image) return '';
+  const src = `${base}/assets/reviews/${review.image}`;
+  const alt = bi(
+    'Фотографии из офиса клиента. У окна стоят растения разной высоты, на столе — композиция с подсветкой.',
+    'Mijoz ofisidan suratlar. Deraza yonida turli balandlikdagi o‘simliklar, stolda chiroqli kompozitsiya.',
+  );
+  return `<section class="section wrap real-project" id="office">
+    <div class="office-copy">
+      <h2>${bi('Офис глазами <em>клиента.</em>', 'Ofis <em>mijoz nigohida.</em>')}</h2>
+      <p>${bi('Посмотрите, как растения разной высоты сочетаются у окна. А на столе нашлось место для небольшой композиции с подсветкой.', 'Deraza yonida turli balandlikdagi o‘simliklar qanday uyg‘unlashganini ko‘ring. Stolda esa chiroqli kichik kompozitsiyaga joy topildi.')}</p>
+      <blockquote lang="ru">«${esc(review.quote)}»</blockquote>
+      <p class="office-source">${bi('Отзыв из Telegram', 'Telegramdagi mijoz fikri')}</p>
+    </div>
+    <button class="office-photo" type="button" aria-controls="office-review" aria-haspopup="dialog">
+      <span class="office-collage"><img src="${src}" width="324" height="435" loading="lazy" alt="${alt}"></span>
+      <span class="text-link">${icon('plus')}${bi('Открыть оригинал отзыва', 'Fikrning asl nusxasini ko‘rish')}</span>
+    </button>
+    <dialog id="office-review" aria-label="${bi('Отзыв об озеленении офиса', 'Ofisni ko‘kalamzorlashtirish haqida fikr')}">
+      <button type="button" class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>
+      <img src="${src}" alt="${alt}" width="324" height="435" loading="lazy">
+    </dialog>
+  </section>`;
 }

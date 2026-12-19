@@ -1,5 +1,5 @@
 // Photos and offer details are kept even when the shop removes a listing.
-import {listedIds} from './stock.js?v=3';
+import {listedIds} from './stock.js?v=10';
 const records = [
   {
     "id": "shop-p88",

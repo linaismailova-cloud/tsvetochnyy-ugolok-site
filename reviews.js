@@ -1,40 +1,63 @@
-import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=6';
-import { textReviews, screenReviews, prizeReviews } from './review-data.js?v=4';
+import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=10';
+import { textReviews, screenReviews, prizeReviews } from './review-data.js?v=10';
 
-const groups = {
-  text: textReviews,
-  screen: screenReviews,
-  prize: prizeReviews,
+// The first pair combines a relevant customer quote with a photo. These IDs
+// refer to the unedited captions and photographs in review-data.js.
+const topics = {
+  plants: {
+    text: ['33', '39', '44', '89', 'm12', 'm14'],
+    screen: ['35', '36', '60', 'm1', 'm18', 'm28'],
+  },
+  gift: {
+    text: ['8', '46'],
+    screen: ['m3', '49', '1', '91'],
+  },
+  pots: {
+    text: ['m11', '83'],
+    screen: ['12', '27', '7', '13', '9', '3'],
+  },
+  spaces: {
+    text: ['45', '94'],
+    screen: ['22', '27', '79', '90', '43', '76'],
+  },
 };
+
+function currentTopic() {
+  const page = document.body.dataset.page;
+  return page === 'plants' && new URLSearchParams(location.search).get('mode') === 'gift' ? 'gift' : page;
+}
+
+// Keep the original text/screenshot balance. Show giveaway prizes late and
+// explicitly label them so they cannot be mistaken for purchases.
 const layout = [
   'text',
   'screen',
   'text',
   'screen',
+  'text',
+  'screen',
+  'screen',
+  'text',
+  'screen',
+  'text',
+  'screen',
+  'text',
   'prize',
-  'text',
-  'screen',
-  'text',
-  'screen',
-  'screen',
-  'text',
-  'screen',
-  'text',
   'screen',
   'prize',
 ];
-const storageKey = 'tsvetochnyy-ugolok:reviews:v1';
+const storageKey = 'tsvetochnyy-ugolok:reviews:v2:';
 
-function read(storage) {
+function read(storage, topic) {
   try {
-    return JSON.parse(window[storage].getItem(storageKey)) || {};
+    return JSON.parse(window[storage].getItem(storageKey + topic)) || {};
   } catch {
     return {};
   }
 }
-function save(storage, value) {
+function save(storage, topic, value) {
   try {
-    window[storage].setItem(storageKey, JSON.stringify(value));
+    window[storage].setItem(storageKey + topic, JSON.stringify(value));
   } catch {
     // When storage is disabled the current page can still show the full carousel.
   }
@@ -49,12 +72,9 @@ function shuffled(items) {
   return copy;
 }
 
-// A separate queue for each format keeps the mix stable across pages.
-// Finish the current round before reusing a review. Delay the last set across a round boundary.
-function draw(group, count, previous) {
-  const ids = groups[group].map((r) => r.id);
-  const known = (list) =>
-    Array.isArray(list) ? [...new Set(list.filter((id) => ids.includes(id)))] : [];
+// A queue per pool rotates the archive without repeating the previous session.
+function draw(ids, count, previous) {
+  const known = (list) => (Array.isArray(list) ? [...new Set(list.filter((id) => ids.includes(id)))] : []);
   const last = known(previous?.last);
   const queue = known(previous?.queue);
   if (queue.length < count) {
@@ -66,27 +86,48 @@ function draw(group, count, previous) {
   return { last: picked, queue };
 }
 
-function selection() {
-  let { ids } = read('sessionStorage');
+function selection(topic) {
+  const priority = topics[topic] || {};
+  // On the pots page two captions about pots lead as text, still with their
+  // original screenshot. The office case (18) is already on the spaces page.
+  const groups = {
+    text: textReviews
+      .filter((r) => topic !== 'spaces' || r.id !== '18')
+      .concat(screenReviews.filter((r) => priority.text?.includes(r.id))),
+    screen: screenReviews.filter((r) => !priority.text?.includes(r.id)),
+    prize: prizeReviews,
+  };
+  let { ids } = read('sessionStorage', topic);
   const valid =
     Array.isArray(ids) &&
     ids.length === layout.length &&
     new Set(ids).size === layout.length &&
     layout.every((group, i) => groups[group].some((r) => r.id === ids[i]));
   if (!valid) {
-    const history = read('localStorage');
+    const history = read('localStorage', topic);
     const next = {};
     const picks = {};
-    for (const group of Object.keys(groups)) {
-      next[group] = draw(group, layout.filter((g) => g === group).length, history[group]);
-      picks[group] = next[group].last.slice();
+    for (const [group, reviews] of Object.entries(groups)) {
+      const pool = reviews.map((r) => r.id);
+      const matching = pool.filter((id) => priority[group]?.includes(id));
+      // A single eligible review cannot rotate. Leave it in the main pool.
+      const other = matching.length < 2 ? pool : pool.filter((id) => !matching.includes(id));
+      const count = layout.filter((g) => g === group).length;
+      const leadCount = Math.min(2, Math.floor(matching.length / 2));
+      const lead = draw(matching, leadCount, history[group]?.lead);
+      const rest = draw(other, count - leadCount, history[group]?.rest);
+      next[group] = { lead, rest };
+      picks[group] = [...lead.last, ...rest.last];
     }
-    // Open with a substantive quote whenever possible.
-    const lead = picks.text.findIndex((id) => textReviews.find((r) => r.id === id).quote.length >= 65);
-    if (lead > 0) picks.text.unshift(...picks.text.splice(lead, 1));
+    if (!priority.text) {
+      const lead = picks.text.findIndex((id) =>
+        groups.text.some((r) => r.id === id && r.image && r.quote.length >= 65),
+      );
+      if (lead > 0) picks.text.unshift(...picks.text.splice(lead, 1));
+    }
     ids = layout.map((group) => picks[group].shift());
-    save('sessionStorage', { ids });
-    save('localStorage', next);
+    save('sessionStorage', topic, { ids });
+    save('localStorage', topic, next);
   }
   return ids.map((id, i) => ({
     ...groups[layout[i]].find((r) => r.id === id),
@@ -105,7 +146,7 @@ function card(story, index) {
   const text = story.format === 'text';
   const date = story.date.split('-').reverse().join('.');
   const action = text ? original : enlarge;
-  const source = story.format === 'prize' ? bi('Розыгрыш', 'O‘yin') : 'Telegram';
+  const source = story.format === 'prize' ? bi('Выигрыш', 'Yutuq') : 'Telegram';
   return `<figure class="customer-story" data-review="${story.id}" data-format="${story.format}">
     ${text ? quote(story) : `<div class="review-image">${screenshot(story)}</div>`}
     <figcaption>
@@ -120,7 +161,7 @@ function card(story, index) {
   </figure>`;
 }
 
-function initViewer(grid, stories) {
+function initViewer(grid, storyAt) {
   const dialog = document.createElement('dialog');
   dialog.className = 'review-viewer';
   dialog.setAttribute('aria-label', bi('Отзыв из Telegram', 'Telegramdagi fikr'));
@@ -131,7 +172,7 @@ function initViewer(grid, stories) {
     const target = e.target.closest('.review-image, .review-open');
     if (!target) return;
     const trigger = target.closest('figure').querySelector('.review-open');
-    const story = stories[Number(trigger.dataset.index)];
+    const story = storyAt(Number(trigger.dataset.index));
     dialog.style.removeProperty('--aspect');
     image.onload = () => dialog.style.setProperty('--aspect', image.naturalWidth / image.naturalHeight);
     image.lang = story.lang;
@@ -142,7 +183,9 @@ function initViewer(grid, stories) {
 }
 
 export function initReviews() {
-  const stories = selection();
+  let topic = currentTopic();
+  let stories = selection(topic);
+  const byTopic = new Map([[topic, stories]]);
   const controls = bi('Управление отзывами', 'Fikrlarni boshqarish');
   const html = `<section class="customer-stories section" id="reviews" aria-label="${bi('Отзывы покупателей', 'Xaridorlar fikrlari')}"><div class="wrap">
     <div class="stories-heading"><h2>${bi('Отзывы <em>покупателей.</em>', 'Xaridorlar <em>fikrlari.</em>')}</h2>
@@ -160,7 +203,7 @@ export function initReviews() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let stopped = reduced.matches;
   let position = 0;
-  initViewer(grid, stories);
+  initViewer(grid, (index) => stories[index]);
   grid.addEventListener('click', () => setPaused(true));
 
   function setPaused(value) {
@@ -198,6 +241,15 @@ export function initReviews() {
       section.querySelector(next ? '[data-next]' : '[data-prev]').focus({ preventScroll: true });
     change(next ? 1 : -1);
   });
+  document.addEventListener('catalog:change', () => {
+    const next = currentTopic();
+    if (topic === next) return;
+    topic = next;
+    if (!byTopic.has(topic)) byTopic.set(topic, selection(topic));
+    stories = byTopic.get(topic);
+    position = 0;
+    paint();
+  });
   mobile.addEventListener('change', paint);
   reduced.addEventListener('change', () => setPaused(reduced.matches));
 
@@ -205,20 +257,35 @@ export function initReviews() {
   grid.addEventListener(
     'touchstart',
     (e) => {
-      start = e.touches.length === 1 ? e.touches[0] : null;
+      start = e.touches.length === 1 ? { point: e.touches[0], time: e.timeStamp } : null;
     },
     { passive: true },
   );
+  grid.addEventListener('touchcancel', () => {
+    start = null;
+  });
   grid.addEventListener(
     'touchend',
     (e) => {
       if (!start) return;
-      const end = e.changedTouches[0];
-      const dx = end.clientX - start.clientX;
-      if (Math.abs(dx) > 55 && Math.abs(end.clientY - start.clientY) < 48) change(dx < 0 ? 1 : -1);
+      const { point, time } = start;
       start = null;
+      const end = e.changedTouches[0];
+      const dx = end.clientX - point.clientX;
+      const dy = end.clientY - point.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dy) < 48) {
+        change(dx < 0 ? 1 : -1);
+      } else if (e.cancelable && Math.hypot(dx, dy) < 8 && e.timeStamp - time < 400) {
+        // Some touch browsers suppress a click just after a swipe. Activate
+        // the same button on a short stationary image tap, exactly once.
+        const photo = e.target.closest('.review-image');
+        if (photo) {
+          e.preventDefault();
+          photo.closest('figure').querySelector('.review-open').click();
+        }
+      }
     },
-    { passive: true },
+    { passive: false },
   );
   let visible = false;
   new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(grid);
@@ -227,6 +294,7 @@ export function initReviews() {
     if (
       visible &&
       !stopped &&
+      !start &&
       !document.hidden &&
       !(pointer.matches && grid.matches(':hover')) &&
       !document.querySelector('dialog[open]')

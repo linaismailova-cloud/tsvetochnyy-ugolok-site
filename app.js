@@ -1,7 +1,8 @@
-import { initPots, potText } from './pots.js?v=9';
-import { initCatalog } from './catalog.js?v=6';
-import { plantSelection, initSelection } from './plant-selection.js?v=6';
-import { initReviews } from './reviews.js?v=6';
+import { initAnalytics } from './analytics.js?v=10';
+import { initPots, potText } from './pots.js?v=10';
+import { initCatalog } from './catalog.js?v=10';
+import { plantSelection, initSelection } from './plant-selection.js?v=10';
+import { initReviews } from './reviews.js?v=10';
 import {
   t,
   language,
@@ -9,7 +10,7 @@ import {
   languageSwitcher,
   languagePath,
   updateLanguageLinks,
-} from './i18n.js?v=6';
+} from './i18n.js?v=10';
 import {
   bi,
   channel,
@@ -20,8 +21,8 @@ import {
   photo as storePhoto,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=6';
-import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=9';
+} from './shop-ui.js?v=10';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=10';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
@@ -128,18 +129,18 @@ function proof() {
   return `<div class="proof wrap">
   <p><span>2 700+</span>${bi('растений продано', 'o‘simlik sotildi')}</p>
   <p><span>30+</span>${bi('проектов реализовано', 'loyiha bajarildi')}</p>
-  <p><span>200+</span>${bi('довольных клиентов', 'mamnun mijozlar')}</p></div>`;
+  <p><a class="proof-reviews" href="#reviews" title="${bi('200+ довольных клиентов. Читать отзывы','200+ mamnun mijozlar. Fikrlarni o‘qish')}"><span>200+</span> ${bi('довольных клиентов', 'mamnun mijozlar')}</a></p></div>`;
 }
 
 function team() {
   return `<div class="section-backdrop backdrop-team">
-<section class="team-section section wrap" id="team"><div class="team-intro"><h2>Мама и дочь.<br><em>Одно любимое дело.</em></h2><p>Мы — Рана и Тома, дочь и мама. «Цветочный уголок» — наше семейное дело и общая любовь к растениям.</p><p>Помогаем выбрать растение под ваше пространство, объясняем уход и остаёмся на связи после покупки.</p>${route('/plants/#catalog', bi('Выбрать растение', 'O‘simlik tanlash'), 'text-link')}</div><div class="team-portraits"><article><div class="portrait-media">${photo('rana', 'Рана — владелица Цветочного уголка')}</div><h3>Рана</h3><p>Владелица «Цветочного уголка»</p></article><article><div class="portrait-media">${photo('toma', 'Тома — специалист Цветочного уголка, мама Раны')}</div><h3>Тома</h3><p>Специалист «Цветочного уголка»</p></article></div></section>
+<section class="team-section section wrap" id="team"><div class="team-intro"><h2>Мама и дочь.<br><em>Одно любимое дело.</em></h2><p>${bi('«Цветочный уголок» — наше семейное дело. Вместе мы выбираем растения, делаем кашпо и озеленяем дома и офисы.', '«Gullar go‘shasi» — oilaviy ishimiz. Birgalikda o‘simliklar tanlaymiz, tuvaklar yasaymiz, uy va ofislarni ko‘kalamzorlashtiramiz.')}</p><p>${bi('Покажите нам, где будет стоять растение. Подскажем, хватит ли ему света и как за ним ухаживать.', 'O‘simlik turadigan joyni ko‘rsating. Unga yorug‘lik yetarlimi va qanday parvarish kerakligini aytamiz.')}</p>${route('/plants/#catalog', bi('Выбрать растение', 'O‘simlik tanlash'), 'text-link')}</div><div class="team-portraits"><article><div class="portrait-media">${photo('rana', 'Рана — владелица Цветочного уголка')}</div><h3>Рана</h3><p>Владелица «Цветочного уголка»</p></article><article><div class="portrait-media">${photo('toma', 'Тома — специалист Цветочного уголка, мама Раны')}</div><h3>Тома</h3><p>Специалист «Цветочного уголка»</p></article></div></section>
 </div>`;
 }
 
 function home() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero home-hero wrap"><div class="hero-copy"><h1>Растения,<br>с которыми<br><em class="hero-accent">хочется жить.</em></h1><p class="hero-description">Подбираем растения для дома и подарков. Озеленяем пространства и берём заботу о них на себя.</p><div class="hero-actions">${route('/plants/#catalog', 'Выбрать растение', 'button button-gold')}${route('/spaces/', 'Озеленить пространство', 'button button-outline')}</div><p class="hero-small"><span>${bi('Доставка по Ташкенту и в другие города Узбекистана.', 'Toshkent va O‘zbekistonning boshqa shaharlariga yetkazib beramiz.')}</span> <a class="text-link" href="/plants/#delivery">${bi('Условия доставки', 'Yetkazib berish shartlari')}${icon('arrow')}</a></p></div><figure class="hero-media">${photo('hero', 'Крупные растения в светлом домашнем интерьере', '', true)}<figcaption>Идея для вашего интерьера · ИИ-визуализация</figcaption></figure></section>
+<section class="hero home-hero wrap"><div class="hero-copy"><h1>Растения,<br>с которыми<br><em class="hero-accent">хочется жить.</em></h1><p class="hero-description">${bi('Мы — Рана и Тома, дочь и мама из Ташкента. Подберём растение для дома или в подарок, объясним уход и останемся на связи после покупки.', 'Biz Toshkentlik ona va qiz — Toma va Ranamiz. Uyingizga yoki sovg‘aga o‘simlik tanlaymiz, parvarishini tushuntiramiz va xariddan keyin ham aloqada bo‘lamiz.')}</p><div class="hero-actions">${route('/plants/#catalog', 'Выбрать растение', 'button button-gold')}${route('/spaces/', 'Озеленить пространство', 'button button-outline')}</div><p class="hero-small"><a class="text-link" href="/plants/#delivery">${bi('Доставка по Ташкенту и Узбекистану', 'Toshkent va O‘zbekiston bo‘ylab yetkazish')}${icon('arrow')}</a></p></div><figure class="hero-media">${photo('hero', 'Крупные растения в светлом домашнем интерьере', '', true)}<figcaption>Идея для вашего интерьера · ИИ-визуализация</figcaption></figure></section>
 </div>${proof()}${matcher()}${team()}${social()}<div class="section-backdrop backdrop-services dark-surface">
 <section class="service-intro section wrap"><div class="rooms">
    <figure>${photo('office-meeting', 'Вариант размещения крупных растений в переговорной')}<figcaption>Пример размещения · визуализация</figcaption></figure>
@@ -159,7 +160,7 @@ function home() {
     ]
       .map(
         ([img, ru, uz], i) =>
-          `<a href="/plants/?mode=${i < 3 ? 'self' : 'gift'}&amp;q=${encodeURIComponent(ru.split(' ')[0])}#catalog" aria-label="${bi(ru, uz)}">${storePhoto(img, bi(ru, uz))}</a>`,
+          `<a href="/plants/?mode=${i < 3 ? 'self' : 'gift'}&amp;item=shop-${img}#catalog" aria-label="${bi(ru, uz)}">${storePhoto(img, bi(ru, uz))}</a>`,
       )
       .join(
         '',
@@ -221,10 +222,12 @@ function spaces() {
 </div>
 ${proposal()}
 <section class="care-section section-backdrop backdrop-care dark-surface" id="care"><div class="wrap care-inner"><figure>${photo('care-full', 'Руки специалиста бережно очищают лист растения')}<figcaption>Иллюстрация услуги · ИИ-фотография</figcaption></figure><div><h2>Растения уже есть?<br>Возьмём заботу<br>на себя.</h2><p>Регулярный уход по подписке — для растений, которые вы приобрели у нас или раньше.</p><ul class="care-services"><li>${icon('water')}Полив и контроль грунта</li><li>${icon('leaf')}Очистка листьев</li><li>${icon('scissors')}Подкормка и обрезка</li><li>${icon('sun')}Осмотр и консультации</li></ul><p class="care-detail">Проверяем состояние растений, убираем сухие листья, помогаем сохранить аккуратный вид. Консультируем между плановыми визитами.</p>${enquiry('Здравствуйте! Интересует регулярный уход за растениями по подписке. Хочу обсудить количество растений, адрес и график визитов.', 'Обсудить уход по подписке', 'button button-gold')}<p class="care-terms">График и стоимость согласуем после оценки растений.</p></div></div></section>
+${realProject()}
 <div class="section-backdrop backdrop-team">
 <section class="process-section section wrap" id="process"><div class="section-heading"><h2>От идеи<br>до живого пространства.</h2><p>Учитываем свет, кондиционеры, <br>размеры помещения и ваш бюджет.</p></div><ol class="process-grid"><li><span>1</span><h3>Знакомство <br>и осмотр</h3><p>Вы рассказываете о задаче и присылаете фото. При необходимости организуем выезд.</p></li><li><span>2</span><h3>Подбор <br>и предложение</h3><p>Предлагаем растения, кашпо и размещение. Согласуем состав работ и смету.</p></li><li><span>3</span><h3>Подготовка <br>и размещение</h3><p>Готовим растения, при необходимости пересаживаем. Организуем доставку и установку.</p></li><li><span>4</span><h3>Дальнейшая <br>забота</h3><p>Объясняем уход или согласуем регулярное обслуживание командой.</p></li></ol></section>
 </div><div class="section-backdrop backdrop-steps dark-surface">
-<section class="cost-section section wrap"><h2>Понятный состав.<br>Понятный расчёт.</h2><div class="cost-formats"><article><h3>Озеленение и разовые работы</h3><p>Растения, кашпо, подготовка и согласованные работы на объекте. Стоимость зависит от размеров, количества и условий размещения.</p><ul><li>Подбор растений и оформления</li><li>Пересадка и подготовка при необходимости</li><li>Доставка и установка по согласованию</li></ul></article><article><h3>Регулярный уход</h3><p>Отдельное обслуживание с согласованным графиком. Можно заказать для существующих растений без нового озеленения.</p><ul><li>Плановые визиты специалистов</li><li>Уход с учётом состояния растений</li><li>Консультации между визитами</li></ul></article></div><p class="cost-note">Разовые расходы и ежемесячное обслуживание показываем отдельно. Объём работ, материалы и дополнительные услуги согласуем до начала.</p></section>
+<section class="cost-section section wrap"><h2>Понятный состав.<br>Понятный расчёт.</h2><div class="cost-formats"><article><h3>Озеленение и разовые работы</h3><p>Растения, кашпо, подготовка и согласованные работы на объекте. Стоимость зависит от размеров, количества и условий размещения.</p><ul><li>Подбор растений и оформления</li><li>Пересадка и подготовка при необходимости</li><li>Доставка и установка по согласованию</li></ul></article><article><h3>Регулярный уход</h3><p>Отдельное обслуживание с согласованным графиком. Можно заказать для существующих растений без нового озеленения.</p><ul><li>Плановые визиты специалистов</li><li>Уход с учётом состояния растений</li><li>Консультации между визитами</li></ul></article></div><p class="cost-note">Разовые расходы и ежемесячное обслуживание показываем отдельно. Объём работ, материалы и дополнительные услуги согласуем до начала.</p>
+  ${route('#proposal', bi('Запросить расчёт', 'Hisob-kitobni so‘rash'), 'button button-gold cost-request')}</section>
 </div>
 <section class="faq-section section wrap"><h2>Обсудим важное<br>заранее.</h2>${faq([
     [
@@ -289,6 +292,9 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => {
   if (!e.composedPath().includes(document.querySelector('.site-header'))) closeMenu();
 });
+document.querySelector('.site-header').addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && !mobileMenu.hidden) closeMenu();
+});
 mobileMenu.addEventListener('click', (e) => {
   if (e.target.closest('a')) closeMenu();
 });
@@ -314,6 +320,7 @@ if (page === 'plants') {
 
 initReviews();
 initDialogs();
+initAnalytics();
 
 if (location.hash === '#gift-intro') location.replace('#catalog');
 if (location.hash)

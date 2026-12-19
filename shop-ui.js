@@ -1,4 +1,4 @@
-import { language, updateLanguageLinks } from './i18n.js?v=6';
+import { language, languagePath, updateLanguageLinks } from './i18n.js?v=10';
 
 export const bi = (ru, uz) => (language === 'uz' ? uz : ru);
 export const channel = 'https://t.me/svetochniy_ugolok';
@@ -18,6 +18,8 @@ export const external = (url, label, cls = 'text-link') =>
 export const photo = (src, alt, eager = false) =>
   `<img src="${picturePath(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const strokes = {
+  gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C12 1 4 2 6 6Q7 8 12 8C12 1 20 2 18 6Q17 8 12 8',
+  link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   out: 'M5 19 19 5M6 5h13v13',
   prev: 'm14 5-7 7 7 7',
@@ -30,14 +32,12 @@ const strokes = {
   scissors: 'M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 15 21 3M9 9l12 12',
   leaf: 'M20 3C12 3 4 4 4 12a7 7 0 0 0 7 7c8 0 9-9 9-16ZM3 21 14 10',
   telegram: 'm2 10 19-7-4 18-6-5-3 2-1-5 10-7-8 8 2 2M2 10l5 3',
-  instagram:
-    'M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.5 6.5v.3',
+  instagram: 'M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.5 6.5v.3',
   pause: 'M8 5v14M16 5v14',
   play: 'M7 4v16l12-8z',
   plus: 'M4 12h16M12 4v16',
   up: 'M5 14l7-7 7 7',
-  truck:
-    'M3 16V6h11v10H8m6-7h4l3 4v3h-2M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  truck: 'M3 16V6h11v10H8m6-7h4l3 4v3h-2M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
   download: 'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5',
 };
 export const icon = (name) =>
@@ -58,7 +58,7 @@ export function packSelect(id, selected = 'plain') {
 export function updateQuery(values) {
   const u = new URL(location.href);
   for (const [k, v] of Object.entries(values)) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
-  history.replaceState(null, '', u.pathname + u.search + u.hash);
+  history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   updateLanguageLinks();
 }
 
@@ -77,8 +77,7 @@ export function progressiveRows(section, grid, card, translate = () => {}) {
   const changed = () => [...new FormData(form).values()].some((v) => v && v !== 'source');
   function setOpen(open) {
     more.setAttribute('aria-expanded', String(open));
-    more.innerHTML =
-      bi('Поиск, цена и сортировка', 'Qidiruv, narx va tartib') + icon(open ? 'up' : 'down');
+    more.innerHTML = bi('Поиск, цена и сортировка', 'Qidiruv, narx va tartib') + icon(open ? 'up' : 'down');
     form.hidden = !open;
     more.hidden = !mobile.matches;
   }
@@ -131,14 +130,154 @@ export function progressiveRows(section, grid, card, translate = () => {}) {
     if (columns !== columnCount()) paint();
   });
   observer.observe(grid);
+  // Restore expanded rows only for a deliberate language switch, never for a new filter.
+  const key = 'flower-corner-grid:' + grid.id;
+  let saved;
+  try {
+    const raw = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    if (raw) {
+      const state = JSON.parse(raw);
+      if (state.href === location.href && Number.isInteger(state.rows) && state.rows > 0) saved = state;
+    }
+  } catch {
+    // Browsers may disable storage.
+  }
+  document.querySelectorAll('[data-language]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (rows < 2) return;
+      const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      const first = Array.from(grid.children).findIndex((el) => el.getBoundingClientRect().bottom > top + 44);
+      const offset = grid.children[first]?.getBoundingClientRect().top;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ href: link.href, rows, first, offset }));
+      } catch {
+        // Language changes still work without storage.
+      }
+    });
+  });
   return (list) => {
+    const restore = saved;
+    saved = null;
     items = list;
-    rows = 1;
+    rows = restore?.rows ?? 1;
     grid.replaceChildren();
     paint();
+    if (restore && restore.first >= 0 && restore.offset < innerHeight) {
+      const target = grid.children[restore.first];
+      // The initial anchor scroll runs in the first frame.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!target?.isConnected) return;
+          const top = target.getBoundingClientRect().top - restore.offset;
+          window.scrollBy({ top, behavior: 'instant' });
+        }),
+      );
+    }
   };
 }
-export function openDialog(dialog, trigger) {
+// Canonical URLs never include a customer's free-text search or filter history.
+export function productURL(id, page = 'plants', mode = 'self') {
+  const url = new URL(languagePath('/' + page + '/'), 'https://linaismailova-cloud.github.io');
+  if (page === 'plants' && mode === 'gift') url.searchParams.set('mode', 'gift');
+  url.searchParams.set('item', id);
+  return url.href;
+}
+
+let showProduct;
+export function registerProduct(openProduct) {
+  showProduct = openProduct;
+}
+
+function copyAction(dialog, id) {
+  const mode = new URLSearchParams(location.search).get('mode');
+  const url = productURL(id, document.body.dataset.page, mode);
+  const controls = document.createElement('div');
+  controls.className = 'product-link';
+  const label = bi('Скопировать ссылку', 'Havolani nusxalash');
+  controls.innerHTML = `<button type="button" class="text-link">${icon('link')}${label}</button>
+    <span role="status"></span>`;
+  const button = controls.querySelector('button');
+  const feedback = controls.querySelector('span');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      feedback.textContent = bi('Ссылка скопирована', 'Havola nusxalandi');
+    } catch {
+      feedback.textContent = bi('Скопируйте ссылку', 'Havolani nusxalang');
+      const field = document.createElement('input');
+      field.type = 'url';
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute('aria-label', feedback.textContent);
+      feedback.append(field);
+      field.focus();
+      field.select();
+    }
+  });
+  const copy = dialog.querySelector('.dialog-copy');
+  copy.append(controls);
+}
+
+let returnY;
+function setProductEntry(id, trigger) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('item') === id && history.state?.openedItem === id) {
+    returnY = history.state.catalogY;
+    return;
+  }
+  returnY = trigger ? window.scrollY : null;
+  if (url.searchParams.has('item')) {
+    // Landing on a shared URL needs a catalog entry underneath the dialog too.
+    url.searchParams.delete('item');
+    if (!url.hash) url.hash = document.body.dataset.page === 'pots' ? 'pots' : 'catalog';
+    history.replaceState(null, '', url);
+  }
+  url.searchParams.set('item', id);
+  history.pushState({ openedItem: id, catalogY: returnY }, '', url);
+  updateLanguageLinks();
+}
+
+function bindProductHistory() {
+  const dialog = document.querySelector('#product-dialog');
+  if (!dialog || !showProduct) return;
+  function sync() {
+    const url = new URL(location.href);
+    const id = url.searchParams.get('item');
+    if (dialog.open && dialog.dataset.item !== id) dialog.close();
+    if (!id && returnY != null) {
+      // The browser may scroll to the old #catalog anchor after popstate.
+      const y = returnY;
+      returnY = null;
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
+    }
+    if (id && !dialog.open && showProduct(id) === false) {
+      url.searchParams.delete('item');
+      history.replaceState(null, '', url);
+      const note = document.createElement('p');
+      note.setAttribute('role', 'status');
+      note.className = 'catalog-note';
+      note.textContent = bi(
+        'Этого предложения уже нет. Посмотрите другие варианты в каталоге.',
+        'Bu taklif endi mavjud emas. Katalogdagi boshqa variantlarni ko‘ring.',
+      );
+      (
+        document.querySelector('#catalog .other-catalog') || document.querySelector('.catalog-heading')
+      )?.after(note);
+      note.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    updateLanguageLinks();
+  }
+  window.addEventListener('popstate', sync);
+  sync();
+}
+
+export function openDialog(dialog, trigger, id) {
+  if (id) {
+    dialog.dataset.item = id;
+    setProductEntry(id, trigger);
+    copyAction(dialog, id);
+  }
   dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('dialog-open');
@@ -146,6 +285,7 @@ export function openDialog(dialog, trigger) {
     'close',
     () => {
       document.body.classList.remove('dialog-open');
+      if (id && history.state?.openedItem === id) history.back();
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
       dialog.querySelectorAll('video').forEach((v) => v.pause());
     },
@@ -153,6 +293,7 @@ export function openDialog(dialog, trigger) {
   );
 }
 export function initDialogs() {
+  bindProductHistory();
   for (const d of document.querySelectorAll('dialog')) {
     d.querySelector('.dialog-close')?.addEventListener('click', () => d.close());
     d.addEventListener('click', (e) => {
@@ -189,24 +330,92 @@ export function bindCertificate() {
     back.setAttribute('aria-pressed', String(flipped));
     dialog.querySelector('.cert-art').hidden = flipped;
     dialog.querySelector('.cert-back').hidden = !flipped;
-    back.textContent = flipped
-      ? bi('Лицевая сторона', 'Old tomoni')
-      : bi('Оборотная сторона', 'Orqa tomoni');
+    back.textContent = flipped ? bi('Лицевая сторона', 'Old tomoni') : bi('Оборотная сторона', 'Orqa tomoni');
   };
   select.addEventListener('change', () => {
     if (back.getAttribute('aria-pressed') === 'true') back.click();
   });
-  // Keep the certificate anchored. Leave room for keyboard focus behind it.
-  document.addEventListener('focusin', (event) => {
-    if (!event.target.closest('main,footer') || dialog.open) return;
-    const rect = event.target.getBoundingClientRect(),
-      card = widget.getBoundingClientRect();
-    if (
-      rect.right >= card.left &&
-      rect.bottom >= card.top &&
-      rect.top < innerHeight &&
-      event.target.matches(':focus-visible')
-    )
-      event.target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  positionCertificate(widget);
+}
+
+// Retain the full certificate at the bottom right unless it would intercept a
+// control. Reserve the right margin first, then the free space in the masthead.
+function positionCertificate(widget) {
+  widget.insertAdjacentHTML('beforeend', icon('gift'));
+  widget.title = widget.getAttribute('aria-label');
+  const controls = 'a, button, input, textarea, select, summary, label, video, .review-image';
+  const compact = matchMedia('(max-width: 1100px)');
+  const main = document.querySelector('main');
+  const header = document.querySelector('.site-header');
+  const visible = new Set();
+  let slot;
+  let frame;
+  function place() {
+    frame = null;
+    if (!slot) {
+      widget.classList.remove('is-compact', 'in-header');
+      slot = widget.getBoundingClientRect();
+    }
+    const compactRight = document.documentElement.clientWidth - 2;
+    const compactTop = slot.bottom - 44;
+    let shrink = false;
+    let dock = false;
+    for (const control of visible) {
+      const r = control.getBoundingClientRect();
+      if (r.right <= slot.left || r.top >= slot.bottom || r.bottom <= slot.top) continue;
+      shrink = true;
+      if (r.right > compactRight - 44 && r.bottom > compactTop) {
+        dock = true;
+        break;
+      }
+    }
+    if (dock && compact.matches) {
+      const lang = header.querySelector('.language-switch').getBoundingClientRect();
+      const brand = header.querySelector('.brand').getBoundingClientRect();
+      const gap = Math.min(12, (lang.left - brand.right - 44) / 2);
+      dock = gap >= 0;
+      const right = document.documentElement.clientWidth - lang.left + gap;
+      widget.style.setProperty('--certificate-inset', right + 'px');
+    }
+    widget.classList.toggle('is-compact', shrink);
+    widget.classList.toggle('in-header', dock && compact.matches);
+  }
+  function schedule() {
+    frame ??= requestAnimationFrame(place);
+  }
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.target.isConnected) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    schedule();
   });
+  function track(node, added) {
+    if (!(node instanceof Element)) return;
+    const watch = (el) => {
+      if (added) observer.observe(el);
+      else {
+        observer.unobserve(el);
+        visible.delete(el);
+      }
+    };
+    if (node.matches(controls)) watch(node);
+    node.querySelectorAll(controls).forEach(watch);
+  }
+  track(main, true);
+  track(document.querySelector('footer'), true);
+  new MutationObserver((changes) => {
+    for (const change of changes) {
+      change.removedNodes.forEach((node) => track(node, false));
+      change.addedNodes.forEach((node) => track(node, true));
+    }
+    schedule();
+  }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  new ResizeObserver(schedule).observe(document.body);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => {
+    slot = null;
+    schedule();
+  });
+  document.fonts.ready.then(schedule);
 }

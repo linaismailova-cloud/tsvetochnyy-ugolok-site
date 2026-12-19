@@ -1,0 +1,122 @@
+/* The selection form mirrors chosen filters without locking the customer's answers. */
+.selection-context:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  padding-block: 6px;
+  border-block: 1px solid var(--rule);
+  font-size: var(--small);
+}
+.selection-pets {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.selection-pets input {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+.selection-pet-types small {
+  display: block;
+  margin-top: 6px;
+}
+#gift-form .selection-pet-types {
+  margin-top: 6px;
+}
+
+/* Model facts and links to examples with a confirmed combined price. */
+.pot-size,
+.pot-facts,
+.pot-combos p,
+.pot-combo,
+.pots-empty {
+  font-size: var(--small);
+  line-height: 1.5;
+}
+.pot-size,
+.pot-combos p {
+  color: var(--muted);
+}
+.pot-size {
+  margin-bottom: 8px;
+}
+.pot-facts strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.pot-combos {
+  margin-top: 38px;
+  padding-top: 30px;
+  border-top: 1px solid var(--rule);
+}
+.pot-combos h3 {
+  font-size: clamp(32px, 2.8vw, 46px);
+}
+.pot-combos p {
+  margin-block: 8px 18px;
+}
+.pot-combos > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.pot-pair {
+  display: grid;
+  grid-template-columns: clamp(68px, 7vw, 96px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+.pot-pair img {
+  border-radius: var(--radius);
+  aspect-ratio: 3 / 4;
+}
+.pot-pair strong {
+  display: block;
+  margin-top: 6px;
+}
+.pot-pair .icon {
+  color: var(--gold-text);
+}
+.pot-pair:is(:hover, :focus-visible) > span {
+  color: var(--gold-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pot-combo {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.pot-combo .pot-pair {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pot-copy summary {
+  font-size: var(--small);
+  padding-block: 10px;
+}
+.pot-gallery .pot-thumbnails {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.pot-thumbnails [data-pot-photo] {
+  flex: none;
+}
+@media (max-width: 930px) {
+  .pot-combos > div {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

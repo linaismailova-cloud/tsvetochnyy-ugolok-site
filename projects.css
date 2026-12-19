@@ -1,0 +1,128 @@
+/* The quote form stays ahead of optional downloads in the reading order. */
+.proposal {
+  grid-template-areas:
+    'intro form'
+    'links form';
+  grid-template-rows: 1fr 1fr;
+  row-gap: 22px;
+}
+.proposal-intro {
+  grid-area: intro;
+  align-self: end;
+}
+.proposal-intro p {
+  max-width: 39ch;
+}
+#project-form {
+  grid-area: form;
+}
+#project-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+#project-form textarea {
+  display: block;
+}
+#project-form .request-text summary {
+  min-height: 46px;
+}
+.proposal-links {
+  grid-area: links;
+  align-self: start;
+  gap: 4px 24px;
+}
+.proposal .proposal-links .text-link {
+  margin-top: 0;
+}
+.real-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 78px);
+}
+.office-copy {
+  grid-column: 2;
+  max-width: 52ch;
+}
+.office-copy blockquote {
+  border-inline-start: 2px solid var(--gold);
+  padding-inline-start: 20px;
+  margin-top: 30px;
+  font: 500 clamp(19px, 1.55vw, 24px)/1.5 var(--sans);
+}
+.office-source {
+  margin-top: 12px;
+  padding-inline-start: 22px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.office-photo {
+  grid-area: 1 / 1;
+  width: min(100%, 330px);
+  justify-self: center;
+  text-align: center;
+  cursor: zoom-in;
+}
+.office-collage {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-image);
+  /* The four photographs occupy the top left of the original 324 × 435 screenshot. */
+  aspect-ratio: 260 / 340;
+}
+.office-collage img {
+  width: calc(100% * 324 / 260);
+  max-width: none;
+  height: auto;
+}
+.office-photo .text-link {
+  margin-top: 10px;
+}
+#office-review {
+  width: min(92vw, 480px, calc((94dvh - 60px) * 324 / 435));
+  max-height: 96dvh;
+  background: transparent;
+  border-radius: 0;
+}
+#office-review .dialog-close {
+  position: static;
+  float: none;
+  margin: 0 0 10px auto;
+}
+#office-review img {
+  object-fit: contain;
+  max-height: calc(94dvh - 60px);
+}
+@media (max-width: 850px) {
+  .proposal {
+    grid-template-areas: 'intro' 'form' 'links';
+    grid-template-rows: auto;
+    row-gap: 18px;
+    padding-top: 26px;
+  }
+  .proposal-intro p {
+    margin-top: 12px;
+  }
+  #project-form {
+    padding: 18px;
+  }
+  #project-form > * + * {
+    margin-top: 12px;
+  }
+  #project-form .request-text,
+  #project-form #request-quote {
+    margin-top: 6px;
+  }
+  .real-project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .office-copy {
+    grid-column: 1;
+  }
+  .office-photo {
+    grid-area: auto;
+    width: min(100%, 294px);
+  }
+}
