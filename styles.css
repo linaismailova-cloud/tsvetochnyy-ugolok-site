@@ -200,7 +200,35 @@ p + p {
   background-position: center;
 }
 .backdrop-hero {
-  background-image: url(assets/hero-background.webp);
+  --hero-art: url(assets/hero-background.webp);
+  background-image:
+    linear-gradient(90deg, #f7f2e700, #f7f2e7ed 60px, #f7f2e7d9 130px, #f7f2e700 360px),
+    var(--hero-art);
+  background-repeat: no-repeat;
+}
+@media (min-width: 1600px) {
+  .backdrop-hero {
+    background-size: 100% 100%;
+  }
+}
+@media (max-width: 600px) {
+  .backdrop-hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper) url(assets/ivory-paper.webp) center / 650px 650px;
+  }
+  /* Keep the original leaf detail just below the masthead on narrow screens. */
+  .backdrop-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(220px, 50vw);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--hero-art) center top / 100% auto no-repeat;
+    mask-image: linear-gradient(#000 50%, transparent);
+    opacity: 0.5;
+  }
 }
 .backdrop-steps {
   background-image: url(assets/steps-background.webp);
