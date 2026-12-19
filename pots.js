@@ -1,4 +1,4 @@
-import { singleRow, navCatalog, openDialog, bi, icon, draft } from './shop-ui.js?v=3';
+import { progressiveRows, navCatalog, openDialog, bi, icon, draft } from './shop-ui.js?v=5';
 import { pots } from './pots-data.js?v=3';
 import { language, updateLanguageLinks } from './i18n.js?v=3';
 const copy = {
@@ -130,7 +130,7 @@ export function initPots() {
   form.elements.potSort.value = ['source', 'new', 'price'].includes(params.get('potSort'))
     ? params.get('potSort')
     : 'source';
-  const showPots = singleRow(section, section.querySelector('.pots-grid'), card);
+  const showPots = progressiveRows(section, section.querySelector('.pots-grid'), card);
   function render() {
     const query = form.elements.potQuery.value,
       budget = form.elements.potBudget.value,

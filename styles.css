@@ -441,13 +441,11 @@ p + p {
   gap: 14px;
 }
 .hero figure,
-.portrait-media,
 .gift-photo,
 .care-inner figure {
   position: relative;
 }
 .hero figure:before,
-.portrait-media:before,
 .gift-photo:before,
 .care-inner figure:before {
   content: '';
@@ -458,7 +456,7 @@ p + p {
   border-radius: var(--radius);
 }
 .hero figure img,
-.portrait-media img,
+.portrait-media,
 .gift-photo img,
 .care-inner figure img,
 .project-photos img,
@@ -474,6 +472,9 @@ p + p {
   aspect-ratio: 1/1.04;
   max-height: 740px;
 }
+.shop-hero .hero-description {
+  margin-top: 0;
+}
 .shop-hero,
 .spaces-hero {
   grid-template-columns: 1.26fr 1fr;
@@ -483,7 +484,6 @@ p + p {
 .spaces-hero h1 {
   font-size: clamp(60px, 5.6vw, 94px);
 }
-.shop-hero figure img,
 .spaces-hero figure img {
   aspect-ratio: 1;
   max-height: 600px;
@@ -554,8 +554,18 @@ figcaption,
 .team-portraits p {
   margin-top: 6px;
 }
+.portrait-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+/* The right side of each square source contains the portrait. */
 .portrait-media img {
-  aspect-ratio: 1;
+  position: absolute;
+  max-width: none;
+  width: 195%;
+  height: 156%;
+  left: -93%;
+  top: -8%;
 }
 .community {
   grid-template-columns: 0.94fr 1.23fr;
@@ -597,18 +607,19 @@ figcaption,
 .reels figcaption {
   margin-top: 12px;
 }
-.rooms {
-  grid-template-columns: 1.16fr 1fr;
-  grid-template-rows: 1fr 1fr;
+.rooms figure {
+  grid-column: 1 / -1;
 }
-.rooms img {
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: 1.15;
+.rooms figure img {
+  aspect-ratio: 5 / 3;
+  object-position: center 45%;
 }
-.rooms img:first-child {
-  grid-row: span 2;
-  aspect-ratio: 0.6;
+.rooms figcaption {
+  margin-top: 8px;
+  color: var(--paper);
+}
+.rooms > img {
+  aspect-ratio: 4 / 5;
 }
 .service-links {
   margin-top: 26px;
@@ -848,12 +859,22 @@ figcaption,
   text-align: center;
   margin: 20px auto 0;
 }
-.expand-grid {
+.grid-actions {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 36px);
   margin: 34px auto 0;
-  width: min(100%, 490px);
-  min-height: 64px;
-  font-size: 21px;
+  max-width: 490px;
+}
+.expand-grid {
+  flex: 1;
+  min-height: 60px;
+  font-size: 20px;
+}
+.collapse-grid {
+  flex: none;
+  min-height: 48px;
 }
 .catalog-empty {
   padding-block: 18px;
@@ -1508,6 +1529,9 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
+  .shop-hero {
+    gap: 18px;
+  }
   .hero h1 {
     font-size: clamp(56px, 8.75vw, 76px);
   }
@@ -1567,10 +1591,6 @@ dialog::backdrop {
   .service-copy,
   .care-inner > div {
     grid-row: 1;
-  }
-  .rooms {
-    max-height: 530px;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
   .catalog-grid {
     gap: 24px 14px;
@@ -1694,12 +1714,8 @@ dialog::backdrop {
   .hero figure img {
     aspect-ratio: 1.14;
   }
-  .hero figure:before,
-  .portrait-media:before {
+  .hero figure:before {
     inset: -6px -6px 6px 6px;
-  }
-  .shop-hero figure img {
-    aspect-ratio: 1.34;
   }
   .proof {
     padding-block: 24px;
@@ -1883,8 +1899,10 @@ dialog::backdrop {
   .image-open .icon {
     width: 18px;
   }
-  .expand-grid {
+  .grid-actions {
     margin-top: 20px;
+  }
+  .expand-grid {
     min-height: 56px;
   }
   .customer-story-grid {
@@ -2085,21 +2103,21 @@ dialog::backdrop {
   padding: 10px 0;
 }
 
-.product-list.expanded .expand-grid {
-  position: sticky;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  width: fit-content;
-  min-height: 48px;
-  padding: 10px 24px;
-  font-size: 17px;
-  box-shadow: 0 6px 20px #0f332644;
+.home-hero .hero-media {
+  width: min(100%, 560px);
+  justify-self: center;
 }
-@media (max-width: 390px) {
-  .product-list.expanded .expand-grid {
-    margin-left: 0;
-  }
+.home-hero .hero-media::before {
+  bottom: auto;
+  aspect-ratio: 1122 / 1402;
 }
-
+.home-hero .hero-media img {
+  aspect-ratio: auto;
+  max-height: none;
+}
+.home-hero .hero-media figcaption {
+  margin-top: 12px;
+}
 .home-hero .hero-small {
   display: block;
   max-width: 45ch;
@@ -2109,6 +2127,9 @@ dialog::backdrop {
   width: fit-content;
 }
 @media (max-width: 850px) {
+  .home-hero .hero-media {
+    max-width: 430px;
+  }
   .home-hero .hero-small {
     margin: 12px 0 -18px;
   }

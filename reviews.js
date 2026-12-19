@@ -1,4 +1,4 @@
-import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=3';
+import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=5';
 import { textReviews, screenReviews, prizeReviews } from './review-data.js?v=4';
 
 const groups = {

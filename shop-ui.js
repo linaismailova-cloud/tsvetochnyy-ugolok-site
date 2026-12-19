@@ -62,6 +62,7 @@ export function navCatalog(current) {
     ['pots', bi('Горшки и кашпо', 'Tuvak va kashpolar')],
     ['care', bi('Удобрения и аксессуары', 'O‘g‘it va aksessuarlar')],
   ]
+    .filter(([key]) => current !== 'plants' || key !== 'pots')
     .map(
       ([k, n]) =>
         `<a href="${languagePath(k === 'care' ? '/plants/#supplies' : `/${k}/#${k === 'plants' ? 'catalog' : 'pots'}`)}" ${k === current ? 'aria-current="page"' : ''}>${n}</a>`,
@@ -75,10 +76,10 @@ export function updateQuery(values) {
   updateLanguageLinks();
 }
 
-// The collapsed length follows the actual CSS grid, including on rotation.
-export function singleRow(section, grid, card, translate = () => {}) {
+// Keep the number of visible rows as the layout changes.
+export function progressiveRows(section, grid, card, translate = () => {}) {
   let items = [],
-    expanded = false,
+    rows = 1,
     columns = 0;
   const form = section.querySelector('.catalog-controls');
   const more = document.createElement('button');
@@ -99,40 +100,55 @@ export function singleRow(section, grid, card, translate = () => {}) {
   more.onclick = () => setOpen(form.hidden);
   mobile.addEventListener('change', () => setOpen(!mobile.matches || changed()));
   queueMicrotask(() => setOpen(!mobile.matches || changed()));
-  const panel = document.createElement('div');
-  panel.className = 'product-list';
-  grid.before(panel);
-  panel.append(grid);
-  const btn = document.createElement('button');
-  btn.className = 'button expand-grid';
-  btn.type = 'button';
-  btn.setAttribute('aria-controls', grid.id);
-  grid.after(btn);
-  function paint() {
-    columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    const visible = expanded ? items : items.slice(0, columns);
-    grid.innerHTML = visible.map(card).join('');
-    translate(grid);
-    btn.hidden = items.length <= columns;
-    btn.setAttribute('aria-expanded', String(expanded));
-    panel.classList.toggle('expanded', expanded);
-    btn.innerHTML = expanded ? bi('Свернуть', 'Yig‘ish') + icon('up') : bi('Ещё', 'Yana') + icon('plus');
+  const actions = document.createElement('div');
+  actions.className = 'grid-actions';
+  grid.after(actions);
+  function control(cls, content) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = cls;
+    button.setAttribute('aria-controls', grid.id);
+    button.innerHTML = content;
+    actions.append(button);
+    return button;
   }
-  btn.addEventListener('click', () => {
-    expanded = !expanded;
-    const firstNew = columns;
+  const expand = control('button expand-grid', bi('Ещё', 'Yana') + icon('plus'));
+  const collapse = control('text-link collapse-grid', bi('Свернуть', 'Yig‘ish') + icon('up'));
+  const columnCount = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+
+  function paint() {
+    columns = columnCount();
+    rows = Math.min(rows, Math.max(1, Math.ceil(items.length / columns)));
+    const end = Math.min(rows * columns, items.length);
+    while (grid.childElementCount > end) grid.lastElementChild.remove();
+    if (grid.childElementCount < end) {
+      const batch = document.createElement('template');
+      batch.innerHTML = items.slice(grid.childElementCount, end).map(card).join('');
+      translate(batch.content);
+      grid.append(batch.content);
+    }
+    actions.hidden = items.length <= columns;
+    expand.hidden = end === items.length;
+    collapse.hidden = rows === 1;
+  }
+  function showRow(next) {
+    const first = next === 1 ? 0 : grid.childElementCount;
+    rows = next;
     paint();
-    const target = expanded ? grid.children[firstNew] : grid.children[0];
+    const target = grid.children[first];
     target?.querySelector('button')?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'start', behavior: 'instant' });
-  });
+  }
+  expand.onclick = () => showRow(rows + 1);
+  collapse.onclick = () => showRow(1);
   const observer = new ResizeObserver(() => {
-    if (columns !== getComputedStyle(grid).gridTemplateColumns.split(' ').length) paint();
+    if (columns !== columnCount()) paint();
   });
   observer.observe(grid);
   return (list) => {
     items = list;
-    expanded = false;
+    rows = 1;
+    grid.replaceChildren();
     paint();
   };
 }

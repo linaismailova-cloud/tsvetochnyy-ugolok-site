@@ -1,6 +1,6 @@
-import { initPots, potText } from './pots.js?v=3';
-import { initCatalog } from './catalog.js?v=4';
-import { initReviews } from './reviews.js?v=4';
+import { initPots, potText } from './pots.js?v=5';
+import { initCatalog } from './catalog.js?v=5';
+import { initReviews } from './reviews.js?v=5';
 import {
   t,
   language,
@@ -23,12 +23,18 @@ import {
   packSelect,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=3';
-import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=3';
+} from './shop-ui.js?v=5';
+import { certificate, matcher, social, supplies, proposal, initProposal } from './features.js?v=5';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
-const photoSizes = { rana: [1100, 1100], toma: [1100, 1100], 'catalog/review-4': [600, 800] };
+const photoSizes = {
+  hero: [1122, 1402],
+  rana: [1100, 1100],
+  toma: [1100, 1100],
+  'office-meeting': [1448, 1086],
+  'catalog/review-4': [600, 800],
+};
 const defaultRu = 'Здравствуйте! Хочу узнать о растениях и ваших услугах.';
 const defaultUz = 'Assalomu alaykum! O‘simliklar va xizmatlaringiz haqida ma’lumot olmoqchiman.';
 const uzMessages = new Map([
@@ -133,9 +139,10 @@ function team() {
 
 function home() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero home-hero wrap"><div class="hero-copy"><h1>Растения,<br>с которыми<br><em class="hero-accent">хочется жить.</em></h1><p class="hero-description">Подбираем растения для дома и подарков. Озеленяем пространства и берём заботу о них на себя.</p><div class="hero-actions">${route('/plants/#catalog', 'Выбрать растение', 'button button-gold')}${route('/spaces/', 'Озеленить пространство', 'button button-outline')}</div><p class="hero-small"><span>${bi('Доставка по Ташкенту и в другие города Узбекистана.', 'Toshkent va O‘zbekistonning boshqa shaharlariga yetkazib beramiz.')}</span> <a class="text-link" href="/plants/#delivery">${bi('Условия доставки', 'Yetkazib berish shartlari')}${icon('arrow')}</a></p></div><figure class="hero-media">${storePhoto('p83', bi('Радермахера в белом горшке', 'Oq tuvakdagi radermaxera'), true)}</figure></section>
+<section class="hero home-hero wrap"><div class="hero-copy"><h1>Растения,<br>с которыми<br><em class="hero-accent">хочется жить.</em></h1><p class="hero-description">Подбираем растения для дома и подарков. Озеленяем пространства и берём заботу о них на себя.</p><div class="hero-actions">${route('/plants/#catalog', 'Выбрать растение', 'button button-gold')}${route('/spaces/', 'Озеленить пространство', 'button button-outline')}</div><p class="hero-small"><span>${bi('Доставка по Ташкенту и в другие города Узбекистана.', 'Toshkent va O‘zbekistonning boshqa shaharlariga yetkazib beramiz.')}</span> <a class="text-link" href="/plants/#delivery">${bi('Условия доставки', 'Yetkazib berish shartlari')}${icon('arrow')}</a></p></div><figure class="hero-media">${photo('hero', 'Крупные растения в светлом домашнем интерьере', '', true)}<figcaption>Идея для вашего интерьера · ИИ-визуализация</figcaption></figure></section>
 </div>${proof()}${matcher()}${team()}${social()}<div class="section-backdrop backdrop-services dark-surface">
 <section class="service-intro section wrap"><div class="rooms">
+   <figure>${photo('office-meeting', 'Вариант размещения крупных растений в переговорной')}<figcaption>Пример размещения · визуализация</figcaption></figure>
    ${storePhoto('home', bi('Зелёный уголок в гостиной', 'Mehmonxonadagi yashil burchak'))}
    ${storePhoto('office', bi('Растения в кабинете', 'Ish xonasidagi o‘simliklar'))}
    ${photo('catalog/review-4', 'Сансевиерия')}
@@ -164,10 +171,10 @@ function home() {
 
 function shop() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero shop-hero wrap"><div class="hero-copy"><h1>Зелёный уголок начинается <em>с одного растения.</em></h1><p class="hero-description">Для своей комнаты, большого интерьера или человека, которого хочется порадовать. Поможем найти ваше растение.</p><div class="hero-actions">
+<section class="hero shop-hero wrap"><h1>Зелёный уголок начинается <em>с одного растения.</em></h1><div class="hero-copy"><p class="hero-description">Для своей комнаты, большого интерьера или человека, которого хочется порадовать. Поможем найти ваше растение.</p><div class="hero-actions">
     ${route('#catalog', bi('Смотреть каталог', 'Katalogni ko‘rish'), 'button button-gold')}
     ${route('#delivery', bi('О доставке', 'Yetkazib berish'), 'text-link')}
-  </div></div><figure class="shop-hero-media">${storePhoto('p72', bi('Розовый антуриум', 'Pushti anturium'), true)}</figure></section>
+  </div></div></section>
 </div>
 
 <section class="catalog-section wrap section" id="catalog"></section>

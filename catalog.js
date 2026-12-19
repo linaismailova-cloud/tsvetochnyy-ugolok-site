@@ -11,13 +11,13 @@ import {
   photo,
   packSelect,
   packaging,
-  singleRow,
+  progressiveRows,
   navCatalog,
   updateQuery,
   openDialog,
   external,
   club,
-} from './shop-ui.js?v=3';
+} from './shop-ui.js?v=5';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>
@@ -129,7 +129,7 @@ export function initCatalog() {
     <p class="catalog-note">${bi('Сверено с каталогом Раны', 'Rana katalogi bilan solishtirildi')} <time datetime="${checkedAt}">${checkedAt.split('-').reverse().join('.')}</time>. ${bi('Наличие и итоговую стоимость уточните перед заказом.', 'Buyurtma oldidan mavjudlik va narxni aniqlang. Nomlar rus tilida.')}</p>`;
   localizeCatalog(section);
   const form = section.querySelector('form');
-  const row = singleRow(section, section.querySelector('#plant-grid'), card, localizeCatalog);
+  const row = progressiveRows(section, section.querySelector('#plant-grid'), card, localizeCatalog);
   for (const [name, param] of [
     ['query', 'q'],
     ['sort', 'sort'],

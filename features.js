@@ -1,5 +1,5 @@
 import { language } from './i18n.js?v=3';
-import { base, bi, channel, club, instagram, photo, icon, fmt, draft, external } from './shop-ui.js?v=3';
+import { base, bi, channel, club, instagram, photo, icon, fmt, draft, external } from './shop-ui.js?v=5';
 
 export function certificate() {
   return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang')}">
