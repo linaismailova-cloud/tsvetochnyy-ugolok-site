@@ -1,8 +1,8 @@
-import { favoriteButton } from './favorites.js?v=13';
+import { favoriteButton } from './favorites.js?v=15';
 import { createSearch } from './catalog-search.js?v=12';
-import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=13';
+import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=15';
 import { pots } from './pots-data.js?v=10';
-import { products } from './catalog-data.js?v=10';
+import { products } from './catalog-data.js?v=15';
 import { language, languagePath, updateLanguageLinks } from './i18n.js?v=10';
 const copy = {
   'Авторские горшки и кашпо': 'Mualliflik tuvaklari va kashpolar',
@@ -225,7 +225,7 @@ export const potReviewNotes = (p) =>
 const picture = (p, i = 0) =>
   `<img src="${p.images[i].src}" alt="${e(p.name)}" width="${p.images[i].width}" height="${p.images[i].height}" loading="lazy" decoding="async">`;
 const card = (p) =>
-  `<article class="plant-card pot-card"><button class="plant-image-button" data-pot="${p.id}" aria-label="${potText('Подробнее')}: ${e(p.name)}">${picture(p)}<span class="image-open">${icon('out')}</span></button>${favoriteButton(p)}<div class="plant-card-title"><h3 lang="ru"><button data-pot="${p.id}">${e(p.name)}</button></h3></div><p class="pot-size">${[dimensions(p), bi(p.colors.length + (p.colors.length === 3 ? ' цвета' : ' цветов'), p.colors.length + ' xil rang')].filter(Boolean).join(' · ')}</p><p class="source-price">${price(p)}</p><button class="plant-price" data-pot="${p.id}">${potText('Подробнее')}${icon('arrow')}</button></article>`;
+  `<article class="plant-card pot-card"><button class="plant-image-button" data-pot="${p.id}" aria-label="${potText('Подробнее')}: ${e(p.name)}">${picture(p)}<span class="image-open">${icon('out')}</span></button>${favoriteButton(p)}<div class="plant-card-title"><h3 lang="ru"><a href="${languagePath('/pots/?item=' + encodeURIComponent(p.id) + '#pots')}" aria-haspopup="dialog" data-pot="${p.id}">${e(p.name)}</a></h3></div><p class="pot-size">${[dimensions(p), bi(p.colors.length + (p.colors.length === 3 ? ' цвета' : ' цветов'), p.colors.length + ' xil rang')].filter(Boolean).join(' · ')}</p><p class="source-price">${price(p)}</p><button class="plant-price" data-pot="${p.id}">${potText('Подробнее')}${icon('arrow')}</button></article>`;
 
 function featuredPot(id, index, label, alt) {
   const item = pots.find((p) => p.id === id);
@@ -419,7 +419,12 @@ export function initPots() {
   registerProduct(openProduct);
   catalog.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-pot]');
-    if (b) openProduct(b.dataset.pot, b);
+    if (!b) return;
+    if (b.tagName === 'A') {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+    }
+    openProduct(b.dataset.pot, b);
   });
   dialog.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-pot-photo]');

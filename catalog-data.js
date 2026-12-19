@@ -360,8 +360,8 @@ const records = [
     ],
     "date": "2026-12-11",
     "image": "/tsvetochnyy-ugolok-site/assets/store/p68.webp",
-    "width": 180,
-    "height": 320,
+    "width": 600,
+    "height": 800,
     "review": [],
     "tags": [
       "planter"

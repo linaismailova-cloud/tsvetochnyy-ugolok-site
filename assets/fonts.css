@@ -1,9 +1,25 @@
+/* RU/UZ pages use the smaller font. Other letters retain coverage via the original file. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/Manrope-Regular-ru-uz.woff2) format('woff2');
+}
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url(./fonts/Manrope-Regular.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-0113, U+0116-011D, U+0120-012B, U+012E-012F, U+0134-0137, U+0139-013E, U+0141-0142, U+0145-0148, U+014A-014D, U+0150-015D, U+0160-0177, U+0192, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0259, U+0374, U+0386, U+0388-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+04AE-04AF, U+04BA-04BB, U+04E8-04E9, U+1E80-1E85, U+1E9E, U+1EA0-1EF9;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./fonts/Manrope-Medium-ru-uz.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
@@ -11,6 +27,14 @@
   font-weight: 500;
   font-display: swap;
   src: url(./fonts/Manrope-Medium.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-0113, U+0116-011D, U+0120-012B, U+012E-012F, U+0134-0137, U+0139-013E, U+0141-0142, U+0145-0148, U+014A-014D, U+0150-015D, U+0160-0177, U+0192, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0259, U+0374, U+0386, U+0388-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+04AE-04AF, U+04BA-04BB, U+04E8-04E9, U+1E80-1E85, U+1E9E, U+1EA0-1EF9;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(./fonts/Manrope-SemiBold-ru-uz.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
@@ -18,6 +42,14 @@
   font-weight: 600;
   font-display: swap;
   src: url(./fonts/Manrope-SemiBold.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-0113, U+0116-011D, U+0120-012B, U+012E-012F, U+0134-0137, U+0139-013E, U+0141-0142, U+0145-0148, U+014A-014D, U+0150-015D, U+0160-0177, U+0192, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0259, U+0374, U+0386, U+0388-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+04AE-04AF, U+04BA-04BB, U+04E8-04E9, U+1E80-1E85, U+1E9E, U+1EA0-1EF9;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./fonts/Manrope-Bold-ru-uz.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
@@ -25,6 +57,7 @@
   font-weight: 700;
   font-display: swap;
   src: url(./fonts/Manrope-Bold.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-0113, U+0116-011D, U+0120-012B, U+012E-012F, U+0134-0137, U+0139-013E, U+0141-0142, U+0145-0148, U+014A-014D, U+0150-015D, U+0160-0177, U+0192, U+01A0-01A1, U+01AF-01B0, U+0218-021B, U+0259, U+0374, U+0386, U+0388-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+04AE-04AF, U+04BA-04BB, U+04E8-04E9, U+1E80-1E85, U+1E9E, U+1EA0-1EF9;
 }
 
 @font-face {
@@ -32,7 +65,22 @@
   font-style: italic;
   font-weight: 600;
   font-display: swap;
+  src: url(./fonts/CormorantGaramond-SemiBoldItalic-ru-uz.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
   src: url(./fonts/CormorantGaramond-SemiBoldItalic.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-011D, U+0120-012F, U+0132-0142, U+0145-015D, U+0160-0177, U+017F, U+018F, U+0192, U+0197, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+01E2-01E3, U+01E6-01EB, U+01F8-021B, U+0232-0233, U+0237, U+0244, U+0251, U+0259, U+0261, U+0268, U+0289, U+0394, U+03A9, U+03BC, U+03C0, U+0462-0463, U+046A-046B, U+0472-0475, U+048A-048F, U+0494-0499, U+049C-04A5, U+04A8-04B1, U+04B4-04E1, U+04E4-04ED, U+04F0-04FF, U+0510-0513, U+051A-051D, U+0524-0529, U+052E-052F, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9, U+207F, U+2113, U+A729;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./fonts/CormorantGaramond-Medium-ru-uz.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -40,6 +88,14 @@
   font-weight: 500;
   font-display: swap;
   src: url(./fonts/CormorantGaramond-Medium.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-011D, U+0120-012F, U+0132-0142, U+0145-015D, U+0160-0177, U+017F, U+018F, U+0192, U+0197, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+01E2-01E3, U+01E6-01EB, U+01F8-021B, U+0232-0233, U+0237, U+0244, U+0251, U+0259, U+0261, U+0268, U+0289, U+0394, U+03A9, U+03BC, U+03C0, U+0462-0463, U+046A-046B, U+0472-0475, U+048A-048F, U+0494-0499, U+049C-04A5, U+04A8-04B1, U+04B4-04E1, U+04E4-04ED, U+04F0-04FF, U+0510-0513, U+051A-051D, U+0524-0529, U+052E-052F, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9, U+207F, U+2113, U+A729;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(./fonts/CormorantGaramond-SemiBold-ru-uz.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -47,4 +103,5 @@
   font-weight: 600;
   font-display: swap;
   src: url(./fonts/CormorantGaramond-SemiBold.woff2) format('woff2');
+  unicode-range: U+0100-0101, U+0108-011D, U+0120-012F, U+0132-0142, U+0145-015D, U+0160-0177, U+017F, U+018F, U+0192, U+0197, U+01A0-01A1, U+01AF-01B0, U+01CD-01DC, U+01E2-01E3, U+01E6-01EB, U+01F8-021B, U+0232-0233, U+0237, U+0244, U+0251, U+0259, U+0261, U+0268, U+0289, U+0394, U+03A9, U+03BC, U+03C0, U+0462-0463, U+046A-046B, U+0472-0475, U+048A-048F, U+0494-0499, U+049C-04A5, U+04A8-04B1, U+04B4-04E1, U+04E4-04ED, U+04F0-04FF, U+0510-0513, U+051A-051D, U+0524-0529, U+052E-052F, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9, U+207F, U+2113, U+A729;
 }

@@ -1,4 +1,4 @@
-import { bi, draft, icon, packaging, packSelect, photo } from './shop-ui.js?v=13';
+import { bi, draft, icon, packaging, packSelect, photo } from './shop-ui.js?v=15';
 
 const lightOptions = {
   unknown: ['Пока не знаю', 'Hozircha bilmayman'],

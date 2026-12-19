@@ -1,4 +1,4 @@
-import { base, bi, icon } from './shop-ui.js?v=13';
+import { base, bi, icon } from './shop-ui.js?v=15';
 
 // Proposal for a three-floor office. The layouts illustrate the plan, while
 // the second photo in each pair shows the proposed plant itself.
@@ -13,6 +13,8 @@ const zones = [
       'Peshtaxta yonida sansevieriya va ustida shefflera',
     ),
     photo: 'schefflera',
+    layoutSize: [1050, 1400],
+    photoSize: [529, 654],
     plant: bi('Шеффлера', 'Shefflera'),
     copy: bi(
       'На стойку у входа мы предложили поставить шеффлеру в авторском горшке. Рядом со стойкой — метровую сансевиерию. Так зелень заметна уже от двери и не закрывает обзор.',
@@ -27,6 +29,8 @@ const zones = [
       'Muzokara xonasida devor yonidagi baland va stol ustidagi kichik o‘simliklar',
     ),
     photo: 'epipremnum',
+    layoutSize: [1448, 1086],
+    photoSize: [332, 473],
     plant: bi('Эпипремнум', 'Epipremnum'),
     copy: bi(
       'В переговорную первого этажа мы подобрали эпипремнум высотой 160 см и пахиру высотой 150 см. На стол предложили поставить две небольшие сансевиерии Ханни, чтобы собеседники видели друг друга.',
@@ -41,6 +45,8 @@ const zones = [
       'Ish stollari yonidagi devor bo‘ylab ikkita oq kashpo',
     ),
     photo: 'sansevieria',
+    layoutSize: [1086, 1448],
+    photoSize: [810, 1080],
     plant: bi('Сансевиерия', 'Sansevieriya'),
     copy: bi(
       'В рабочих зонах на втором и третьем этажах мы предложили разместить четыре сансевиерии вдоль стен. Их узкие вертикальные листья позволяют оставить проходы между столами свободными.',
@@ -55,6 +61,8 @@ const zones = [
       'Deraza yonidagi tokchada turli tusdagi o‘simliklar',
     ),
     photo: 'pothos',
+    layoutSize: [1086, 1448],
+    photoSize: [371, 495],
     plant: bi('Эпипремнум', 'Epipremnum'),
     copy: bi(
       'У заказчика уже были растения. Мы предложили сохранить их, при необходимости пересадить и добавить на стойки ещё 12 растений в небольших горшках.',
@@ -81,8 +89,8 @@ export function officeProject() {
         ${zones
           .map(
             (z, i) => `<div class="case-pair" ${i ? 'hidden' : ''}>
-          <figure><img src="${z.layout}" loading="lazy" alt="${z.alt}"><figcaption>${bi('ИИ-визуализация', 'Sun’iy intellekt vizualizatsiyasi')}</figcaption></figure>
-          <figure><img src="${detail(z.photo)}" loading="lazy" alt="${z.plant}"><figcaption>${z.plant} · ${bi('фото', 'surat')}</figcaption></figure>
+          <figure><img src="${z.layout}" width="${z.layoutSize[0]}" height="${z.layoutSize[1]}" loading="lazy" alt="${z.alt}"><figcaption>${bi('ИИ-визуализация', 'Sun’iy intellekt vizualizatsiyasi')}</figcaption></figure>
+          <figure><img src="${detail(z.photo)}" width="${z.photoSize[0]}" height="${z.photoSize[1]}" loading="lazy" alt="${z.plant}"><figcaption>${z.plant} · ${bi('фото', 'surat')}</figcaption></figure>
         </div>`,
           )
           .join('')}

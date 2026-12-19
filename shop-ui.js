@@ -15,8 +15,10 @@ export const fmt = (n) => n.toLocaleString('ru-RU') + bi(' сум', ' so‘m');
 export const draft = (ru, uz) => 'https://t.me/RM_3112?text=' + encodeURIComponent(bi(ru, uz));
 export const external = (url, label, cls = 'text-link') =>
   `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}${icon('out')}</a>`;
-export const photo = (src, alt, eager = false) =>
-  `<img src="${picturePath(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+export const photo = (src, alt, eager = false) => {
+  const size = { p36: [601, 800], p83: [731, 800], monstera: [464, 824] }[src] ?? [600, 800];
+  return `<img src="${picturePath(src)}" width="${size[0]}" height="${size[1]}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+};
 const strokes = {
   heart: 'M12 21 3.8 13C-2 7.3 5.2-1 12 6.1 18.8-1 26 7.3 20.2 13Z',
   gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C12 1 4 2 6 6Q7 8 12 8C12 1 20 2 18 6Q17 8 12 8',
@@ -230,7 +232,7 @@ function setProductEntry(id, trigger) {
   if (url.searchParams.has('item')) {
     // Landing on a shared URL needs a catalog entry underneath the dialog too.
     url.searchParams.delete('item');
-    if (!url.hash) url.hash = document.body.dataset.page === 'pots' ? 'pots' : 'catalog';
+    if (!url.hash || url.hash.startsWith('#offer-')) url.hash = document.body.dataset.page === 'pots' ? 'pots' : 'catalog';
     history.replaceState(null, '', url);
   }
   url.searchParams.set('item', id);

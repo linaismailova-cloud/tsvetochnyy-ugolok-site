@@ -660,7 +660,7 @@ p + p {
   aspect-ratio: 3 / 4;
 }
 .spaces-hero .spaces-hero-media img {
-  aspect-ratio: auto;
+  aspect-ratio: auto 3 / 4;
   max-height: none;
 }
 .spaces-hero-media figcaption {
@@ -1095,7 +1095,7 @@ figcaption,
   line-height: 1.12;
   font-size: clamp(25px, 2.1vw, 36px);
 }
-.plant-card h3 button {
+.plant-card h3 a {
   letter-spacing: inherit;
 }
 .source-price {
@@ -2406,7 +2406,7 @@ dialog::backdrop {
   aspect-ratio: 1122 / 1402;
 }
 .home-hero .hero-media img {
-  aspect-ratio: auto;
+  aspect-ratio: auto 1122 / 1402;
   max-height: none;
 }
 .home-hero .hero-media figcaption {
@@ -2712,4 +2712,68 @@ dialog::backdrop {
   #selection-result:not([hidden]) ~ #plant-grid .plant-image-button {
     aspect-ratio: 1;
   }
+}
+
+/* The initial HTML also works while scripts are unavailable. */
+.static-menu { border: 0; }
+.static-favorite-slot { flex: 0 0 44px; }
+@media (max-width: 1100px) {
+  .static-favorite-slot { margin-left: auto; }
+  #app[data-static] .header-band { position: relative; }
+}
+#app[data-static] .catalog-heading { margin-bottom: 22px; }
+#app[data-static] .plant-image-button { display: block; }
+#app[data-static] .plant-card h3 a:hover,
+.static-stock li a:first-child:hover { text-decoration: underline; }
+.static-stock li a { padding-block: 9px; }
+
+.static-menu summary { padding: 0; list-style: none; }
+.static-menu summary::-webkit-details-marker { display: none; }
+#app[data-static] .picker { padding: 20px; text-align: center; }
+#app[data-static] .case-gallery { display: block; max-width: 760px; margin-inline: auto; }
+#app[data-static] .case-gallery .case-pair { margin-block: 18px; }
+#app[data-static] #request-quote { grid-area: form; align-self: center; justify-self: start; }
+#app[data-static] [id^="offer-"]:target { outline: 2px solid var(--gold); outline-offset: 3px; }
+.static-stock { margin-block: 24px; }
+.static-stock summary { max-width: 490px; width: 100%; margin-inline: auto; display: flex; }
+.static-stock ul { padding: 0; list-style: none; }
+.static-stock li { display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.static-stock li a:first-child { flex: 1 1 220px; }
+.static-stock li strong { font-size: var(--small); }
+@media (min-width: 1101px) {
+  .static-menu { display: none; }
+}
+/* Match the fallback of the long Uzbek headline while Cormorant loads. */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Times New Roman'), local('Liberation Serif');
+  font-style: normal;
+  font-weight: 500;
+  size-adjust: 93%;
+}
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Times New Roman Bold Italic'), local('TimesNewRomanPS-BoldItalicMT'), local('Liberation Serif Bold Italic');
+  font-style: italic;
+  font-weight: 600;
+  size-adjust: 84.5%;
+}
+@media (min-width: 851px) {
+  html[lang='uz'] .shop-hero h1 {
+    font-family: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
+  }
+}
+/* Avoid fetching a second mobile row while the interactive catalog loads.
+   Even if a module fails the original photo stays one click away. */
+@media (scripting: enabled) and (max-width: 760px) {
+  #app[data-static] .catalog-grid > .plant-card:nth-child(n+3) .plant-image-button {
+    aspect-ratio: auto;
+    background: transparent;
+    box-shadow: none;
+    color: var(--gold-text);
+    text-decoration: underline;
+  }
+  #app[data-static] .catalog-grid > .plant-card:nth-child(n+3) .plant-image-button > * { display: none; }
+  #app[data-static] .catalog-grid > .plant-card:nth-child(n+3) .plant-image-button::before { content: 'Фото'; }
+  html[lang='uz'] #app[data-static] .catalog-grid > .plant-card:nth-child(n+3) .plant-image-button::before { content: 'Surat'; }
 }

@@ -1,6 +1,6 @@
-import { bi, icon, esc, openDialog, draft, productURL } from './shop-ui.js?v=13';
+import { bi, icon, esc, openDialog, draft, productURL } from './shop-ui.js?v=15';
 import { languagePath } from './i18n.js?v=10';
-import { products } from './catalog-data.js?v=10';
+import { products } from './catalog-data.js?v=15';
 import { pots } from './pots-data.js?v=10';
 
 const key = 'tsvetochnyy-ugolok:favorites:v1';

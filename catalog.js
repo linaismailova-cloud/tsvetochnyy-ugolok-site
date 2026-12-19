@@ -1,10 +1,10 @@
-import { favoriteButton } from './favorites.js?v=13';
+import { favoriteButton } from './favorites.js?v=15';
 import { createSearch } from './catalog-search.js?v=12';
 import { localizeCatalog, catalogText } from './catalog-i18n.js?v=10';
 import { plantFacts } from './plant-facts.js?v=10';
-import { selectionPreferences } from './plant-selection.js?v=13';
-import { products } from './catalog-data.js?v=10';
-import { t } from './i18n.js?v=10';
+import { selectionPreferences } from './plant-selection.js?v=15';
+import { products } from './catalog-data.js?v=15';
+import { t, languagePath } from './i18n.js?v=10';
 import {
   bi,
   icon,
@@ -19,7 +19,7 @@ import {
   openDialog,
   registerProduct,
   productURL,
-} from './shop-ui.js?v=13';
+} from './shop-ui.js?v=15';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>
@@ -113,11 +113,12 @@ export function selectProducts({
 function productImage(p) {
   return `<img src="${p.image}" alt="${esc(p.name)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">`;
 }
-function card(p) {
+function card(p, scenario) {
+  const mode = scenario === 'gift' ? 'mode=gift&' : '';
   const info = itemInfo(p);
   return `<article class="plant-card source-product">
     <button class="plant-image-button" data-catalog-product="${p.id}" aria-label="${bi('Подробнее', 'Batafsil')} · ${esc(p.name)}">${productImage(p)}<span class="image-open">${icon('out')}</span></button>${favoriteButton(p)}
-    <h3 lang="ru" data-source-copy><button data-catalog-product="${p.id}">${esc(p.name)}</button></h3>
+    <h3 lang="ru" data-source-copy><a href="${esc(languagePath('/plants/?' + mode + 'item=' + encodeURIComponent(p.id) + '#catalog'))}" aria-haspopup="dialog" data-catalog-product="${p.id}">${esc(p.name)}</a></h3>
     ${info ? `<p class="item-info">${info}</p>` : ''}
     <p class="source-price">${priceLabel(p)}</p>
     <button class="plant-price" data-catalog-product="${p.id}">${bi('Подробнее', 'Batafsil')}${icon('arrow')}</button>
@@ -216,7 +217,7 @@ export function initCatalog() {
     render();
   });
   const stockRequest = section.querySelector('#stock-request');
-  const row = progressiveRows(section, section.querySelector('#plant-grid'), card, localizeCatalog);
+  const row = progressiveRows(section, section.querySelector('#plant-grid'), (p) => card(p, scenario), localizeCatalog);
   for (const [name, param] of [
     ['query', 'q'],
     ['sort', 'sort'],
@@ -346,8 +347,12 @@ export function initCatalog() {
     render();
   });
   section.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
+    const button = event.target.closest('button, a[data-catalog-product]');
     if (!button) return;
+    if (button.tagName === 'A') {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+    }
     const { filter, scenario: mode, catalogProduct: id } = button.dataset;
     if (filter) {
       category = category === filter ? 'all' : filter;

@@ -13,7 +13,7 @@ import {
   fmt,
   draft,
   external,
-} from './shop-ui.js?v=13';
+} from './shop-ui.js?v=15';
 
 export function certificate() {
   const label = bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang');
@@ -21,13 +21,13 @@ export function certificate() {
   return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${label}">
     ${icon('gift')}
     <span class="cert-preview" aria-hidden="true">
-      <img src="${base}/assets/store/350.webp" alt="" width="800" height="533">
+      <img loading="lazy" src="${base}/assets/store/350.webp" alt="" width="800" height="533">
       ${heading}
     </span>
     </button>
     <dialog id="certificate" aria-labelledby="cert-heading">
     <button class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>
-    <img class="cert-art" alt="" width="800" height="533">
+    <img class="cert-art" loading="lazy" alt="" width="800" height="533">
     <img class="cert-art cert-back" src="${base}/assets/store/back.webp" hidden loading="lazy" alt="${bi('Оборотная сторона сертификата', 'Sertifikat orqa tomoni')}" width="800" height="533">
     <button class="text-link cert-flip" type="button" aria-pressed="false">${bi('Оборотная сторона', 'Orqa tomoni')}</button>
     <h2 id="cert-heading">${heading}</h2>
@@ -107,7 +107,7 @@ export function supplies() {
     ]
       .map(
         ([key, ru, uz, cost, desc, descUz]) =>
-          `<article>${key === 'toy' ? `<img loading="lazy" src="${base}/assets/catalog/plant-064.webp" alt="${bi(ru, uz)}">` : photo(key, bi(ru, uz))}<div><h3>${bi(ru, uz)}</h3><p>${bi(desc, descUz)}</p><strong>${fmt(cost)}</strong>${external(draft(`Здравствуйте! Подскажите, есть ли в наличии ${ru}?`, `Assalomu alaykum! ${uz} bormi?`), bi('Уточнить наличие', 'Mavjudligini so‘rash'))}</div></article>`,
+          `<article>${key === 'toy' ? `<img loading="lazy" width="600" height="800" src="${base}/assets/catalog/plant-064.webp" alt="${bi(ru, uz)}">` : photo(key, bi(ru, uz))}<div><h3>${bi(ru, uz)}</h3><p>${bi(desc, descUz)}</p><strong>${fmt(cost)}</strong>${external(draft(`Здравствуйте! Подскажите, есть ли в наличии ${ru}?`, `Assalomu alaykum! ${uz} bormi?`), bi('Уточнить наличие', 'Mavjudligini so‘rash'))}</div></article>`,
       )
       .join('')}
   </section>`;

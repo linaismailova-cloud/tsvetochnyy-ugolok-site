@@ -1,11 +1,11 @@
-import { officeProject, initOfficeProject } from './office-project.js?v=13';
-import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=13';
+import { officeProject, initOfficeProject } from './office-project.js?v=15';
+import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=15';
 import { catalogText } from './catalog-i18n.js?v=10';
 import { initAnalytics } from './analytics.js?v=13';
-import { initPots, potText, potPrice } from './pots.js?v=13';
-import { initCatalog, priceLabel } from './catalog.js?v=13';
-import { plantSelection, initSelection } from './plant-selection.js?v=13';
-import { initReviews } from './reviews.js?v=13';
+import { initPots, potText, potPrice } from './pots.js?v=15';
+import { initCatalog, priceLabel } from './catalog.js?v=15';
+import { plantSelection, initSelection } from './plant-selection.js?v=15';
+import { initReviews } from './reviews.js?v=15';
 import {
   t,
   language,
@@ -16,6 +16,7 @@ import {
 } from './i18n.js?v=10';
 import {
   bi,
+  base,
   channel,
   club,
   instagram,
@@ -24,11 +25,11 @@ import {
   photo as storePhoto,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=13';
-import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=14';
+} from './shop-ui.js?v=15';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=15';
 const page = document.body.dataset.page;
 
-const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
+const asset = (name) => `${base}/assets/${name}.webp`;
 const photoSizes = {
   hero: [1122, 1402],
   'care-full': [1400, 1050],
@@ -253,13 +254,15 @@ ${contact('Покажите нам<br>ваше пространство.', 'До
 }
 
 const dialog = `<dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title"><button class="dialog-close" aria-label="${bi('Закрыть карточку', 'Yopish')}">${icon('close')}</button><div id="product-details"></div></dialog>`;
-document.querySelector('#app').innerHTML =
+const app = document.querySelector('#app');
+app.innerHTML =
   header() +
   ({ home, plants: shop, pots: potsPage, spaces }[page] || home)() +
   footer() +
   dialog +
   favoritesDialog() +
   certificate();
+app.removeAttribute('data-static');
 localize();
 updateLanguageLinks();
 window.addEventListener('hashchange', updateLanguageLinks);
