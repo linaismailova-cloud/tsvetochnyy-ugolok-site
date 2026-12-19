@@ -1,7 +1,8 @@
+import { favoriteButton } from './favorites.js?v=12';
+import { createSearch } from './catalog-search.js?v=12';
 import { localizeCatalog, catalogText } from './catalog-i18n.js?v=10';
 import { plantFacts } from './plant-facts.js?v=10';
-import { selectionPreferences } from './plant-selection.js?v=10';
-import { checkedAt } from './stock.js?v=10';
+import { selectionPreferences } from './plant-selection.js?v=12';
 import { products } from './catalog-data.js?v=10';
 import { t } from './i18n.js?v=10';
 import {
@@ -18,8 +19,7 @@ import {
   openDialog,
   registerProduct,
   productURL,
-  club,
-} from './shop-ui.js?v=10';
+} from './shop-ui.js?v=12';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>
@@ -54,37 +54,23 @@ const types = [
   ['soilFree', bi('Без грунта', 'Tuproqsiz'), (p) => plantFacts[p.id]?.soilFree],
 ];
 const typeById = new Map(types.map((type) => [type[0], type]));
-const needs = new Map([
-  ['shade', bi('Мало света', 'Yorug‘lik kam')],
-  ['sun', bi('Солнечное окно', 'Quyoshli deraza')],
-  ['pets', bi('Есть питомцы', 'Uy hayvonlari bor')],
-]);
-const latin = 'a b v g d e j z i y k l m n o p r s t u f x ts ch sh sh _ i _ e yu ya'.split(' ');
-function searchKey(value) {
-  return value
-    .toLocaleLowerCase('ru')
-    .replace(/ё/g, 'е')
-    .replace(/[а-я]/g, (c) => latin[c.charCodeAt(0) - 1072])
-    .replace(/[‘’ʻʼ'\s".,«»_-]+/g, '')
-    .replaceAll('kh', 'x')
-    .replaceAll('zh', 'j')
-    .replaceAll('iya', 'ia');
-}
-const synonyms = {
-  sanseveria: 'sansevieria',
-  anthurium: 'anturium',
-  cactus: 'kaktus',
-  croton: 'kroton',
-  zamiyokulkas: 'zamiokulkas',
-  zamioculcas: 'zamiokulkas',
-  hyacinth: 'giatsint',
-  syngonium: 'singonium',
-  bamboo: 'bambuk',
-  ficus: 'fikus',
-  calathea: 'kalatea',
-  dracaena: 'dratsena',
-};
-const searchNames = new Map(products.map((p) => [p.id, searchKey(p.name + ' ' + p.description)]));
+const searchProducts = createSearch(products, (p) => {
+  // Published prices are not dimensions. Keep budget filtering separate.
+  const description = p.description
+    .replace(/\d+\s*[. ]\s*000(?!\d)/g, '')
+    .replace(/\([^()]*искусственные\)|в наличии/giu, '');
+  return [
+    p.name,
+    description,
+    p.tags.includes('flowering') && 'цветущие',
+    p.tags.includes('large') && 'крупные',
+    planter(p) && 'авторское кашпо',
+    easy(p) && 'для начинающих yangi boshlovchilar',
+    /женское счастье/iu.test(p.name) && 'спатифиллум',
+    plantFacts[p.id]?.soilFree && 'без грунта tuproqsiz',
+    plantFacts[p.id]?.watering === 'wick' && 'фитильный полив',
+  ].filter(Boolean).join(' ');
+}, 'растение растения цветок цветы o‘simlik o‘simliklar gul gullar guli');
 function itemInfo(p) {
   const values = [];
   if (!p.review.includes('ambiguous_dimensions_in_source') && !/\d,\d/.test(p.description)) {
@@ -112,17 +98,12 @@ export function selectProducts({
   sort = 'source',
   scenario = 'self',
 } = {}) {
-  const key = searchKey(query);
-  const needle = Object.hasOwn(synonyms, key) ? synonyms[key] : key;
+  const matchesQuery = searchProducts(query);
   const matches = typeById.get(category)?.[2];
   if (!matches) return [];
-  const list = products.filter((p) => {
-    return (
-      matches(p) &&
-      (!needle || searchNames.get(p.id).includes(needle)) &&
-      (!budget || rank(p) <= Number(budget))
-    );
-  });
+  const list = products.filter(
+    (p) => matches(p) && matchesQuery(p) && (!budget || rank(p) <= Number(budget)),
+  );
   const forGift = (p) => (wrapped(p) ? 3 : planter(p) ? 2 : p.tags.includes('flowering') ? 1 : 0);
   if (sort === 'price') list.sort((a, b) => rank(a) - rank(b));
   else if (sort === 'new') list.sort((a, b) => b.date.localeCompare(a.date));
@@ -135,7 +116,7 @@ function productImage(p) {
 function card(p) {
   const info = itemInfo(p);
   return `<article class="plant-card source-product">
-    <button class="plant-image-button" data-catalog-product="${p.id}" aria-label="${bi('Подробнее', 'Batafsil')} · ${esc(p.name)}">${productImage(p)}<span class="image-open">${icon('out')}</span></button>
+    <button class="plant-image-button" data-catalog-product="${p.id}" aria-label="${bi('Подробнее', 'Batafsil')} · ${esc(p.name)}">${productImage(p)}<span class="image-open">${icon('out')}</span></button>${favoriteButton(p)}
     <h3 lang="ru" data-source-copy><button data-catalog-product="${p.id}">${esc(p.name)}</button></h3>
     ${info ? `<p class="item-info">${info}</p>` : ''}
     <p class="source-price">${priceLabel(p)}</p>
@@ -165,7 +146,7 @@ export function initCatalog() {
   const params = new URLSearchParams(location.search);
   let scenario = params.get('mode') === 'gift' ? 'gift' : 'self';
   let category = typeById.has(params.get('category')) ? params.get('category') : 'all';
-  let need = needs.has(params.get('need')) ? params.get('need') : '';
+  let need = params.get('need') || '';
   let compact =
     params.get('picked') === '1' || !!(params.get('q') || params.get('budget') || category !== 'all');
   let editing = false;
@@ -200,7 +181,7 @@ export function initCatalog() {
       ${types.map(([id, label]) => `<button data-filter="${id}" aria-pressed="false">${label}</button>`).join('')}
     </div>
     <form class="catalog-controls" role="search">
-      <label>Поиск по названию<input type="search" name="query" placeholder="Например, антуриум" maxlength="100"></label>
+      <label>Поиск по названию<input type="search" name="query" placeholder="${bi('Антуриум в корзине', 'Savatdagi anturium')}" maxlength="100"></label>
       <label>Цена до<select name="budget"><option value="">Любая</option>
       ${[100000, 200000, 500000, 1000000].map((v) => `<option value="${v}">${fmt(v)}</option>`).join('')}</select></label>
       <label>Порядок<select name="sort"><option value="source">${bi('Рекомендуем', 'Tavsiya qilamiz')}</option><option value="new">Сначала новые</option><option value="price">По возрастанию цены</option></select></label>
@@ -223,12 +204,7 @@ export function initCatalog() {
       <a class="button button-outline" id="stock-request" target="_blank" rel="noopener noreferrer">${bi('Уточнить наличие у Раны', 'Ranadan mavjudligini so‘rash')}</a>
       <a class="text-link" id="gift-link" href="#gift-builder"><span></span>${icon('down')}</a>
     </div>
-    <div class="need-choice">
-      <p>${bi('Подберём с учётом условий дома', 'Uyingiz sharoitiga qarab tanlaymiz')}</p>
-      <div>${[...needs].map(([key, label]) => `<a class="text-link" href="#gift-builder" data-need="${key}">${label}${icon('arrow')}</a>`).join('')}</div>
-    </div>
-    <p class="catalog-budget-note" hidden>${bi('В подборке по бюджету только растения с одной указанной ценой.', 'Budjet bo‘yicha tanlovda faqat bitta narxi ko‘rsatilgan o‘simliklar bor.')}</p>
-    <p class="catalog-note"><a class="stock-source" href="${club}/15581" target="_blank" rel="noopener noreferrer">${bi('Наличие в Telegram', 'Telegramdagi assortiment')}</a> · ${bi('Сверено с каталогом Раны', 'Rana katalogi bilan solishtirildi')} <time datetime="${checkedAt}">${checkedAt.split('-').reverse().join('.')}</time>. ${bi('Наличие и итоговую стоимость уточните перед заказом.', 'Buyurtma oldidan mavjudlik va narxni aniqlang. Nomlar rus tilida.')}</p>`;
+    <p class="catalog-budget-note" hidden>${bi('В подборке по бюджету только растения с одной указанной ценой.', 'Budjet bo‘yicha tanlovda faqat bitta narxi ko‘rsatilgan o‘simliklar bor.')}</p>`;
   localizeCatalog(section);
   const form = section.querySelector('form');
   const filters = section.querySelector('#catalog-filters');
@@ -370,7 +346,7 @@ export function initCatalog() {
     render();
   });
   section.addEventListener('click', (event) => {
-    const button = event.target.closest('button,a[data-need]');
+    const button = event.target.closest('button');
     if (!button) return;
     const { filter, scenario: mode, catalogProduct: id } = button.dataset;
     if (filter) {
@@ -379,9 +355,6 @@ export function initCatalog() {
     } else if (mode && mode !== scenario) {
       scenario = mode;
       render();
-    } else if (button.dataset.need) {
-      need = button.dataset.need;
-      syncURL();
     } else if (button.hasAttribute('data-clear')) {
       reset();
       viewResult(false);
@@ -407,7 +380,7 @@ export function initCatalog() {
     const chosen = fixed ? (/корзин/iu.test(p.name) ? 'basket' : 'wrap') : preferred;
     const info = itemInfo(p);
     const desc = p.description.replace(p.name + '. ', '').trim();
-    target.innerHTML = `<div class="dialog-photo">${productImage(p)}</div><div class="dialog-copy">
+    target.innerHTML = `<div class="dialog-photo">${productImage(p)}${favoriteButton(p)}</div><div class="dialog-copy">
       <h2 id="product-title" data-source-copy lang="ru">${esc(p.name)}</h2>
       <p class="source-price">${priceLabel(p)}</p>
       ${

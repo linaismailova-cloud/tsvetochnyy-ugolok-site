@@ -2,6 +2,8 @@
 let initialized = false;
 
 function areaFor(node) {
+  if (node.closest('#favorites-dialog')) return 'favorites';
+  if (node.closest('#project')) return 'project';
   if (node.closest('#product-dialog')) return 'product';
   if (node.closest('#certificate')) return 'certificate';
   if (node.closest('#proposal')) return 'proposal';
@@ -75,7 +77,15 @@ export function initAnalytics() {
   document.addEventListener('click', ({ target }) => {
     const button = target.closest('a, button');
     if (!button) return;
-    if (button.matches('[data-filter], [data-pot-filter], [data-scenario]')) {
+    if (button.matches('[data-favorite]')) {
+      record(button.getAttribute('aria-pressed') === 'true' ? 'add_to_wishlist' : 'remove_from_wishlist', areaFor(button));
+    } else if (button.matches('[data-remove-favorite]')) {
+      record('remove_from_wishlist', 'favorites');
+    } else if (button.id === 'favorites-button') {
+      record('view_wishlist', 'header');
+    } else if (button.matches('a[href$="#project"]')) {
+      record('project_click', areaFor(button));
+    } else if (button.matches('[data-filter], [data-pot-filter], [data-scenario]')) {
       record('catalog_filter', 'catalog');
     } else if (button.matches('[data-apply]')) {
       record('catalog_apply', 'catalog');

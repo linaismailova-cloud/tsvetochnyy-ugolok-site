@@ -1,4 +1,4 @@
-import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=10';
+import { base, bi, club, esc, external, icon, openDialog } from './shop-ui.js?v=12';
 import { textReviews, screenReviews, prizeReviews } from './review-data.js?v=10';
 
 // The first pair combines a relevant customer quote with a photo. These IDs

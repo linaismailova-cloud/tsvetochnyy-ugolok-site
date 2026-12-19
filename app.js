@@ -1,8 +1,11 @@
-import { initAnalytics } from './analytics.js?v=10';
-import { initPots, potText } from './pots.js?v=10';
-import { initCatalog } from './catalog.js?v=10';
-import { plantSelection, initSelection } from './plant-selection.js?v=10';
-import { initReviews } from './reviews.js?v=10';
+import { officeProject, initOfficeProject } from './office-project.js?v=12';
+import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=12';
+import { catalogText } from './catalog-i18n.js?v=10';
+import { initAnalytics } from './analytics.js?v=12';
+import { initPots, potText, potPrice } from './pots.js?v=12';
+import { initCatalog, priceLabel } from './catalog.js?v=12';
+import { plantSelection, initSelection } from './plant-selection.js?v=12';
+import { initReviews } from './reviews.js?v=12';
 import {
   t,
   language,
@@ -21,8 +24,8 @@ import {
   photo as storePhoto,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=10';
-import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=10';
+} from './shop-ui.js?v=12';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=12';
 const page = document.body.dataset.page;
 
 const asset = (name) => `/tsvetochnyy-ugolok-site/assets/${name}.webp`;
@@ -32,7 +35,6 @@ const photoSizes = {
   rana: [1100, 1100],
   toma: [1100, 1100],
   'office-plants': [1050, 1400],
-  'office-reception': [1050, 1400],
   'office-meeting': [1448, 1086],
   'catalog/review-4': [600, 800],
 };
@@ -91,7 +93,7 @@ function header() {
   return `<div class="header-band"><header class="site-header wrap">
   ${brand}<nav class="desktop-nav" aria-label="Основная навигация">${nav}</nav>
   <a class="header-contact" href="${telegram()}" target="_blank" rel="noopener noreferrer">Написать Ране${icon('telegram')}</a>
-  ${languageSwitcher()}<button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
+  ${favoritesButton()}${languageSwitcher()}<button class="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
   <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>${nav}
     <a href="/plants/#delivery">${bi('Доставка', 'Yetkazib berish')}</a>
     <a href="/plants/#supplies">${bi('Удобрения и аксессуары', 'O‘g‘it va aksessuarlar')}</a>
@@ -213,12 +215,9 @@ function potsPage() {
 }
 function spaces() {
   return `<main id="main"><div class="section-backdrop backdrop-hero">
-<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small">Ресепшен · залы · переговорные<br>Рабочие пространства и зоны ожидания</p></div><figure class="spaces-hero-media">${photo('office-plants', 'Вариант озеленения офисного пространства', '', true)}<figcaption>Идея размещения · визуализация из материалов</figcaption></figure></section>
+<section class="hero spaces-hero wrap"><div class="hero-copy"><h1>Ваш интерьер.<br><em>Живой характер.</em></h1><p class="hero-description">Озеленение офисов, ресторанов и коммерческих пространств в Ташкенте. Подбираем растения под реальные условия и организуем уход.</p><div class="hero-actions">${route('#proposal', bi('Запросить КП', 'Tijorat taklifini so‘rash'), 'button button-gold')}${route('#care', 'Нужен уход за растениями', 'button button-outline')}</div><p class="hero-small project-shortcuts">${route('#project', bi('Посмотреть проект и смету', 'Ofis loyihasi va smeta'), 'text-link')}${route('#office', bi('Фото и отзыв клиента', 'Mijoz surati va fikri'), 'text-link')}</p></div><figure class="spaces-hero-media">${photo('office-plants', 'Вариант озеленения офисного пространства', '', true)}<figcaption>Идея размещения · визуализация из материалов</figcaption></figure></section>
 </div><div class="section-backdrop backdrop-retail">
-<section class="anonymous-project section wrap" id="project"><div class="project-copy"><h2>Зелень становится<br>частью пространства.</h2><p>Для входной зоны и переговорной подбираем растения по высоте и освещению. Оставляем проходы свободными и сохраняем обзор со стойки ресепшен.</p>
-  <p class="media-disclosure">Визуализации из предложения. Без данных клиента.</p>
-  ${route('#process', bi('Как мы работаем', 'Qanday ishlaymiz'), 'text-link')}</div>
-  <div class="project-photos"><figure>${photo('office-reception', 'Обезличенный пример размещения растений у стойки ресепшен')}<figcaption>Входная зона</figcaption></figure><figure>${photo('office-meeting', 'Обезличенный вариант растений в переговорной')}<figcaption>Переговорная</figcaption></figure></div></section>
+${officeProject()}
 </div>
 ${proposal()}
 <section class="care-section section-backdrop backdrop-care dark-surface" id="care"><div class="wrap care-inner"><figure>${photo('care-full', 'Руки специалиста бережно очищают лист растения')}<figcaption>Иллюстрация услуги · ИИ-фотография</figcaption></figure><div><h2>Растения уже есть?<br>Возьмём заботу<br>на себя.</h2><p>Регулярный уход по подписке — для растений, которые вы приобрели у нас или раньше.</p><ul class="care-services"><li>${icon('water')}Полив и контроль грунта</li><li>${icon('leaf')}Очистка листьев</li><li>${icon('scissors')}Подкормка и обрезка</li><li>${icon('sun')}Осмотр и консультации</li></ul><p class="care-detail">Проверяем состояние растений, убираем сухие листья, помогаем сохранить аккуратный вид. Консультируем между плановыми визитами.</p>${enquiry('Здравствуйте! Интересует регулярный уход за растениями по подписке. Хочу обсудить количество растений, адрес и график визитов.', 'Обсудить уход по подписке', 'button button-gold')}<p class="care-terms">График и стоимость согласуем после оценки растений.</p></div></div></section>
@@ -259,6 +258,7 @@ document.querySelector('#app').innerHTML =
   ({ home, plants: shop, pots: potsPage, spaces }[page] || home)() +
   footer() +
   dialog +
+  favoritesDialog() +
   certificate();
 localize();
 updateLanguageLinks();
@@ -299,6 +299,7 @@ mobileMenu.addEventListener('click', (e) => {
   if (e.target.closest('a')) closeMenu();
 });
 
+initFavorites((p) => p.images ? potPrice(p) : catalogText(priceLabel(p)));
 bindCertificate();
 document.querySelector('.picker form')?.setAttribute('action', languagePath('/plants/#catalog'));
 document.querySelectorAll('video').forEach(
@@ -308,7 +309,10 @@ document.querySelectorAll('video').forEach(
         if (o !== v) o.pause();
       })),
 );
-if (page === 'spaces') initProposal();
+if (page === 'spaces') {
+  initOfficeProject();
+  initProposal();
+}
 if (page === 'pots') initPots();
 if (page === 'plants' && location.hash === '#pots') {
   location.replace(languagePath('/pots/' + location.search + '#pots'));

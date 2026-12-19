@@ -18,6 +18,7 @@ export const external = (url, label, cls = 'text-link') =>
 export const photo = (src, alt, eager = false) =>
   `<img src="${picturePath(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const strokes = {
+  heart: 'M12 21 3.8 13C-2 7.3 5.2-1 12 6.1 18.8-1 26 7.3 20.2 13Z',
   gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C12 1 4 2 6 6Q7 8 12 8C12 1 20 2 18 6Q17 8 12 8',
   link: 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
@@ -343,7 +344,7 @@ export function bindCertificate() {
 function positionCertificate(widget) {
   widget.insertAdjacentHTML('beforeend', icon('gift'));
   widget.title = widget.getAttribute('aria-label');
-  const controls = 'a, button, input, textarea, select, summary, label, video, .review-image';
+  const controls = 'a, button, input, textarea, select, summary, label, video, .review-image, .office-plan p, .office-plan dl, .office-plan figcaption, .office-copy blockquote, .office-copy p, .plant-card .source-price, .plant-card .item-info';
   const compact = matchMedia('(max-width: 1100px)');
   const main = document.querySelector('main');
   const header = document.querySelector('.site-header');
@@ -370,11 +371,11 @@ function positionCertificate(widget) {
       }
     }
     if (dock && compact.matches) {
-      const lang = header.querySelector('.language-switch').getBoundingClientRect();
+      const favorites = header.querySelector('#favorites-button').getBoundingClientRect();
       const brand = header.querySelector('.brand').getBoundingClientRect();
-      const gap = Math.min(12, (lang.left - brand.right - 44) / 2);
+      const gap = Math.min(12, (favorites.left - brand.right - 44) / 2);
       dock = gap >= 0;
-      const right = document.documentElement.clientWidth - lang.left + gap;
+      const right = document.documentElement.clientWidth - favorites.left + gap;
       widget.style.setProperty('--certificate-inset', right + 'px');
     }
     widget.classList.toggle('is-compact', shrink);

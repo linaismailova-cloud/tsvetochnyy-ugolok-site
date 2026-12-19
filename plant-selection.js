@@ -1,4 +1,4 @@
-import { bi, draft, icon, packaging, packSelect, photo } from './shop-ui.js?v=10';
+import { bi, draft, icon, packaging, packSelect, photo } from './shop-ui.js?v=12';
 
 const lightOptions = {
   unknown: ['Пока не знаю', 'Hozircha bilmayman'],
@@ -254,7 +254,7 @@ export function initSelection() {
   };
   document.addEventListener('catalog:change', () => sync());
   catalog.addEventListener('click', (event) => {
-    if (event.target.closest('#gift-link,[data-need],a[href="#gift-builder"]')) sync(true);
+    if (event.target.closest('a[href="#gift-builder"]')) sync(true);
   });
   form.addEventListener('input', (event) => {
     edited.add(event.target.name);

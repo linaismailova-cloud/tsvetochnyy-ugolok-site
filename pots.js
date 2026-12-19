@@ -1,4 +1,6 @@
-import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=10';
+import { favoriteButton } from './favorites.js?v=12';
+import { createSearch } from './catalog-search.js?v=12';
+import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=12';
 import { pots } from './pots-data.js?v=10';
 import { products } from './catalog-data.js?v=10';
 import { language, languagePath, updateLanguageLinks } from './i18n.js?v=10';
@@ -59,6 +61,7 @@ const price = (p) =>
   p.price == null
     ? potText('Цена по запросу')
     : new Intl.NumberFormat('ru-RU').format(p.price) + (language === 'uz' ? ' so‘m' : ' сум');
+export { price as potPrice };
 const date = (p) => p.date.split('-').reverse().join('.');
 // Alternate spellings and the Uzbek labels used in the storefront. Keep the
 // publication title intact so that Rana can match a request to the model.
@@ -99,40 +102,6 @@ const aliases = {
   лежачий: 'yotgan',
   'для укоренения': 'ildiz ottirish uchun stakan',
 };
-const latin = {
-  а: 'a',
-  б: 'b',
-  в: 'v',
-  г: 'g',
-  д: 'd',
-  е: 'e',
-  ж: 'j',
-  з: 'z',
-  и: 'i',
-  й: 'y',
-  к: 'k',
-  л: 'l',
-  м: 'm',
-  н: 'n',
-  о: 'o',
-  п: 'p',
-  р: 'r',
-  с: 's',
-  т: 't',
-  у: 'u',
-  ф: 'f',
-  х: 'x',
-  ц: 'ts',
-  ч: 'ch',
-  ш: 'sh',
-  щ: 'sh',
-  ы: 'i',
-  ь: '',
-  ъ: '',
-  э: 'e',
-  ю: 'yu',
-  я: 'ya',
-};
 function normalize(s) {
   return s
     .toLowerCase()
@@ -147,9 +116,9 @@ function searchTerms(p) {
     .filter(([name]) => (' ' + title + ' ').includes(' ' + name + ' '))
     .map(([, alternative]) => alternative);
   const type = p.category === 'vase' ? 'vaza' : p.category === 'pot_planter' ? 'tuvak kashpo' : '';
-  return normalize([title, title.replace(/[а-я]/g, (c) => latin[c] ?? c), type, ...words].join(' '));
+  return [title, type, ...words, ...p.colors].join(' ');
 }
-const potIndex = new Map(pots.map((p) => [p.id, searchTerms(p)]));
+const searchPots = createSearch(pots, searchTerms);
 
 // Only dimensions explicitly given by the shop. The last size is printed on
 // pot-047-1.webp. The other Cellform offer has no published dimensions.
@@ -230,11 +199,11 @@ function examples() {
 }
 
 export function selectPots({ category = 'all', query = '', budget = '', sort = 'source' } = {}) {
-  const words = normalize(query).split(' ');
+  const matchesQuery = searchPots(query);
   const list = pots.filter(
     (p) =>
       (category === 'all' || p.category === category) &&
-      words.every((word) => potIndex.get(p.id).includes(word)) &&
+      matchesQuery(p) &&
       (!budget || (p.price != null && p.price <= Number(budget))),
   );
   if (sort === 'price') list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
@@ -256,7 +225,7 @@ export const potReviewNotes = (p) =>
 const picture = (p, i = 0) =>
   `<img src="${p.images[i].src}" alt="${e(p.name)}" width="${p.images[i].width}" height="${p.images[i].height}" loading="lazy" decoding="async">`;
 const card = (p) =>
-  `<article class="plant-card pot-card"><button class="plant-image-button" data-pot="${p.id}" aria-label="${potText('Подробнее')}: ${e(p.name)}">${picture(p)}<span class="image-open">${icon('out')}</span></button><div class="plant-card-title"><h3 lang="ru"><button data-pot="${p.id}">${e(p.name)}</button></h3></div><p class="pot-size">${[dimensions(p), bi(p.colors.length + (p.colors.length === 3 ? ' цвета' : ' цветов'), p.colors.length + ' xil rang')].filter(Boolean).join(' · ')}</p><p class="source-price">${price(p)}</p><button class="plant-price" data-pot="${p.id}">${potText('Подробнее')}${icon('arrow')}</button></article>`;
+  `<article class="plant-card pot-card"><button class="plant-image-button" data-pot="${p.id}" aria-label="${potText('Подробнее')}: ${e(p.name)}">${picture(p)}<span class="image-open">${icon('out')}</span></button>${favoriteButton(p)}<div class="plant-card-title"><h3 lang="ru"><button data-pot="${p.id}">${e(p.name)}</button></h3></div><p class="pot-size">${[dimensions(p), bi(p.colors.length + (p.colors.length === 3 ? ' цвета' : ' цветов'), p.colors.length + ' xil rang')].filter(Boolean).join(' · ')}</p><p class="source-price">${price(p)}</p><button class="plant-price" data-pot="${p.id}">${potText('Подробнее')}${icon('arrow')}</button></article>`;
 
 function featuredPot(id, index, label, alt) {
   const item = pots.find((p) => p.id === id);
@@ -278,8 +247,8 @@ function potsHero() {
       <div class="hero-copy">
         <h1>${bi('Каждому растению —<br><em>своё кашпо.</em>', 'Har bir o‘simlikka<br><em>o‘ziga mos kashpo.</em>')}</h1>
         <p class="hero-description">${bi(
-          'Рана сама делает горшки и кашпо на заказ. Она поможет подобрать размер для растения, а форму и цвет — для вашего интерьера.',
-          'Rana tuvak va kashpolarni buyurtma asosida o‘zi tayyorlaydi. U bilan birga o‘simligingizga mos o‘lchamni, xonangizga mos shakl va rangni tanlaysiz.',
+          'Мы сами делаем горшки и кашпо на заказ. Поможем подобрать размер для растения, а форму и цвет — для вашего интерьера.',
+          'Biz tuvak va kashpolarimizni buyurtma asosida o‘zimiz tayyorlaymiz. O‘simligingizga mos o‘lchamni, xonangizga mos shakl va rangni tanlashga yordam beramiz.',
         )}</p>
         <div class="hero-actions">
           <a class="button button-gold" href="#pots">${bi('Выбрать модель', 'Model tanlash')}${icon('down')}</a>
@@ -405,6 +374,7 @@ export function initPots() {
           : '';
     document.querySelector('#product-details').innerHTML = `
       <div class="pot-gallery">
+        ${favoriteButton(p)}
         <div class="dialog-photo pot-main-photo">${picture(p, selected)}</div>
         ${
           p.images.length === 1

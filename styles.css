@@ -575,7 +575,6 @@ p + p {
 .team-section,
 .community,
 .service-intro,
-.anonymous-project,
 .care-inner,
 .how-home,
 .gift-section,
@@ -628,7 +627,6 @@ p + p {
 .portrait-media,
 .gift-photo img,
 .care-inner figure img,
-.project-photos img,
 .rooms img,
 .retail-collage a,
 .reels video,
@@ -665,8 +663,7 @@ p + p {
   aspect-ratio: auto;
   max-height: none;
 }
-.spaces-hero-media figcaption,
-.project-photos figcaption {
+.spaces-hero-media figcaption {
   margin-top: 12px;
 }
 .pots-hero h1 {
@@ -778,14 +775,12 @@ p + p {
   grid-template-columns: 0.87fr 1.15fr;
 }
 .team-intro .text-link,
-.project-copy .text-link,
 .proposal .text-link,
 .supplies > div .text-link,
 .faq-section .text-link {
   margin-top: 20px;
 }
 .team-portraits,
-.project-photos,
 .retail-paths,
 .cost-formats,
 .customer-story-grid {
@@ -1326,11 +1321,6 @@ details p {
   max-width: 49ch;
 }
 /* Landscaping */
-.project-photos {
-  align-items: start;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 20px;
-}
 .care-inner figure::before {
   bottom: auto;
   aspect-ratio: 4 / 3;
@@ -1777,7 +1767,6 @@ dialog::backdrop {
   .hero,
   .team-section,
   .service-intro,
-  .anonymous-project,
   .care-inner,
   .how-home,
   .gift-section,
@@ -1915,12 +1904,6 @@ dialog::backdrop {
   }
   .picker form {
     gap: 14px;
-  }
-}
-@media (max-width: 600px) {
-  .project-photos {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
   }
 }
 @media (max-width: 580px) {
@@ -2509,28 +2492,13 @@ dialog::backdrop {
 #catalog .catalog-empty {
   padding-top: 6px;
 }
-.catalog-next,
-.need-choice,
-.need-choice div {
+.catalog-next {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0 24px;
-}
-.catalog-next {
   justify-content: center;
   margin: 24px 0 12px;
-}
-.need-choice {
-  border-top: 1px solid var(--rule);
-  margin-top: 18px;
-  padding-top: 14px;
-  justify-content: center;
-  font-size: var(--small);
-  font-weight: 600;
-}
-.need-choice div {
-  gap: 0 20px;
 }
 #catalog .catalog-budget-note {
   text-align: center;
@@ -2574,16 +2542,11 @@ dialog::backdrop {
 .collection-select {
   display: none;
 }
-.stock-source {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--gold-text);
-}
 @media (min-width: 940px) {
   #catalog.short-selection {
     display: grid;
     grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     column-gap: clamp(32px, 5vw, 88px);
   }
   .short-selection .other-catalog,
@@ -2603,7 +2566,7 @@ dialog::backdrop {
     margin-top: 24px;
   }
   .short-selection #plant-grid {
-    grid-area: 2 / 2 / 6 / 3;
+    grid-area: 2 / 2 / 5 / 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-self: start;
   }
@@ -2614,19 +2577,10 @@ dialog::backdrop {
   .short-selection .plant-image-button {
     aspect-ratio: 1/1.1;
   }
-  .short-selection .need-choice,
   .short-selection .catalog-next {
     justify-content: flex-start;
     align-self: start;
-  }
-  .short-selection .need-choice {
-    margin-top: 8px;
-  }
-  .short-selection .catalog-next {
     margin-block: 12px;
-  }
-  .short-selection .need-choice div {
-    gap: 0 16px;
   }
 }
 @media (max-width: 850px) {
@@ -2690,10 +2644,6 @@ dialog::backdrop {
   }
   #stock-request {
     width: 100%;
-  }
-  .need-choice {
-    justify-content: flex-start;
-    margin-top: 10px;
   }
 }
 /* Keep both names and prices in view on short phones. */

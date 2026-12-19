@@ -13,7 +13,7 @@ import {
   fmt,
   draft,
   external,
-} from './shop-ui.js?v=10';
+} from './shop-ui.js?v=12';
 
 export function certificate() {
   return `<button type="button" id="cert-widget" data-cert aria-haspopup="dialog" aria-label="${bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang')}">
@@ -228,32 +228,37 @@ export function initProposal() {
   window.addEventListener('pageshow', prepare);
   prepare();
 
-  const trigger = document.querySelector('[aria-controls="office-review"]');
-  if (trigger) trigger.onclick = () => openDialog(document.querySelector('#office-review'), trigger);
+  for (const id of ['office-review', 'office-photo']) {
+    const trigger = document.querySelector(`[aria-controls="${id}"]`);
+    if (trigger) trigger.onclick = () => openDialog(document.getElementById(id), trigger);
+  }
 }
 
 export function realProject() {
-  const review = textReviews.find((r) => r.id === '18');
+  // The buyer's message and its original office photo are a pair. This is
+  // a separate customer review, not evidence that the estimate was installed.
+  const review = textReviews.find((r) => r.id === '94');
   if (!review?.image) return '';
   const src = `${base}/assets/reviews/${review.image}`;
-  const alt = bi(
-    'Фотографии из офиса клиента. У окна стоят растения разной высоты, на столе — композиция с подсветкой.',
-    'Mijoz ofisidan suratlar. Deraza yonida turli balandlikdagi o‘simliklar, stolda chiroqli kompozitsiya.',
-  );
+  const alt = bi('Растения у окна и на рабочем столе в кабинете клиента', 'Mijoz xonasidagi deraza yonida va ish stoli ustida turgan o‘simliklar');
+  const picture = `<img src="${base}/assets/store/office.webp" width="600" height="800" loading="lazy" alt="${alt}">`;
+  const close = `<button type="button" class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>`;
   return `<section class="section wrap real-project" id="office">
     <div class="office-copy">
       <h2>${bi('Офис глазами <em>клиента.</em>', 'Ofis <em>mijoz nigohida.</em>')}</h2>
-      <p>${bi('Посмотрите, как растения разной высоты сочетаются у окна. А на столе нашлось место для небольшой композиции с подсветкой.', 'Deraza yonida turli balandlikdagi o‘simliklar qanday uyg‘unlashganini ko‘ring. Stolda esa chiroqli kichik kompozitsiyaga joy topildi.')}</p>
+      <p>${bi('В этом кабинете высокое растение поставили у окна, а для рабочего стола выбрали небольшое деревце в белом горшке.', 'Bu xonada baland o‘simlikni deraza yoniga qo‘yishdi, ish stoli uchun esa oq tuvakdagi kichik daraxtni tanlashdi.')}</p>
       <blockquote lang="ru">«${esc(review.quote)}»</blockquote>
-      <p class="office-source">${bi('Отзыв из Telegram', 'Telegramdagi mijoz fikri')}</p>
+      <button class="text-link office-source" type="button" aria-controls="office-review" aria-haspopup="dialog">
+        ${bi('Открыть оригинал отзыва', 'Fikrning asl nusxasini ko‘rish')}${icon('out')}
+      </button>
     </div>
-    <button class="office-photo" type="button" aria-controls="office-review" aria-haspopup="dialog">
-      <span class="office-collage"><img src="${src}" width="324" height="435" loading="lazy" alt="${alt}"></span>
-      <span class="text-link">${icon('plus')}${bi('Открыть оригинал отзыва', 'Fikrning asl nusxasini ko‘rish')}</span>
+    <button class="office-photo" type="button" aria-controls="office-photo" aria-haspopup="dialog">
+      ${picture}
+      <span class="image-open">${icon('plus')}</span>
     </button>
+    <dialog id="office-photo" aria-label="${alt}">${close}${picture}</dialog>
     <dialog id="office-review" aria-label="${bi('Отзыв об озеленении офиса', 'Ofisni ko‘kalamzorlashtirish haqida fikr')}">
-      <button type="button" class="dialog-close" aria-label="${bi('Закрыть', 'Yopish')}">${icon('close')}</button>
-      <img src="${src}" alt="${alt}" width="324" height="435" loading="lazy">
+      ${close}<img src="${src}" alt="${esc(review.quote)}" width="590" height="271" loading="lazy">
     </dialog>
   </section>`;
 }

@@ -51,48 +51,39 @@
   font: 500 clamp(19px, 1.55vw, 24px)/1.5 var(--sans);
 }
 .office-source {
-  margin-top: 12px;
-  padding-inline-start: 22px;
+  margin-top: 16px;
   font-size: var(--small);
-  color: var(--muted);
 }
 .office-photo {
+  position: relative;
   grid-area: 1 / 1;
-  width: min(100%, 330px);
+  width: min(100%, 400px);
   justify-self: center;
-  text-align: center;
   cursor: zoom-in;
 }
-.office-collage {
-  display: block;
-  overflow: hidden;
+.office-photo img {
   border-radius: var(--radius);
   box-shadow: var(--shadow-image);
-  /* The four photographs occupy the top left of the original 324 × 435 screenshot. */
-  aspect-ratio: 260 / 340;
 }
-.office-collage img {
-  width: calc(100% * 324 / 260);
-  max-width: none;
-  height: auto;
-}
-.office-photo .text-link {
-  margin-top: 10px;
-}
-#office-review {
-  width: min(92vw, 480px, calc((94dvh - 60px) * 324 / 435));
+#office-review,
+#office-photo {
+  width: min(92vw, 590px);
   max-height: 96dvh;
   background: transparent;
   border-radius: 0;
 }
-#office-review .dialog-close {
+#office-photo {
+  width: min(92vw, 600px, calc((94dvh - 60px) * 0.75));
+}
+.real-project .dialog-close {
   position: static;
   float: none;
   margin: 0 0 10px auto;
 }
-#office-review img {
-  object-fit: contain;
+.real-project dialog img {
   max-height: calc(94dvh - 60px);
+  object-fit: contain;
+  border-radius: var(--radius);
 }
 @media (max-width: 850px) {
   .proposal {
@@ -124,5 +115,191 @@
   .office-photo {
     grid-area: auto;
     width: min(100%, 294px);
+  }
+}
+
+/* An anonymized office proposal. Keep concept images paired with the real plants. */
+.project-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 16px;
+}
+.case-intro,
+.case-estimate,
+.case-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(30px, 5vw, 82px);
+  align-items: center;
+}
+.case-intro > p {
+  margin: 0;
+}
+.case-gallery {
+  margin-top: clamp(26px, 3.2vw, 52px);
+  grid-template-columns: 1.17fr 1fr;
+}
+.case-switch {
+  grid-column: 2;
+}
+.case-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.case-options button {
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 1px solid #948665;
+  border-radius: 5px;
+  font-size: var(--small);
+  line-height: 1.35;
+  font-weight: 600;
+  text-align: center;
+}
+.case-options button:hover {
+  border-color: var(--forest);
+}
+.case-options button[aria-pressed='true'] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--surface);
+}
+.case-switch p {
+  margin-block: 22px 10px;
+  min-height: 6.28em;
+}
+.case-photos {
+  grid-area: 1 / 1;
+}
+.case-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.4vw, 24px);
+}
+.case-pair img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-image);
+  aspect-ratio: 4 / 5;
+}
+.case-pair figure + figure {
+  align-self: end;
+}
+.case-pair figcaption {
+  margin-top: 10px;
+}
+.case-estimate {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(32px, 4vw, 60px);
+  padding-top: clamp(26px, 3.4vw, 48px);
+  row-gap: 22px;
+  align-items: start;
+}
+.case-estimate p,
+.case-estimate dl {
+  font-size: var(--small);
+}
+.case-estimate .case-options,
+.case-estimate h3 + p {
+  margin-top: 18px;
+}
+.case-estimate dl {
+  margin: 14px 0 0;
+}
+.case-estimate dl > div {
+  padding-block: 9px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+.case-estimate dd {
+  margin: 0;
+  color: var(--forest);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.case-estimate dl > div:last-child {
+  font-weight: 600;
+}
+.case-month dl > div:last-child {
+  display: block;
+  border: 0;
+}
+.case-month dl > div:last-child dd {
+  margin-top: 4px;
+  font: 600 clamp(32px, 3.4vw, 54px)/1.1 var(--serif);
+  color: var(--gold-text);
+}
+.case-estimate .case-fine {
+  color: var(--muted);
+  align-self: center;
+}
+.case-estimate .button {
+  justify-self: start;
+  align-self: center;
+}
+@media (max-width: 850px) {
+  .case-intro,
+  .case-estimate,
+  .case-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .case-switch {
+    display: contents;
+  }
+  .case-switch p {
+    margin: 0;
+    min-height: initial;
+  }
+  .case-photos {
+    grid-area: 2 / 1;
+  }
+  .case-pair {
+    grid-template-columns: 1.12fr 1fr;
+    align-items: end;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .case-switch .text-link {
+    justify-self: start;
+  }
+  .case-estimate .button {
+    justify-self: stretch;
+  }
+}
+@media (max-width: 560px) {
+  .case-options {
+    gap: 8px;
+  }
+  .case-options button {
+    padding-inline: 5px;
+  }
+  .case-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .case-pair figure + figure {
+    align-self: start;
+  }
+  .case-pair figcaption {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .case-estimate dl > div {
+    align-items: center;
+  }
+  .case-estimate dt {
+    flex: 1 1 44%;
+  }
+  .case-month dl > div:last-child {
+    padding-bottom: 0;
+  }
+  .project-shortcuts {
+    margin-top: 8px;
   }
 }
