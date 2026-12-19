@@ -1,5 +1,1150 @@
-// Public product content only. Source snapshot: 4 November 2026. Stock must be confirmed.
-export const products = [
+// Photos and offer details are kept even when the shop removes a listing.
+import {listedIds} from './stock.js?v=3';
+const records = [
+  {
+    "id": "shop-p88",
+    "name": "Драцена",
+    "description": "Драцена. В стоимость входит горшок.",
+    "price": 130000,
+    "prices": [
+      130000
+    ],
+    "date": "2026-12-17",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p88.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p72",
+    "name": "Антуриум Розовый",
+    "description": "Антуриум Розовый. В стоимость входит горшок.",
+    "price": 260000,
+    "prices": [
+      260000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p72.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p18",
+    "name": "Сингониум Пинк в авторском горшке",
+    "description": "Сингониум Пинк в авторском горшке.",
+    "price": 211000,
+    "prices": [
+      211000
+    ],
+    "date": "2026-11-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p18.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "planter"
+    ]
+  },
+  {
+    "id": "shop-monstera",
+    "name": "Монстера, 130 см",
+    "description": "Монстера, 130 см. В стоимость входит горшок.",
+    "price": 630000,
+    "prices": [
+      630000
+    ],
+    "date": "2026-12-17",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/monstera.webp",
+    "width": 464,
+    "height": 824,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p52",
+    "name": "Антуриум Лили в подарочной корзине",
+    "description": "Антуриум Лили в подарочной корзине. В стоимость входит горшок.",
+    "price": 220000,
+    "prices": [
+      220000
+    ],
+    "date": "2026-12-04",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p52.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering",
+      "wrapped"
+    ]
+  },
+  {
+    "id": "shop-p21",
+    "name": "Суккулент в подарочной корзине",
+    "description": "Суккулент в подарочной корзине. Корзина с суккулентом без пересадки. С пересадкой — 185 000 сум.",
+    "price": 160000,
+    "prices": [
+      160000
+    ],
+    "date": "2026-11-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p21.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "wrapped"
+    ]
+  },
+  {
+    "id": "shop-p84",
+    "name": "Тилландсия",
+    "description": "Тилландсия. Воздушное растение, которому не нужен грунт.",
+    "price": 170000,
+    "prices": [
+      170000
+    ],
+    "date": "2026-12-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p84.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p83",
+    "name": "Радермахера",
+    "description": "Радермахера. В стоимость входит горшок.",
+    "price": 172000,
+    "prices": [
+      172000
+    ],
+    "date": "2026-12-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p83.webp",
+    "width": 731,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p87",
+    "name": "Пальма Рапис",
+    "description": "Пальма Рапис. В стоимость входит горшок.",
+    "price": 400000,
+    "prices": [
+      400000
+    ],
+    "date": "2026-12-17",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p87.webp",
+    "width": 533,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-metallica",
+    "name": "Сансевиерия Металика, 1 м",
+    "description": "Сансевиерия Металика, 1 м. В стоимость входит горшок.",
+    "price": 350000,
+    "prices": [
+      350000
+    ],
+    "date": "2026-12-17",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/metallica.webp",
+    "width": 464,
+    "height": 824,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-tree",
+    "name": "Радермахера, 150 см",
+    "description": "Радермахера, 150 см. В стоимость входит горшок.",
+    "price": 650000,
+    "prices": [
+      650000
+    ],
+    "date": "2026-12-17",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/tree.webp",
+    "width": 464,
+    "height": 824,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p79",
+    "name": "Эпипремнум Нжой",
+    "description": "Эпипремнум Нжой. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-12-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p79.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p80",
+    "name": "Эпипремнум золотистый",
+    "description": "Эпипремнум золотистый. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-12-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p80.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p81",
+    "name": "Плющ вариегатный, 1 м",
+    "description": "Плющ вариегатный, 1 м.",
+    "price": 180000,
+    "prices": [
+      180000
+    ],
+    "date": "2026-12-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p81.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p82",
+    "name": "Сансевиерия",
+    "description": "Сансевиерия. В стоимость входит горшок.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-12-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p82.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p74",
+    "name": "Сциндапсус Сильвер",
+    "description": "Сциндапсус Сильвер. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-12-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p74.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p77",
+    "name": "Шефлера",
+    "description": "Шефлера. В стоимость входит горшок. Ягоды искусственные.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-12-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p77.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p78",
+    "name": "Эпипремнум Марбл Планет",
+    "description": "Эпипремнум Марбл Планет. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-12-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p78.webp",
+    "width": 745,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-croton",
+    "name": "Кротон, 90 см",
+    "description": "Кротон, 90 см. В стоимость входит горшок.",
+    "price": 420000,
+    "prices": [
+      420000
+    ],
+    "date": "2026-12-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/croton.webp",
+    "width": 464,
+    "height": 824,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p65",
+    "name": "Антуриум Зизу",
+    "description": "Антуриум Зизу. В стоимость входит горшок.",
+    "price": 280000,
+    "prices": [
+      280000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p65.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p66",
+    "name": "Тилландсия в горшке",
+    "description": "Тилландсия в горшке. В стоимость входит горшок.",
+    "price": 125000,
+    "prices": [
+      125000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p66.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p67",
+    "name": "Фиттония с горшком",
+    "description": "Фиттония с горшком. В стоимость входит горшок.",
+    "price": 100000,
+    "prices": [
+      100000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p67.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p68",
+    "name": "Тилландсия в авторском горшке «Cellform»",
+    "description": "Тилландсия в авторском горшке «Cellform».",
+    "price": 200000,
+    "prices": [
+      200000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p68.webp",
+    "width": 180,
+    "height": 320,
+    "review": [],
+    "tags": [
+      "planter"
+    ]
+  },
+  {
+    "id": "shop-p69",
+    "name": "Гиацинт на фитиле",
+    "description": "Гиацинт на фитиле.",
+    "price": 74000,
+    "prices": [
+      74000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p69.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p71",
+    "name": "Сциндапсус",
+    "description": "Сциндапсус. В стоимость входит горшок.",
+    "price": 150000,
+    "prices": [
+      150000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p71.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p73",
+    "name": "Антуриум Красный",
+    "description": "Антуриум Красный. В стоимость входит горшок.",
+    "price": 260000,
+    "prices": [
+      260000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p73.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p75",
+    "name": "Аглаонема Сноу Дрим на фитиле",
+    "description": "Аглаонема Сноу Дрим на фитиле. В стоимость входит горшок.",
+    "price": 174000,
+    "prices": [
+      174000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p75.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p76",
+    "name": "Сансевиерия в керамике",
+    "description": "Сансевиерия в керамике. В стоимость входит горшок.",
+    "price": 160000,
+    "prices": [
+      160000
+    ],
+    "date": "2026-12-11",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p76.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p57",
+    "name": "Композиция с тилландсией",
+    "description": "Композиция с тилландсией. Воздушное растение, которому не нужен грунт.",
+    "price": 170000,
+    "prices": [
+      170000
+    ],
+    "date": "2026-12-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p57.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p59",
+    "name": "Хамедорея в керамике",
+    "description": "Хамедорея в керамике.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-12-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p59.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p63",
+    "name": "Сансевиерия в керамике",
+    "description": "Сансевиерия в керамике.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-12-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p63.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p55",
+    "name": "Суккуленты в керамике, 15 см",
+    "description": "Суккуленты в керамике, 15 см.",
+    "price": 210000,
+    "prices": [
+      210000
+    ],
+    "date": "2026-12-08",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p55.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p56",
+    "name": "Бамбук в керамике",
+    "description": "Бамбук в керамике.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-12-08",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p56.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p61",
+    "name": "Аглаонема Ханза",
+    "description": "Аглаонема Ханза. В стоимость входит горшок.",
+    "price": 230000,
+    "prices": [
+      230000
+    ],
+    "date": "2026-12-08",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p61.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p54",
+    "name": "Сциндапсус Хиро",
+    "description": "Сциндапсус Хиро. В стоимость входит горшок.",
+    "price": 130000,
+    "prices": [
+      130000
+    ],
+    "date": "2026-12-07",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p54.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p47",
+    "name": "Розовый антуриум в подарочной корзине",
+    "description": "Розовый антуриум в подарочной корзине. В стоимость входит горшок.",
+    "price": 300000,
+    "prices": [
+      300000
+    ],
+    "date": "2026-12-04",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p47.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering",
+      "wrapped"
+    ]
+  },
+  {
+    "id": "shop-p48",
+    "name": "Антуриум",
+    "description": "Антуриум. В стоимость входит горшок. Без горшка — 100 000 сум.",
+    "price": 130000,
+    "prices": [
+      130000
+    ],
+    "date": "2026-12-04",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p48.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p51",
+    "name": "Антуриум Лили Красный",
+    "description": "Антуриум Лили Красный. В стоимость входит горшок.",
+    "price": 150000,
+    "prices": [
+      150000
+    ],
+    "date": "2026-12-04",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p51.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p45",
+    "name": "Кактус с горшком",
+    "description": "Кактус с горшком. В стоимость входит горшок.",
+    "price": 110000,
+    "prices": [
+      110000
+    ],
+    "date": "2026-12-03",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p45.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p44",
+    "name": "Композиция",
+    "description": "Композиция.",
+    "price": 250000,
+    "prices": [
+      250000
+    ],
+    "date": "2026-12-02",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p44.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p35",
+    "name": "Пахира в авторском горшке",
+    "description": "Пахира в авторском горшке.",
+    "price": 220000,
+    "prices": [
+      220000
+    ],
+    "date": "2026-11-24",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p35.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "planter"
+    ]
+  },
+  {
+    "id": "shop-p36",
+    "name": "Бамбук в вазе, 1 м",
+    "description": "Бамбук в вазе, 1 м. Десять стеблей и ваза.",
+    "price": 470000,
+    "prices": [
+      470000
+    ],
+    "date": "2026-11-24",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p36.webp",
+    "width": 601,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p39",
+    "name": "Эхеверия",
+    "description": "Эхеверия. В стоимость входит горшок.",
+    "price": 70000,
+    "prices": [
+      70000
+    ],
+    "date": "2026-11-22",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p39.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p40",
+    "name": "Кактус",
+    "description": "Кактус. Цена за один кактус.",
+    "price": 50000,
+    "prices": [
+      50000
+    ],
+    "date": "2026-11-22",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p40.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p41",
+    "name": "Кактус",
+    "description": "Кактус. Цена за один кактус.",
+    "price": 80000,
+    "prices": [
+      80000
+    ],
+    "date": "2026-11-22",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p41.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p26",
+    "name": "Стрелиция, 150 см",
+    "description": "Стрелиция, 150 см. В стоимость входит горшок.",
+    "price": 750000,
+    "prices": [
+      750000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p26.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p27",
+    "name": "Сансевиерия Блэк",
+    "description": "Сансевиерия Блэк. В стоимость входит горшок.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p27.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p28",
+    "name": "Гардения, 110 см",
+    "description": "Гардения, 110 см. В стоимость входит горшок.",
+    "price": 590000,
+    "prices": [
+      590000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p28.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "large",
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p29",
+    "name": "Аглаонема",
+    "description": "Аглаонема. В стоимость входит горшок.",
+    "price": 230000,
+    "prices": [
+      230000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p29.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p30",
+    "name": "Радермахера, 60 см",
+    "description": "Радермахера, 60 см. В стоимость входит горшок.",
+    "price": 172000,
+    "prices": [
+      172000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p30.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p31",
+    "name": "Калатея Орната",
+    "description": "Калатея Орната. В стоимость входит горшок.",
+    "price": 144000,
+    "prices": [
+      144000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p31.webp",
+    "width": 601,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p33",
+    "name": "Замиокулькас, 50 см",
+    "description": "Замиокулькас, 50 см. В стоимость входит горшок.",
+    "price": 164000,
+    "prices": [
+      164000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p33.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p34",
+    "name": "Аглаонема Вайт",
+    "description": "Аглаонема Вайт. В стоимость входит горшок.",
+    "price": 230000,
+    "prices": [
+      230000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p34.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p38",
+    "name": "Суккулент Перфората",
+    "description": "Суккулент Перфората. В стоимость входит горшок.",
+    "price": 120000,
+    "prices": [
+      120000
+    ],
+    "date": "2026-11-18",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p38.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p20",
+    "name": "Нолина",
+    "description": "Нолина. В стоимость входит горшок.",
+    "price": 120000,
+    "prices": [
+      120000
+    ],
+    "date": "2026-11-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p20.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p22",
+    "name": "Сансевиерия Цилиндрика в авторском горшке «Салир»",
+    "description": "Сансевиерия Цилиндрика в авторском горшке «Салир».",
+    "price": 158000,
+    "prices": [
+      158000
+    ],
+    "date": "2026-11-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p22.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "planter"
+    ]
+  },
+  {
+    "id": "shop-p23",
+    "name": "Сингониум в керамике",
+    "description": "Сингониум в керамике.",
+    "price": 211000,
+    "prices": [
+      211000
+    ],
+    "date": "2026-11-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p23.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p24",
+    "name": "Женское счастье вариегатное",
+    "description": "Женское счастье вариегатное. В стоимость входит горшок.",
+    "price": 300000,
+    "prices": [
+      300000
+    ],
+    "date": "2026-11-16",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p24.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p19",
+    "name": "Сингониум Пинк",
+    "description": "Сингониум Пинк. В стоимость входит горшок.",
+    "price": 220000,
+    "prices": [
+      220000
+    ],
+    "date": "2026-11-14",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p19.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p10",
+    "name": "Аглаонема Голден",
+    "description": "Аглаонема Голден. В стоимость входит горшок.",
+    "price": 230000,
+    "prices": [
+      230000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p10.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p11",
+    "name": "Асплениум Криспи",
+    "description": "Асплениум Криспи. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p11.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p12",
+    "name": "Двойная сансевиерия Металика, 1 м",
+    "description": "Двойная сансевиерия Металика, 1 м. В стоимость входит горшок. Два растения в одном горшке.",
+    "price": 750000,
+    "prices": [
+      750000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p12.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "large"
+    ]
+  },
+  {
+    "id": "shop-p13",
+    "name": "Хойя Сердце",
+    "description": "Хойя Сердце. В стоимость входит горшок.",
+    "price": 130000,
+    "prices": [
+      130000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p13.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p14",
+    "name": "Пахира в керамике",
+    "description": "Пахира в керамике.",
+    "price": 140000,
+    "prices": [
+      140000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p14.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p16",
+    "name": "Аглаонема Крете",
+    "description": "Аглаонема Крете. В стоимость входит горшок.",
+    "price": 230000,
+    "prices": [
+      230000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p16.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p17",
+    "name": "Литопсы",
+    "description": "Литопсы.",
+    "price": 85000,
+    "prices": [
+      85000
+    ],
+    "date": "2026-11-12",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p17.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p4",
+    "name": "Бромелия Неорегелия",
+    "description": "Бромелия Неорегелия.",
+    "price": 90000,
+    "prices": [
+      90000
+    ],
+    "date": "2026-11-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p4.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": [
+      "flowering"
+    ]
+  },
+  {
+    "id": "shop-p5",
+    "name": "Фиттония",
+    "description": "Фиттония.",
+    "price": 45000,
+    "prices": [
+      45000
+    ],
+    "date": "2026-11-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p5.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p6",
+    "name": "Кактус в керамике, 10 см",
+    "description": "Кактус в керамике, 10 см.",
+    "price": 90000,
+    "prices": [
+      90000
+    ],
+    "date": "2026-11-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p6.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p8",
+    "name": "Эпипремнум Хэппи Лиф",
+    "description": "Эпипремнум Хэппи Лиф. В стоимость входит горшок.",
+    "price": 175000,
+    "prices": [
+      175000
+    ],
+    "date": "2026-11-09",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p8.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p3",
+    "name": "Алоказия Лонгилоба",
+    "description": "Алоказия Лонгилоба. В стоимость входит горшок.",
+    "price": 90000,
+    "prices": [
+      90000
+    ],
+    "date": "2026-11-08",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p3.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p2",
+    "name": "Сансевиерия Еллоу",
+    "description": "Сансевиерия Еллоу. В стоимость входит горшок.",
+    "price": 190000,
+    "prices": [
+      190000
+    ],
+    "date": "2026-11-07",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p2.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
+  {
+    "id": "shop-p1",
+    "name": "Стрелиция",
+    "description": "Стрелиция. В стоимость входит горшок.",
+    "price": 220000,
+    "prices": [
+      220000
+    ],
+    "date": "2026-11-05",
+    "image": "/tsvetochnyy-ugolok-site/assets/store/p1.webp",
+    "width": 600,
+    "height": 800,
+    "review": [],
+    "tags": []
+  },
   {
     "id": "plant-001",
     "name": "Антуриум Сильвер Блэш",
@@ -19,7 +1164,7 @@ export const products = [
   },
   {
     "id": "plant-002",
-    "name": "Тилландсия  в Авторском Кашпо  «Салир»",
+    "name": "Тилландсия в Авторском Кашпо «Салир»",
     "description": "Тилландсия  в Авторском Кашпо  «Салир» -140.000 сум \n\n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 140000,
     "prices": [
@@ -68,7 +1213,7 @@ export const products = [
   },
   {
     "id": "plant-005",
-    "name": "Кактус  в Авторском Кашпо",
+    "name": "Кактус в Авторском Кашпо",
     "description": "Кактус  в Авторском Кашпо   -100.000 сум \n\n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 100000,
     "prices": [
@@ -241,7 +1386,7 @@ export const products = [
   },
   {
     "id": "plant-016",
-    "name": "Сансевиерия  в керамике",
+    "name": "Сансевиерия в керамике",
     "description": "Сансевиерия  в керамике-90.000",
     "price": 90000,
     "prices": [
@@ -287,7 +1432,7 @@ export const products = [
   {
     "id": "plant-019",
     "name": "Калатея Орбифолия",
-    "description": "Калатея Орбифолия - 115.000 с горшком\n13:42",
+    "description": "Калатея Орбифолия - 115.000 с горшком",
     "price": 115000,
     "prices": [
       115000
@@ -316,8 +1461,8 @@ export const products = [
   },
   {
     "id": "plant-021",
-    "name": "бамбук 50см  10штук + ваза 370.000\n10:27",
-    "description": "бамбук 50см  10штук + ваза 370.000\n10:27",
+    "name": "Бамбук в вазе, 50 см, 10 стеблей",
+    "description": "бамбук 50см  10штук + ваза 370.000",
     "price": 370000,
     "prices": [
       370000
@@ -423,7 +1568,7 @@ export const products = [
   },
   {
     "id": "plant-028",
-    "name": "Сингониум — 130.000 с горшком",
+    "name": "Сингониум",
     "description": "Сингониум — 130.000 с горшком",
     "price": 130000,
     "prices": [
@@ -517,7 +1662,7 @@ export const products = [
   },
   {
     "id": "plant-034",
-    "name": "Хойя Вейти  в Авторском Кашпо  «Лежачий»",
+    "name": "Хойя Вейти в Авторском Кашпо «Лежачий»",
     "description": "Хойя Вейти  в Авторском Кашпо  «Лежачий» -310.000 сум \n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 310000,
     "prices": [
@@ -596,7 +1741,7 @@ export const products = [
   },
   {
     "id": "plant-039",
-    "name": "Женское Счастье в Авторском Кашпо  «Дракон»",
+    "name": "Женское Счастье в Авторском Кашпо «Дракон»",
     "description": "Женское Счастье в Авторском Кашпо  «Дракон» -192.000 сум \n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 192000,
     "prices": [
@@ -631,7 +1776,7 @@ export const products = [
   },
   {
     "id": "plant-041",
-    "name": "Антуриум  в Авторском Кашпо  «Серда »",
+    "name": "Антуриум в Авторском Кашпо «Серда»",
     "description": "Антуриум  в Авторском Кашпо  «Серда » -333.000 сум \n45 высота общая , 15см диаметр \n\n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 333000,
     "prices": [
@@ -666,7 +1811,7 @@ export const products = [
   },
   {
     "id": "plant-043",
-    "name": "Антуриум Розовый 55см высота",
+    "name": "Антуриум Розовый 55 см высота",
     "description": "Антуриум Розовый 55см высота - 235.000 с горшком",
     "price": 235000,
     "prices": [
@@ -1002,7 +2147,7 @@ export const products = [
   },
   {
     "id": "plant-064",
-    "name": "Игрушка  на Растения",
+    "name": "Игрушка на Растения",
     "description": "Игрушка  на Растения - 60.000 сум",
     "price": 60000,
     "prices": [
@@ -1029,7 +2174,8 @@ export const products = [
     "height": 800,
     "review": [],
     "tags": [
-      "flowering"
+      "flowering",
+      "wrapped"
     ]
   },
   {
@@ -1064,7 +2210,7 @@ export const products = [
   },
   {
     "id": "plant-068",
-    "name": "Кактус  в Авторском Кашпо  «Колибри »",
+    "name": "Кактус в Авторском Кашпо «Колибри»",
     "description": "Кактус  в Авторском Кашпо  «Колибри » - 160.000 сум \n\n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 160000,
     "prices": [
@@ -1096,7 +2242,7 @@ export const products = [
   },
   {
     "id": "plant-070",
-    "name": "Монстера Манки в Авторском Кашпо  «Puffy»",
+    "name": "Монстера Манки в Авторском Кашпо «Puffy»",
     "description": "Монстера Манки в Авторском Кашпо  «Puffy» -225.000 сум \n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 225000,
     "prices": [
@@ -1175,7 +2321,7 @@ export const products = [
   },
   {
     "id": "plant-075",
-    "name": "Сингониум Пинк  в Авторском Кашпо  «Cellform »",
+    "name": "Сингониум Пинк в Авторском Кашпо «Cellform»",
     "description": "Сингониум Пинк  в Авторском Кашпо  «Cellform » -143 .000 сум \n\n\n- Также Авторский горшок возможно дополнительно заказать",
     "price": 143000,
     "prices": [
@@ -1207,7 +2353,7 @@ export const products = [
   },
   {
     "id": "plant-077",
-    "name": "бамбук 1метр 10штук + ваза 470.000",
+    "name": "Бамбук в вазе, 1 м, 10 стеблей",
     "description": "бамбук 1метр 10штук + ваза 470.000",
     "price": 470000,
     "prices": [
@@ -1347,7 +2493,7 @@ export const products = [
   },
   {
     "id": "plant-086",
-    "name": "Финиковая Пальма 1,50 см высота",
+    "name": "Финиковая пальма",
     "description": "Финиковая Пальма 1,50 см высота -350.000 с горшком",
     "price": 350000,
     "prices": [
@@ -1411,7 +2557,7 @@ export const products = [
   },
   {
     "id": "plant-090",
-    "name": "Корделина Фиолет.  1,50см высота",
+    "name": "Кордилина фиолетовая",
     "description": "Корделина Фиолет.  1,50см высота -600.000 с горшком",
     "price": 600000,
     "prices": [
@@ -1524,7 +2670,7 @@ export const products = [
   {
     "id": "plant-097",
     "name": "Эпипремнум Неон",
-    "description": "Эпипремнум Неон - 175.000 сум\n10:47",
+    "description": "Эпипремнум Неон - 175.000 сум",
     "price": 175000,
     "prices": [
       175000
@@ -1739,7 +2885,7 @@ export const products = [
   },
   {
     "id": "plant-111",
-    "name": "Эпипремнум золотистый  1,40см",
+    "name": "Эпипремнум золотистый",
     "description": "Эпипремнум золотистый  1,40см -750.000 с горшком",
     "price": 750000,
     "prices": [
@@ -1801,7 +2947,7 @@ export const products = [
   },
   {
     "id": "plant-115",
-    "name": "Сциндапсус  херо",
+    "name": "Сциндапсус херо",
     "description": "Сциндапсус  херо -125.000 с горшком",
     "price": 125000,
     "prices": [
@@ -1941,7 +3087,7 @@ export const products = [
   },
   {
     "id": "plant-124",
-    "name": "Эпипремнум  Марбл Планет в авторском горшке «Bubble Gum»",
+    "name": "Эпипремнум Марбл Планет в авторском горшке «Bubble Gum»",
     "description": "Эпипремнум  Марбл Планет в авторском горшке «Bubble Gum» - 240.000 сум",
     "price": 240000,
     "prices": [
@@ -2185,7 +3331,7 @@ export const products = [
   },
   {
     "id": "plant-140",
-    "name": "Араукария 150см высота",
+    "name": "Араукария 150 см высота",
     "description": "Араукария 150см высота -760.000 с горшком",
     "price": 760000,
     "prices": [
@@ -2230,7 +3376,9 @@ export const products = [
     "width": 720,
     "height": 1280,
     "review": [],
-    "tags": []
+    "tags": [
+      "large"
+    ]
   },
   {
     "id": "plant-143",
@@ -2266,24 +3414,26 @@ export const products = [
   },
   {
     "id": "plant-145",
-    "name": "Пахира 1,60 см высота",
+    "name": "Пахира",
     "description": "Пахира 1,60 см высота - 968.000 с горшком",
     "price": 968000,
     "prices": [
       968000
     ],
-    "date": "2026-11-03",
+    "date": "2026-12-05",
     "image": "/tsvetochnyy-ugolok-site/assets/catalog/plant-145-20261108.webp",
     "width": 720,
     "height": 1280,
     "review": [
       "ambiguous_dimensions_in_source"
     ],
-    "tags": []
+    "tags": [
+      "large"
+    ]
   },
   {
     "id": "plant-146",
-    "name": "Хамедорея 140см высота",
+    "name": "Хамедорея 140 см высота",
     "description": "Хамедорея 140см высота - 520.000 с горшком",
     "price": 520000,
     "prices": [
@@ -2300,7 +3450,7 @@ export const products = [
   },
   {
     "id": "plant-147",
-    "name": "Аглаонема 130см",
+    "name": "Аглаонема 130 см",
     "description": "Аглаонема 130см - 680.000 с горшком \nПышная",
     "price": 680000,
     "prices": [
@@ -2317,7 +3467,7 @@ export const products = [
   },
   {
     "id": "plant-148",
-    "name": "Стрелиция 140см пышная",
+    "name": "Стрелиция 140 см пышная",
     "description": "Стрелиция 140см пышная -750.000 с горшком",
     "price": 750000,
     "prices": [
@@ -2369,7 +3519,7 @@ export const products = [
   },
   {
     "id": "plant-151",
-    "name": "Шефлера 160см",
+    "name": "Шефлера 160 см",
     "description": "Шефлера 160см -720.000 с горшком \nОчень пышная",
     "price": 720000,
     "prices": [
@@ -2401,7 +3551,7 @@ export const products = [
   },
   {
     "id": "plant-153",
-    "name": "Бамбук 70см высота",
+    "name": "Бамбук 70 см высота",
     "description": "Бамбук 70см высота -280.000 с горшком",
     "price": 280000,
     "prices": [
@@ -2491,7 +3641,7 @@ export const products = [
   },
   {
     "id": "plant-159",
-    "name": "Женское Счастье 70см",
+    "name": "Женское Счастье 70 см",
     "description": "Женское Счастье 70см -185.000 с горшком",
     "price": 185000,
     "prices": [
@@ -2522,30 +3672,5 @@ export const products = [
     "tags": []
   }
 ];
-export const reviews = [
-  {
-    "image": "/tsvetochnyy-ugolok-site/assets/catalog/review-1.webp",
-    "quote": "Эпипремнум это отдельная любовь! Теперь остается только обеспечить ему несложный уход, и он будет долго радовать своей красотой",
-    "date": "2026-07-09"
-  },
-  {
-    "image": "/tsvetochnyy-ugolok-site/assets/catalog/review-2.webp",
-    "quote": null,
-    "date": "2026-07-09"
-  },
-  {
-    "image": "/tsvetochnyy-ugolok-site/assets/catalog/review-3.webp",
-    "quote": "Спасибо большое, получила. Она шикарная",
-    "date": "2026-09-06"
-  },
-  {
-    "image": "/tsvetochnyy-ugolok-site/assets/catalog/review-4.webp",
-    "quote": null,
-    "date": "2026-08-07"
-  },
-  {
-    "image": "/tsvetochnyy-ugolok-site/assets/catalog/review-5.webp",
-    "quote": null,
-    "date": "2026-08-07"
-  }
-];
+const byId = new Map(records.map(product => [product.id, product]));
+export const products = listedIds.map(id => byId.get(id)).filter(Boolean);

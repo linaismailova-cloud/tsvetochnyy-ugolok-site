@@ -1,4 +1,4 @@
-import {language,t} from './i18n.js?v=20261017-12';
+import {language,t} from './i18n.js?v=3';
 // UI translations only. Product names, descriptions and customer quotes stay verbatim.
 export const catalogTranslations = {
  'КАТАЛОГ · 160 ПОЗИЦИЙ':'KATALOG · 160 TA MAHSULOT',

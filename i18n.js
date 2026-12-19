@@ -295,7 +295,7 @@ export function t(value, target = language) {
   return translated === undefined ? value : value.replace(key, translated);
 }
 
-// Translate controlled UI text only. Input values and bilingual Telegram drafts
+// Translate controlled UI text only. Input values and Telegram drafts
 // stay untouched, so customer notes and the original enquiry are never rewritten.
 export function localize(root = document) {
   if (language === 'uz') {
@@ -314,12 +314,12 @@ export function localize(root = document) {
   }
   for (const link of root.querySelectorAll('a[href^="/"]:not([data-language])')) {
     const href = link.getAttribute('href');
-    if (!href.startsWith('//')) link.setAttribute('href', languagePath(href));
+    if (!href.startsWith('//') && !href.startsWith(BASE+'/assets/')) link.setAttribute('href', languagePath(href));
   }
 }
 
 export function languageSwitcher() {
-  return `<nav class="language-switch" aria-label="${t('Выбор языка')}"><a data-language="ru" href="/" lang="ru" hreflang="ru" aria-label="Русский" ${language === 'ru' ? 'aria-current="true"' : ''}>RU</a><a data-language="uz" href="/uz/" lang="uz" hreflang="uz" aria-label="O‘zbekcha" ${language === 'uz' ? 'aria-current="true"' : ''}>UZ</a></nav>`;
+  return `<nav class="language-switch" aria-label="${t('Выбор языка')}"><a data-language="ru" href="/" lang="ru" hreflang="ru" aria-label="RU — Русский" ${language === 'ru' ? 'aria-current="true"' : ''}>RU</a><a data-language="uz" href="/uz/" lang="uz" hreflang="uz" aria-label="UZ — O‘zbekcha" ${language === 'uz' ? 'aria-current="true"' : ''}>UZ</a></nav>`;
 }
 
 export function updateLanguageLinks() {
@@ -332,7 +332,7 @@ export function saveLanguageDraft() {
   if (!form) return;
   const values = new FormData(form);
   try {
-    sessionStorage.setItem(draftKey, JSON.stringify({recipient: values.get('recipient'), budget: values.get('budget'), note: values.get('note'), preview: !document.querySelector('#gift-preview').hidden}));
+    sessionStorage.setItem(draftKey, JSON.stringify({pack:values.get('pack'),recipient: values.get('recipient'), budget: values.get('budget'), note: values.get('note'), preview: !document.querySelector('#gift-preview').hidden}));
   } catch { /* Form still works when browser storage is unavailable. */ }
 }
 
@@ -345,6 +345,7 @@ export function restoreLanguageDraft() {
     sessionStorage.removeItem(draftKey);
     const draft = JSON.parse(stored);
     for (const input of form.querySelectorAll('[name="recipient"]')) input.checked = input.value === draft.recipient;
+    if ([...form.elements.pack.options].some(o=>o.value===draft.pack)) form.elements.pack.value = draft.pack;
     form.elements.budget.value = String(draft.budget || '').slice(0, 20);
     form.elements.note.value = String(draft.note || '').slice(0, 600);
     if (draft.preview) form.requestSubmit();
