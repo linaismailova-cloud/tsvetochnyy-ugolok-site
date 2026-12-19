@@ -2492,6 +2492,8 @@ dialog::backdrop {
   white-space: pre-line;
 }
 .chosen-filters button {
+  flex: none;
+  white-space: nowrap;
   color: #624818;
 }
 #catalog .catalog-grid:empty {
