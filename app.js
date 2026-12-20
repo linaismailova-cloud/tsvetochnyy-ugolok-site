@@ -28,7 +28,7 @@ import {
 } from './shop-ui.js?v=16';
 import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=16';
 const page = document.body.dataset.page;
-const guidePage = page === 'guide' ? await import('./guide.js?v=17') : null;
+const guidePage = page === 'guide' ? await import('./guide.js?v=18') : null;
 
 const asset = (name) => `${base}/assets/${name}.webp`;
 const photoSizes = {

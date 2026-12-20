@@ -96,7 +96,7 @@ function step({ key, question, intro, examples, field }) {
     <div><h2 id="${key}-title">${question}</h2><p>${intro}</p></div>
     <div class="guide-options" role="group" aria-labelledby="${key}-title">
       ${examples.map(([value, describe, link]) => `<div class="guide-example">
-        <label><input type="radio" name="${field}" value="${value}">${guideConditions[field][value]}</label>
+        <label><input type="checkbox" name="${field}" value="${value}">${guideConditions[field][value]}</label>
         <p>${describe(link)}</p>
       </div>`).join('')}
     </div>
@@ -155,7 +155,17 @@ function initConditions() {
     for (const el of inputs) el.checked = el.value === params.get(el.name);
     reflect(false);
   }
-  for (const el of inputs) el.addEventListener('change', () => reflect(true));
+  // Each step is optional. Checking a new option replaces only that step's answer.
+  for (const el of inputs) {
+    el.addEventListener('change', () => {
+      if (el.checked) {
+        for (const other of inputs) {
+          if (other !== el && other.name === el.name) other.checked = false;
+        }
+      }
+      reflect(true);
+    });
+  }
   clear.addEventListener('click', () => {
     inputs.forEach(el => {el.checked = false;});
     reflect(true);

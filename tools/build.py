@@ -82,8 +82,8 @@ def page_html(page, lang, root_url, data=None):
         *(f'<link rel="modulepreload" href="{base}/{name}.js?v={revision}">' for name, revision in
           [('features',16), ('shop-ui',16), ('catalog',17), ('pots',16)]),
         *([f'<link rel="stylesheet" href="{base}/guide.css?v=17">',
-           f'<link rel="modulepreload" href="{base}/guide.js?v=17">'] if page == 'guide' else []),
-        f'<script type="module" src="{base}/app.js?v=17"></script>',
+           f'<link rel="modulepreload" href="{base}/guide.js?v=18">'] if page == 'guide' else []),
+        f'<script type="module" src="{base}/app.js?v=18"></script>',
     ]
     content = ''
     if data:
