@@ -1,0 +1,56 @@
+.guide-intro { padding-block: clamp(30px, 4vw, 56px); }
+.guide-intro h1 {
+  margin-block: 18px 22px;
+  max-width: 24ch;
+  font-size: clamp(44px, 5.3vw, 82px);
+}
+.guide-intro p { max-width: 67ch; }
+.guide-intro nav { display: flex; gap: 4px 24px; flex-wrap: wrap; margin-top: 20px; }
+.guide-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.8fr);
+  gap: clamp(34px, 4vw, 62px);
+  padding-block: clamp(38px, 5vw, 68px);
+  align-items: start;
+}
+.guide-comparison + .guide-comparison { border-top: 1px solid var(--rule); }
+.guide-note, .guide-advice { font-size: var(--small); color: var(--muted); }
+.guide-note { font-weight: 600; color: var(--gold-text); margin-bottom: 8px; }
+.guide-comparison h2 { font-size: clamp(38px, 3.55vw, 56px); }
+.guide-comparison h2 + p { margin: 18px 0 16px; }
+.guide-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.guide-choice { display: flex; flex-direction: column; font-size: var(--small); gap: 5px; }
+.guide-choice img {
+  aspect-ratio: 3/4;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-image);
+  margin-bottom: 10px;
+}
+.guide-choice strong { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.guide-choice .icon { color: var(--gold-text); width: 19px; }
+.guide-choice:hover span { color: var(--gold-text); text-decoration: underline; text-underline-offset: 4px; }
+.guide-advice { border-top: 1px solid var(--rule); padding-block: 22px 40px; }
+@media (max-width: 1050px) {
+  .guide-comparison { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .guide-comparison h2 + p { max-width: 68ch; }
+}
+@media (max-width: 650px) {
+  .guide-intro nav { column-gap: 16px; }
+  .guide-photos { grid-template-columns: minmax(0, 1fr); }
+  .guide-choice { display: grid; grid-template-columns: 31% minmax(0, 1fr); align-content: center; column-gap: 16px; }
+  .guide-choice img { grid-row: span 2; margin-bottom: 0; aspect-ratio: 1; }
+  .guide-choice span { align-self: end; }
+  .guide-choice strong { align-self: start; margin: 0; flex-wrap: wrap; }
+  .guide-comparison h2 { font-size: clamp(35px, 9.7vw, 47px); }
+}
+/* Leave the fixed gift button clear of the article text on narrow screens. */
+@media (max-width: 1050px) {
+  .guide-intro p,
+  .guide-advice,
+  .guide-comparison h2 + p {
+    padding-inline-end: max(0px, 50px + env(safe-area-inset-right) - var(--gutter));
+  }
+}

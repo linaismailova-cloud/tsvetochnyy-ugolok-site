@@ -1,6 +1,6 @@
-import { favoriteButton } from './favorites.js?v=15';
+import { favoriteButton } from './favorites.js?v=16';
 import { createSearch } from './catalog-search.js?v=12';
-import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=15';
+import { progressiveRows, openDialog, registerProduct, productURL, bi, icon, draft } from './shop-ui.js?v=16';
 import { pots } from './pots-data.js?v=10';
 import { products } from './catalog-data.js?v=15';
 import { language, languagePath, updateLanguageLinks } from './i18n.js?v=10';

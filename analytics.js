@@ -21,7 +21,7 @@ function areaFor(node) {
 export function initAnalytics() {
   if (initialized) return;
   const page = document.body.dataset.page;
-  if (!['home', 'plants', 'pots', 'spaces'].includes(page)) return;
+  if (!['home', 'plants', 'pots', 'spaces', 'guide'].includes(page)) return;
   const queue = (window.dataLayer ??= []);
   if (!Array.isArray(queue)) return;
   initialized = true;
@@ -77,7 +77,11 @@ export function initAnalytics() {
   document.addEventListener('click', ({ target }) => {
     const button = target.closest('a, button');
     if (!button) return;
-    if (button.matches('[data-favorite]')) {
+    if (button.matches('.guide-choice')) {
+      record('guide_product_click', 'guide');
+    } else if (button.matches('.guide-link a')) {
+      record('guide_open', 'catalog');
+    } else if (button.matches('[data-favorite]')) {
       record(button.getAttribute('aria-pressed') === 'true' ? 'add_to_wishlist' : 'remove_from_wishlist', areaFor(button));
     } else if (button.matches('[data-remove-favorite]')) {
       record('remove_from_wishlist', 'favorites');

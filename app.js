@@ -1,11 +1,11 @@
-import { officeProject, initOfficeProject } from './office-project.js?v=15';
-import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=15';
+import { officeProject, initOfficeProject } from './office-project.js?v=16';
+import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?v=16';
 import { catalogText } from './catalog-i18n.js?v=10';
-import { initAnalytics } from './analytics.js?v=13';
-import { initPots, potText, potPrice } from './pots.js?v=15';
-import { initCatalog, priceLabel } from './catalog.js?v=15';
-import { plantSelection, initSelection } from './plant-selection.js?v=15';
-import { initReviews } from './reviews.js?v=15';
+import { initAnalytics } from './analytics.js?v=16';
+import { initPots, potText, potPrice } from './pots.js?v=16';
+import { initCatalog, priceLabel } from './catalog.js?v=16';
+import { plantSelection, initSelection } from './plant-selection.js?v=16';
+import { initReviews } from './reviews.js?v=16';
 import {
   t,
   language,
@@ -25,9 +25,10 @@ import {
   photo as storePhoto,
   initDialogs,
   bindCertificate,
-} from './shop-ui.js?v=15';
-import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=15';
+} from './shop-ui.js?v=16';
+import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=16';
 const page = document.body.dataset.page;
+const guidePage = page === 'guide' ? await import('./guide.js?v=16') : null;
 
 const asset = (name) => `${base}/assets/${name}.webp`;
 const photoSizes = {
@@ -188,7 +189,7 @@ ${supplies()}
 <section class="purchase-section section wrap"><div class="section-heading"><h2>От выбора<br>до вашего дома.</h2><p>Подтвердим растение, состав заказа <br>и итоговую стоимость до оплаты.</p></div><ol class="purchase-steps"><li><span>1</span><h3>Вы выбираете</h3><p>Самостоятельно или вместе с Раной по фотографии вашего пространства.</p></li><li><span>2</span><h3>Мы согласуем</h3><p>Наличие, кашпо, цену и способ доставки. Оплата товара — до отправки.</p></li><li><span>3</span><h3>Вы получаете</h3><p>Растение и рекомендации по уходу. С вопросами можно обратиться к нам.</p></li></ol><div id="delivery" class="delivery-note"><h3>${icon('truck')}${bi('Доставка', 'Yetkazib berish')}</h3><p><strong>По Ташкенту</strong> — через сервисы доставки, за счёт покупателя.</p><p><strong>Другие города Узбекистана</strong> — отправка BTS Post.</p></div></section>
 </div>
 ${plantSelection()}
-<section class="faq-section section wrap" id="plant-help"><div><h2>Хорошо знать<br>до покупки.</h2>${external(club, bi('Спросить в сообществе', 'Guruhda so‘rash'))}</div>${faq(
+<section class="faq-section section wrap" id="plant-help"><div><h2>Хорошо знать<br>до покупки.</h2><div class="guide-link">${route('/plants/guide/', bi('Как выбрать комнатное растение', 'Xona gullarini qanday tanlash mumkin?'), 'text-link')}</div>${external(club, bi('Спросить в сообществе', 'Guruhda so‘rash'))}</div>${faq(
     [
       [
         'Я совсем не разбираюсь в растениях. Поможете выбрать?',
@@ -257,7 +258,7 @@ const dialog = `<dialog class="product-dialog" id="product-dialog" aria-labelled
 const app = document.querySelector('#app');
 app.innerHTML =
   header() +
-  ({ home, plants: shop, pots: potsPage, spaces }[page] || home)() +
+  ({ home, guide: guidePage?.guide, plants: shop, pots: potsPage, spaces }[page] || home)() +
   footer() +
   dialog +
   favoritesDialog() +
@@ -341,6 +342,7 @@ if (page === 'plants') {
   initSelection();
 }
 
+guidePage?.initGuide();
 initReviews();
 initDialogs();
 initAnalytics();

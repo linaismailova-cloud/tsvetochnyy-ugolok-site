@@ -1,4 +1,4 @@
-import { base, bi, icon } from './shop-ui.js?v=15';
+import { base, bi, icon } from './shop-ui.js?v=16';
 
 // Proposal for a three-floor office. The layouts illustrate the plan, while
 // the second photo in each pair shows the proposed plant itself.

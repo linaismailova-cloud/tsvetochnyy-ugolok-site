@@ -1,8 +1,8 @@
-import { favoriteButton } from './favorites.js?v=15';
+import { favoriteButton } from './favorites.js?v=16';
 import { createSearch } from './catalog-search.js?v=12';
 import { localizeCatalog, catalogText } from './catalog-i18n.js?v=10';
 import { plantFacts } from './plant-facts.js?v=10';
-import { selectionPreferences } from './plant-selection.js?v=15';
+import { selectionPreferences } from './plant-selection.js?v=16';
 import { products } from './catalog-data.js?v=15';
 import { t, languagePath } from './i18n.js?v=10';
 import {
@@ -19,7 +19,7 @@ import {
   openDialog,
   registerProduct,
   productURL,
-} from './shop-ui.js?v=15';
+} from './shop-ui.js?v=16';
 
 const multi = (p) => p.review.includes('multiple_prices_or_variants');
 export const priceLabel = (p) =>
@@ -227,7 +227,6 @@ export function initCatalog() {
       v = params.get(param);
     if (v && (!f.options || [...f.options].some((o) => o.value === v))) f.value = v.slice(0, 100);
   }
-  const dialog = document.querySelector('#product-dialog');
   function syncURL() {
     const { query, budget, sort } = Object.fromEntries(new FormData(form));
     updateQuery({
@@ -377,59 +376,64 @@ export function initCatalog() {
     else if (id) openProduct(id, button);
   });
   function openProduct(id, trigger = null) {
-    const p = products.find((product) => product.id === id);
-    if (!p) return false;
-    const target = document.querySelector('#product-details');
-    const { pack: preferred, details } = selectionPreferences(scenario);
-    const fixed = wrapped(p);
-    const chosen = fixed ? (/корзин/iu.test(p.name) ? 'basket' : 'wrap') : preferred;
-    const info = itemInfo(p);
-    const desc = p.description.replace(p.name + '. ', '').trim();
-    target.innerHTML = `<div class="dialog-photo">${productImage(p)}${favoriteButton(p)}</div><div class="dialog-copy">
-      <h2 id="product-title" data-source-copy lang="ru">${esc(p.name)}</h2>
-      <p class="source-price">${priceLabel(p)}</p>
-      ${
-        desc === p.name + '.' || desc === p.name || (desc === 'В стоимость входит горшок.' && info)
-          ? info
-            ? `<p class="item-info">${info}</p>`
-            : ''
-          : `<p class="source-description-full" data-source-copy lang="ru">${esc(desc)}</p>`
-      }
-      ${reviewNotes(p)
-        .map((n) => `<p class="catalog-review-note">${n}</p>`)
-        .join('')}
-      ${fixed ? `<p class="included-pack">${bi('В комплекте', 'To‘plamda')} — ${chosen === 'basket' ? bi('подарочная корзина', 'sovg‘a savati') : bi('подарочная упаковка', 'sovg‘a o‘rami')}.</p>` : packSelect('product-pack', chosen)}
-      <details class="product-preview"><summary>${bi('Посмотреть текст запроса', 'So‘rov matnini ko‘rish')}</summary><p></p></details>
-      <a class="button button-gold" target="_blank" rel="noopener noreferrer">${bi('Уточнить у Раны', 'Ranadan so‘rash')}${icon('out')}</a>
-      <small>${bi('Откроется черновик в Telegram. Наличие и итоговую цену уточним до заказа.', 'Telegramda xabar qoralamasi ochiladi. Buyurtmadan oldin narx va mavjudlikni aniqlaymiz.')}</small></div>`;
-    localizeCatalog(target);
-    const pack = target.querySelector('select');
-    const update = () => {
-      const [ru, uz] = packaging[pack?.value || chosen];
-      const purpose = scenario === 'gift';
-      const text = [
-        bi(
-          `Здравствуйте! Выбираю ${purpose ? 'в подарок' : 'для себя'} — ${p.name}.`,
-          `Assalomu alaykum! ${purpose ? 'Sovg‘aga' : 'O‘zimga'} ${p.name} tanlamoqchiman.`,
-        ),
-        bi(`Цена в каталоге — ${priceLabel(p)}.`, `Katalog narxi — ${catalogText(priceLabel(p), 'uz')}.`),
-        fixed ? '' : bi(`Оформление — ${ru}.`, `Bezatish — ${uz}.`),
-        details,
-        productURL(id, 'plants', scenario),
-        bi(
-          'Подскажите наличие, размер, состав и итоговую стоимость с доставкой.',
-          'Mavjudligi, o‘lchami, tarkibi va yetkazish bilan narxini ayting.',
-        ),
-      ]
-        .filter(Boolean)
-        .join('\n');
-      target.querySelector('.product-preview p').textContent = text;
-      target.querySelector('a').href = draft(text, text);
-    };
-    if (pack) pack.onchange = update;
-    update();
-    openDialog(dialog, trigger, id);
+    return displayPlant(id, trigger, scenario);
   }
   registerProduct(openProduct);
   render();
+}
+
+export function displayPlant(id, trigger, scenario) {
+  const dialog = document.querySelector('#product-dialog');
+  const p = products.find((product) => product.id === id);
+  if (!p) return false;
+  const target = document.querySelector('#product-details');
+  const { pack: preferred, details } = selectionPreferences(scenario);
+  const fixed = wrapped(p);
+  const chosen = fixed ? (/корзин/iu.test(p.name) ? 'basket' : 'wrap') : preferred;
+  const info = itemInfo(p);
+  const desc = p.description.replace(p.name + '. ', '').trim();
+  target.innerHTML = `<div class="dialog-photo">${productImage(p)}${favoriteButton(p)}</div><div class="dialog-copy">
+    <h2 id="product-title" data-source-copy lang="ru">${esc(p.name)}</h2>
+    <p class="source-price">${priceLabel(p)}</p>
+    ${
+      desc === p.name + '.' || desc === p.name || (desc === 'В стоимость входит горшок.' && info)
+        ? info
+          ? `<p class="item-info">${info}</p>`
+          : ''
+        : `<p class="source-description-full" data-source-copy lang="ru">${esc(desc)}</p>`
+    }
+    ${reviewNotes(p)
+      .map((n) => `<p class="catalog-review-note">${n}</p>`)
+      .join('')}
+    ${fixed ? `<p class="included-pack">${bi('В комплекте', 'To‘plamda')} — ${chosen === 'basket' ? bi('подарочная корзина', 'sovg‘a savati') : bi('подарочная упаковка', 'sovg‘a o‘rami')}.</p>` : packSelect('product-pack', chosen)}
+    <details class="product-preview"><summary>${bi('Посмотреть текст запроса', 'So‘rov matnini ko‘rish')}</summary><p></p></details>
+    <a class="button button-gold" target="_blank" rel="noopener noreferrer">${bi('Уточнить у Раны', 'Ranadan so‘rash')}${icon('out')}</a>
+    <small>${bi('Откроется черновик в Telegram. Наличие и итоговую цену уточним до заказа.', 'Telegramda xabar qoralamasi ochiladi. Buyurtmadan oldin narx va mavjudlikni aniqlaymiz.')}</small></div>`;
+  localizeCatalog(target);
+  const pack = target.querySelector('select');
+  const update = () => {
+    const [ru, uz] = packaging[pack?.value || chosen];
+    const purpose = scenario === 'gift';
+    const text = [
+      bi(
+        `Здравствуйте! Выбираю ${purpose ? 'в подарок' : 'для себя'} — ${p.name}.`,
+        `Assalomu alaykum! ${purpose ? 'Sovg‘aga' : 'O‘zimga'} ${p.name} tanlamoqchiman.`,
+      ),
+      bi(`Цена в каталоге — ${priceLabel(p)}.`, `Katalog narxi — ${catalogText(priceLabel(p), 'uz')}.`),
+      fixed ? '' : bi(`Оформление — ${ru}.`, `Bezatish — ${uz}.`),
+      details,
+      productURL(id, 'plants', scenario),
+      bi(
+        'Подскажите наличие, размер, состав и итоговую стоимость с доставкой.',
+        'Mavjudligi, o‘lchami, tarkibi va yetkazish bilan narxini ayting.',
+      ),
+    ]
+      .filter(Boolean)
+      .join('\n');
+    target.querySelector('.product-preview p').textContent = text;
+    target.querySelector('a').href = draft(text, text);
+  };
+  if (pack) pack.onchange = update;
+  update();
+  openDialog(dialog, trigger, id, productURL(id, 'plants', scenario));
 }

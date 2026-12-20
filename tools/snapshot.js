@@ -133,5 +133,7 @@ async () => {
   if (all('h1').length !== 1 || !$('main') || !$('footer')) throw Error('Missing page content');
   // Catalog and gallery actions close the live menu. Let <details> control it now.
   menu.hidden = false;
-  return {body:app.innerHTML.trim().replace(/[ \t]+$/gm, ''), count, telegram, instagram, telephone};
+  return {body:app.innerHTML.trim().replace(/[ \t]+$/gm, ''), count, telegram, instagram, telephone,
+    headline: $('h1').innerText.replace(/\s+/g,' ').trim(),
+    photos: all('.guide-choice img').map(img => img.src)};
 }

@@ -13,7 +13,7 @@ import {
   fmt,
   draft,
   external,
-} from './shop-ui.js?v=15';
+} from './shop-ui.js?v=16';
 
 export function certificate() {
   const label = bi('Подарочный сертификат — выбрать номинал', 'Sovg‘a sertifikati miqdorini tanlang');

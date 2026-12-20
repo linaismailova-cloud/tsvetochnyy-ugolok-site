@@ -191,9 +191,9 @@ export function registerProduct(openProduct) {
   showProduct = openProduct;
 }
 
-function copyAction(dialog, id) {
+function copyAction(dialog, id, shareUrl) {
   const mode = new URLSearchParams(location.search).get('mode');
-  const url = productURL(id, document.body.dataset.page, mode);
+  const url = shareUrl || productURL(id, document.body.dataset.page, mode);
   const controls = document.createElement('div');
   controls.className = 'product-link';
   const label = bi('Скопировать ссылку', 'Havolani nusxalash');
@@ -232,7 +232,9 @@ function setProductEntry(id, trigger) {
   if (url.searchParams.has('item')) {
     // Landing on a shared URL needs a catalog entry underneath the dialog too.
     url.searchParams.delete('item');
-    if (!url.hash || url.hash.startsWith('#offer-')) url.hash = document.body.dataset.page === 'pots' ? 'pots' : 'catalog';
+    if (!url.hash || url.hash.startsWith('#offer-')) {
+      url.hash = ({ pots: 'pots', guide: 'choices' })[document.body.dataset.page] || 'catalog';
+    }
     history.replaceState(null, '', url);
   }
   url.searchParams.set('item', id);
@@ -264,7 +266,7 @@ function bindProductHistory() {
         'Bu taklif endi mavjud emas. Katalogdagi boshqa variantlarni ko‘ring.',
       );
       (
-        document.querySelector('#catalog .other-catalog') || document.querySelector('.catalog-heading')
+        document.querySelector('#catalog .other-catalog') || document.querySelector('.catalog-heading, .guide-intro')
       )?.after(note);
       note.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
@@ -274,11 +276,11 @@ function bindProductHistory() {
   sync();
 }
 
-export function openDialog(dialog, trigger, id) {
+export function openDialog(dialog, trigger, id, shareUrl) {
   if (id) {
     dialog.dataset.item = id;
     setProductEntry(id, trigger);
-    copyAction(dialog, id);
+    copyAction(dialog, id, shareUrl);
   }
   dialog.showModal();
   dialog.scrollTop = 0;

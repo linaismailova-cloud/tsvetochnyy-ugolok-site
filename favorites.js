@@ -1,4 +1,4 @@
-import { bi, icon, esc, openDialog, draft, productURL } from './shop-ui.js?v=15';
+import { bi, icon, esc, openDialog, draft, productURL } from './shop-ui.js?v=16';
 import { languagePath } from './i18n.js?v=10';
 import { products } from './catalog-data.js?v=15';
 import { pots } from './pots-data.js?v=10';

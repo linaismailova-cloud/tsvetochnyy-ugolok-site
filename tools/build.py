@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = 'https://linaismailova-cloud.github.io'
 PREFIX = '/tsvetochnyy-ugolok-site'
-STYLES = [('assets/fonts',15), ('styles',15), ('interaction',13), ('buyer',10), ('projects',13), ('favorites',13)]
+STYLES = [('assets/fonts',15), ('styles',16), ('interaction',13), ('buyer',10), ('projects',13), ('favorites',13)]
 PAGES_META = {
     'home': ('', 'hero', (
         ('Комнатные растения в Ташкенте — Цветочный уголок',
@@ -26,13 +26,18 @@ PAGES_META = {
         ('Toshkentda xona o‘simliklari — Gullar go‘shasi',
          'Rana va Toma uyga yoki sovg‘aga o‘simlik tanlashga yordam beradi, parvarishini tushuntiradi. Toshkentda mualliflik tuvaklari va ofislarni ko‘kalamzorlashtirish.'))),
     'plants': ('plants/', 'store/p72', (
-        ('Растения для дома и в подарок в Ташкенте — Цветочный уголок',
-         'Фотографии и цены комнатных растений. Выберите по бюджету, освещению и условиям дома. Доставка по Ташкенту и отправка в другие города Узбекистана.'),
-        ('Toshkentda uyga va sovg‘aga o‘simliklar — Gullar go‘shasi',
-         'Xona o‘simliklarining suratlari va narxlari. Budjet va yorug‘likka mos o‘simlik tanlang. Toshkent bo‘ylab yetkazib beramiz va O‘zbekistonning boshqa shaharlariga jo‘natamiz.'))),
+        ('Комнатные цветы в Ташкенте — фото и цены | Цветочный уголок',
+         'Выберите комнатные цветы для себя или в подарок. В каталоге есть фото, цены и подбор по бюджету. Доставка по Ташкенту и отправка в другие города Узбекистана.'),
+        ('Toshkentda xona gullari — suratlar va narxlar | Gullar go‘shasi',
+         'Uyga yoki sovg‘aga xona gullarini tanlang. Katalogda suratlar, narxlar va budjetga mos variantlar bor. Toshkent bo‘ylab yetkazib beramiz va O‘zbekistonning boshqa shaharlariga jo‘natamiz.'))),
+    'guide': ('plants/guide/', 'store/p52', (
+        ('Как выбрать комнатное растение — фото и цены | Цветочный уголок',
+         'Сравните антуриум, замиокулькас и сансевиерию на фотографиях из каталога. Как выбрать высоту, горшок и оформление для подарка.'),
+        ('Xona gullarini qanday tanlash mumkin? — Gullar go‘shasi',
+         'Anturium, zamiokulkas va sansevieriyani suratlar va narxlar bo‘yicha solishtiring. O‘simlikning bo‘yi, tuvagi va sovg‘a bezagini tanlang.'))),
     'pots': ('pots/', 'pots/pot-027-2', (
-        ('Авторские горшки и кашпо на заказ в Ташкенте — Цветочный уголок',
-         'Сами делаем горшки и кашпо на заказ. Посмотрите модели и цены. Поможем подобрать размер для растения, форму и цвет для вашего интерьера.'),
+        ('Горшки для цветов и кашпо на заказ в Ташкенте — Цветочный уголок',
+         'Сами делаем авторские горшки для цветов и кашпо. Посмотрите модели с размерами и ценами. Поможем выбрать форму и цвет под ваш интерьер.'),
         ('Toshkentda buyurtma asosida tuvak va kashpolar — Gullar go‘shasi',
          'Tuvak va kashpolarimizni o‘zimiz tayyorlaymiz. Modellar va narxlarni ko‘ring. O‘simlik va xonangizga mos o‘lcham, shakl va rangni birga tanlaymiz.'))),
     'spaces': ('spaces/', 'office-plants', (
@@ -74,8 +79,10 @@ def page_html(page, lang, root_url, data=None):
         *(f'<link rel="preload" href="{base}/assets/fonts/{name}-ru-uz.woff2" as="font" type="font/woff2" crossorigin>'
           for name in ['CormorantGaramond-Medium','CormorantGaramond-SemiBoldItalic','Manrope-Regular']),
         *(f'<link rel="stylesheet" href="{base}/{name}.css?v={revision}">' for name, revision in STYLES),
-        *(f'<link rel="modulepreload" href="{base}/{name}.js?v=15">' for name in ['features','shop-ui','catalog','pots']),
-        f'<script type="module" src="{base}/app.js?v=15"></script>',
+        *(f'<link rel="modulepreload" href="{base}/{name}.js?v=16">' for name in ['features','shop-ui','catalog','pots']),
+        *([f'<link rel="stylesheet" href="{base}/guide.css?v=16">',
+           f'<link rel="modulepreload" href="{base}/guide.js?v=16">'] if page == 'guide' else []),
+        f'<script type="module" src="{base}/app.js?v=16"></script>',
     ]
     content = ''
     if data:
@@ -91,6 +98,10 @@ def page_html(page, lang, root_url, data=None):
         if data['count']:
             doc['mainEntity'] = {'@type':'ItemList','name':title.split(' — ')[0],'numberOfItems':data['count'],
                                  'url':url+('#catalog' if page=='plants' else '#pots')}
+        elif page == 'guide':
+            doc['mainEntity'] = {'@type':'Article','headline':data['headline'], 'inLanguage':lang,
+                                 'image':data['photos'] or [image], 'publisher':{'@id':shop['@id']},
+                                 'mainEntityOfPage':{'@id':doc['@id']}}
         elif page == 'spaces':
             doc['mainEntity'] = {'@type':'Service','name':title.split(' — ')[0], 'provider':{'@id':shop['@id']},
                                  'areaServed':{'@type':'City','name':'Tashkent'}, 'url':url}
