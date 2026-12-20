@@ -4,8 +4,39 @@ const lightOptions = {
   unknown: ['Пока не знаю', 'Hozircha bilmayman'],
   bright: ['Много прямого солнца', 'Quyosh nuri to‘g‘ridan to‘g‘ri tushadi'],
   indirect: ['Светло, без прямого солнца', 'Yorug‘, lekin quyosh tik tushmaydi'],
+  partial: ['Полутень', 'Yarim soya'],
   low: ['Мало естественного света', 'Tabiiy yorug‘lik kam'],
 };
+// These are the only guide choices that can be copied into an enquiry.
+export const guideConditions = {
+  need: {
+    sun: bi(...lightOptions.bright),
+    indirect: bi(...lightOptions.indirect),
+    partial: bi(...lightOptions.partial),
+  },
+  space: {
+    sill: bi('Узкий подоконник', 'Tor deraza tokchasi'),
+    shelf: bi('Полка с ограничением по высоте', 'Balandligi cheklangan tokcha'),
+    floor: bi('Место на полу', 'Polda joy bor'),
+  },
+  care: {
+    rare: bi('Редкий полив', 'Kamdan-kam sug‘orish'),
+    regular: bi('Регулярная проверка грунта', 'Tuproqni muntazam tekshirish'),
+    air: bi('Уход без грунта', 'Tuproqsiz parvarish'),
+  },
+};
+
+function guideNote() {
+  const params = new URLSearchParams(location.search);
+  return ['space', 'care']
+    .map(field => {
+      const key = params.get(field);
+      return Object.hasOwn(guideConditions[field], key) ? guideConditions[field][key] : '';
+    })
+    .filter(Boolean)
+    .join('. ');
+}
+
 const recipients = {
   mother: ['Маме', 'Onamga'],
   teacher: ['Преподавателю', 'Ustozimga'],
@@ -102,7 +133,8 @@ function catalogSelection() {
             .replace(/\u00a0/g, ' ')
         : '',
     pack: Object.hasOwn(packaging, pack) ? pack : category === 'wrapped' ? 'wrap' : 'advice',
-    light: need === 'shade' ? 'low' : need === 'sun' ? 'bright' : 'unknown',
+    light: need === 'shade' ? 'low' : need === 'sun' ? 'bright'
+      : need === 'partial' || need === 'indirect' ? need : 'unknown',
     pets: need === 'pets',
   };
 }
@@ -183,6 +215,8 @@ export function initSelection() {
   const link = form.querySelector('#gift-telegram');
   const catalog = document.querySelector('#catalog');
   const key = 'flower-corner-selection-draft';
+  const preset = guideNote();
+  if (preset) fields.note.value = preset;
   const clearPreview = () => {
     preview.hidden = true;
     link.removeAttribute('href');
@@ -311,6 +345,8 @@ export function initSelection() {
     }
     fields.petType.checked = !!state.petType;
     for (const name of state.edited || []) edited.add(name);
+    // Translate the suggested note on language change, but never rewrite personal edits.
+    if (preset && !edited.has('note')) fields.note.value = preset;
     showContext();
     if (state.preview) form.requestSubmit();
   } catch {

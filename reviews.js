@@ -193,8 +193,8 @@ export function initReviews() {
       <span class="counter"></span><button data-next aria-label="${bi('Следующий отзыв', 'Keyingi fikr')}">${icon('next')}</button><button data-pause></button></div>
     </div><div class="customer-story-grid" aria-atomic="true"></div>
     ${external(club, bi('Ещё в Telegram', 'Telegramda yana'))}</div></section>`;
-  const catalog = document.querySelector('#supplies, #pots');
-  if (catalog) catalog.insertAdjacentHTML('afterend', html);
+  const after = document.querySelector('#supplies, #pots, #guide-next');
+  if (after) after.insertAdjacentHTML('afterend', html);
   else document.querySelector('main .contact-band').insertAdjacentHTML('beforebegin', html);
   const section = document.querySelector('#reviews');
   const grid = section.querySelector('.customer-story-grid');

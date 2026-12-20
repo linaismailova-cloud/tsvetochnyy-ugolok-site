@@ -50,6 +50,10 @@ async () => {
   }
   for (const b of all('.featured-pot')) asLink(b, '#offer-' + b.dataset.pot);
   $('#favorites-button').replaceWith(make('span', 'static-favorite-slot'));
+  // The guide stays readable and links to the listed examples without a client script.
+  for (const control of all('.guide-interactive, .guide-example input')) control.remove();
+  for (const label of all('.guide-example label')) label.replaceWith(make('strong', '', label.textContent));
+  for (const a of all('.guide-choice')) a.removeAttribute('aria-haspopup');
   const picker = $('.picker form');
   if (picker) picker.replaceWith(link(picker.getAttribute('action'), picker.querySelector('button').textContent.trim(), 'button button-gold'));
   $('#gift-form')?.replaceWith(link(chat(text('Здравствуйте! Помогите подобрать растение.', 'Assalomu alaykum! O‘simlik tanlashga yordam bering.')), text('Подобрать растение', 'O‘simlik tanlash'), 'button'));

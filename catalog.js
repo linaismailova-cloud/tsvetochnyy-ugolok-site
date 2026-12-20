@@ -2,7 +2,7 @@ import { favoriteButton } from './favorites.js?v=16';
 import { createSearch } from './catalog-search.js?v=12';
 import { localizeCatalog, catalogText } from './catalog-i18n.js?v=10';
 import { plantFacts } from './plant-facts.js?v=10';
-import { selectionPreferences } from './plant-selection.js?v=16';
+import { selectionPreferences } from './plant-selection.js?v=17';
 import { products } from './catalog-data.js?v=15';
 import { t, languagePath } from './i18n.js?v=10';
 import {

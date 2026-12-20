@@ -3,9 +3,9 @@ import { initFavorites, favoritesButton, favoritesDialog } from './favorites.js?
 import { catalogText } from './catalog-i18n.js?v=10';
 import { initAnalytics } from './analytics.js?v=16';
 import { initPots, potText, potPrice } from './pots.js?v=16';
-import { initCatalog, priceLabel } from './catalog.js?v=16';
-import { plantSelection, initSelection } from './plant-selection.js?v=16';
-import { initReviews } from './reviews.js?v=16';
+import { initCatalog, priceLabel } from './catalog.js?v=17';
+import { plantSelection, initSelection } from './plant-selection.js?v=17';
+import { initReviews } from './reviews.js?v=17';
 import {
   t,
   language,
@@ -28,7 +28,7 @@ import {
 } from './shop-ui.js?v=16';
 import { certificate, matcher, social, supplies, proposal, initProposal, realProject } from './features.js?v=16';
 const page = document.body.dataset.page;
-const guidePage = page === 'guide' ? await import('./guide.js?v=16') : null;
+const guidePage = page === 'guide' ? await import('./guide.js?v=17') : null;
 
 const asset = (name) => `${base}/assets/${name}.webp`;
 const photoSizes = {

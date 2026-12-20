@@ -30,11 +30,11 @@ PAGES_META = {
          'Выберите комнатные цветы для себя или в подарок. В каталоге есть фото, цены и подбор по бюджету. Доставка по Ташкенту и отправка в другие города Узбекистана.'),
         ('Toshkentda xona gullari — suratlar va narxlar | Gullar go‘shasi',
          'Uyga yoki sovg‘aga xona gullarini tanlang. Katalogda suratlar, narxlar va budjetga mos variantlar bor. Toshkent bo‘ylab yetkazib beramiz va O‘zbekistonning boshqa shaharlariga jo‘natamiz.'))),
-    'guide': ('plants/guide/', 'store/p52', (
-        ('Как выбрать комнатное растение — фото и цены | Цветочный уголок',
-         'Сравните антуриум, замиокулькас и сансевиерию на фотографиях из каталога. Как выбрать высоту, горшок и оформление для подарка.'),
+    'guide': ('plants/guide/', 'store/p39', (
+        ('Как выбрать комнатное растение по свету, размеру и уходу | Цветочный уголок',
+         'Как оценить освещение, измерить место и выбрать удобный режим полива. Примеры для солнечного подоконника, полки и полутени с фото и ценами.'),
         ('Xona gullarini qanday tanlash mumkin? — Gullar go‘shasi',
-         'Anturium, zamiokulkas va sansevieriyani suratlar va narxlar bo‘yicha solishtiring. O‘simlikning bo‘yi, tuvagi va sovg‘a bezagini tanlang.'))),
+         'Yorug‘lik, joy o‘lchami va parvarishga qarab xona gulini tanlang. Quyoshli deraza, tokcha va yarim soya uchun misollar, suratlar va narxlar.'))),
     'pots': ('pots/', 'pots/pot-027-2', (
         ('Горшки для цветов и кашпо на заказ в Ташкенте — Цветочный уголок',
          'Сами делаем авторские горшки для цветов и кашпо. Посмотрите модели с размерами и ценами. Поможем выбрать форму и цвет под ваш интерьер.'),
@@ -79,10 +79,11 @@ def page_html(page, lang, root_url, data=None):
         *(f'<link rel="preload" href="{base}/assets/fonts/{name}-ru-uz.woff2" as="font" type="font/woff2" crossorigin>'
           for name in ['CormorantGaramond-Medium','CormorantGaramond-SemiBoldItalic','Manrope-Regular']),
         *(f'<link rel="stylesheet" href="{base}/{name}.css?v={revision}">' for name, revision in STYLES),
-        *(f'<link rel="modulepreload" href="{base}/{name}.js?v=16">' for name in ['features','shop-ui','catalog','pots']),
-        *([f'<link rel="stylesheet" href="{base}/guide.css?v=16">',
-           f'<link rel="modulepreload" href="{base}/guide.js?v=16">'] if page == 'guide' else []),
-        f'<script type="module" src="{base}/app.js?v=16"></script>',
+        *(f'<link rel="modulepreload" href="{base}/{name}.js?v={revision}">' for name, revision in
+          [('features',16), ('shop-ui',16), ('catalog',17), ('pots',16)]),
+        *([f'<link rel="stylesheet" href="{base}/guide.css?v=17">',
+           f'<link rel="modulepreload" href="{base}/guide.js?v=17">'] if page == 'guide' else []),
+        f'<script type="module" src="{base}/app.js?v=17"></script>',
     ]
     content = ''
     if data:
